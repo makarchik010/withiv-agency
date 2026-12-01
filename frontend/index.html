@@ -138,14 +138,6 @@
 
         .glass-header { background: rgba(247, 244, 239, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
         .logo-light-bg { mix-blend-mode: multiply; }
-        .hidden { display: none; }
-.flex { display: flex; }
-.fixed { position: fixed; }
-.inset-0 { inset: 0; }
-@media (min-width: 1024px) {
-    .lg\:flex { display: flex; }
-    .lg\:hidden { display: none; }
-}
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
@@ -235,14 +227,14 @@
                 </a>
                 <button id="mobile-menu-btn" type="button" aria-label="Меню" class="p-2 text-brand_dark">
                     <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <svg id="close-icon" class="w-6 h-6 hidden" style="display: none;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Mobile & Tablet Menu -->
-    <div id="mobile-menu" style="background-color: #F7F4EF; z-index: 999;" class="fixed inset-0 pt-24 px-6 pb-8 hidden flex-col lg:hidden overflow-y-auto">
+    <div id="mobile-menu" style="display: none; background-color: #F7F4EF; z-index: 999;" class="fixed inset-0 pt-24 px-6 pb-8 hidden flex-col lg:hidden overflow-y-auto">
         <nav class="flex flex-col space-y-5 text-center type-h3">
             <a href="#tourvisor-search" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Поиск туров</a>
             <a href="#tours" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Интересные предложения</a>
@@ -334,7 +326,7 @@
     </section>
 
     <!-- Quick View Modal -->
-    <div id="tour-modal" class="fixed inset-0 z-[1050] hidden items-end md:items-center justify-center sm:p-6 modal-closed">
+    <div id="tour-modal" style="display: none;" class="fixed inset-0 z-[1050] hidden items-end md:items-center justify-center sm:p-6 modal-closed">
         <div id="modal-backdrop" class="absolute inset-0 bg-brand_dark/80 backdrop-blur-md opacity-0" onclick="closeModal()"></div>
 
         <div id="modal-content" class="relative bg-brand_bg w-full md:max-w-4xl rounded-t-2xl md:rounded-xl shadow-2xl flex flex-col md:flex-row max-h-[92vh] overflow-y-auto md:overflow-hidden z-10">
@@ -361,7 +353,7 @@
                     <h3 id="modal-title-desktop" class="type-h2 text-brand_dark">Название</h3>
                 </div>
 
-                <div id="modal-details-badge" class="hidden mb-4 p-3 bg-white border border-brand_dark/10 rounded-lg type-small font-medium text-brand_dark/80"></div>
+                <div id="modal-details-badge" style="display: none;" class="hidden mb-4 p-3 bg-white border border-brand_dark/10 rounded-lg type-small font-medium text-brand_dark/80"></div>
 
                 <div class="type-small text-brand_dark/85 leading-relaxed mb-6 whitespace-pre-wrap flex-1" id="modal-desc">
                     Описание...
@@ -393,7 +385,7 @@
     </div>
 
     <!-- Политика конфиденциальности (152-ФЗ / 420-ФЗ) -->
-    <div id="privacy-modal" class="fixed inset-0 z-[1100] hidden items-center justify-center p-4">
+    <div id="privacy-modal" style="display: none;" class="fixed inset-0 z-[1100] hidden items-center justify-center p-4">
         <div class="absolute inset-0 bg-brand_dark/80 backdrop-blur-sm" onclick="closePrivacy()"></div>
         <div class="relative bg-white text-brand_dark max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-xl p-6 md:p-8 shadow-2xl z-10">
             <div class="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-brand_dark/10">
@@ -458,7 +450,7 @@
                     </div>
                 </form>
 
-                <div id="req-success" class="hidden text-center py-8">
+                <div id="req-success" style="display: none;" class="hidden text-center py-8">
                     <svg class="w-16 h-16 text-green-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     <h3 class="type-h2 mb-2">Запрос отправлен!</h3>
                     <p class="type-small text-brand_dark/70 max-w-md mx-auto">Спасибо! Ваша заявка уже у Анастасии, скоро она свяжется с вами с подборкой туров.</p>
@@ -586,7 +578,7 @@
     </footer>
 
     <!-- Cookie-баннер (152-ФЗ) -->
-    <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 max-w-2xl mx-auto bg-brand_dark text-brand_bg p-4 rounded-xl shadow-2xl z-[1040] hidden items-center justify-between gap-4 border border-white/15">
+    <div id="cookie-banner" style="display: none;" class="fixed bottom-4 left-4 right-4 max-w-2xl mx-auto bg-brand_dark text-brand_bg p-4 rounded-xl shadow-2xl z-[1040] hidden items-center justify-between gap-4 border border-white/15">
         <p class="text-xs text-brand_bg/90 leading-relaxed">Мы используем технические файлы cookie для работы поиска туров. Продолжая пользоваться сайтом, вы соглашаетесь с <button type="button" onclick="openPrivacy()" class="underline text-brand_accent">Политикой конфиденциальности</button>.</p>
         <button type="button" onclick="acceptCookies()" class="bg-brand_accent text-white px-4 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-white hover:text-brand_dark transition-colors">Понятно</button>
     </div>
@@ -603,13 +595,21 @@
         (function() {
             if (!localStorage.getItem('withiv_cookies_ok')) {
                 const cb = document.getElementById('cookie-banner');
-                if (cb) { cb.classList.remove('hidden'); cb.classList.add('flex'); }
+                if (cb) {
+                    cb.style.display = 'flex';
+                    cb.classList.remove('hidden');
+                    cb.classList.add('flex');
+                }
             }
         })();
         window.acceptCookies = function() {
             localStorage.setItem('withiv_cookies_ok', '1');
             const cb = document.getElementById('cookie-banner');
-            if (cb) { cb.classList.add('hidden'); cb.classList.remove('flex'); }
+            if (cb) {
+                cb.style.display = 'none';
+                cb.classList.add('hidden');
+                cb.classList.remove('flex');
+            }
         };
 
         function optimizeCloudinaryUrl(url, width = 800) {
@@ -627,9 +627,12 @@
             const closeIcon = document.getElementById('close-icon');
 
             function toggleMenu() {
-                const isHidden = mobileMenu.classList.contains('hidden');
+                const isHidden = mobileMenu.style.display === 'none' || mobileMenu.classList.contains('hidden');
+                mobileMenu.style.display = isHidden ? 'flex' : 'none';
                 mobileMenu.classList.toggle('hidden', !isHidden);
                 mobileMenu.classList.toggle('flex', isHidden);
+                menuIcon.style.display = isHidden ? 'none' : 'block';
+                closeIcon.style.display = isHidden ? 'block' : 'none';
                 menuIcon.classList.toggle('hidden', isHidden);
                 closeIcon.classList.toggle('hidden', !isHidden);
                 document.body.style.overflow = isHidden ? 'hidden' : '';
@@ -639,7 +642,7 @@
                 mobileBtn.addEventListener('click', toggleMenu);
                 document.querySelectorAll('.mobile-link').forEach(link => {
                     link.addEventListener('click', () => {
-                        if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+                        if (mobileMenu.style.display !== 'none') toggleMenu();
                     });
                 });
             }
@@ -653,6 +656,7 @@
         window.openPrivacy = function() {
             const el = document.getElementById('privacy-modal');
             if (!el) return;
+            el.style.display = 'flex';
             el.classList.remove('hidden');
             el.classList.add('flex');
             document.body.style.overflow = 'hidden';
@@ -661,10 +665,11 @@
         window.closePrivacy = function() {
             const el = document.getElementById('privacy-modal');
             if (!el) return;
+            el.style.display = 'none';
             el.classList.add('hidden');
             el.classList.remove('flex');
             const tourModal = document.getElementById('tour-modal');
-            if (!tourModal || tourModal.classList.contains('hidden')) {
+            if (!tourModal || tourModal.style.display === 'none') {
                 document.body.style.overflow = '';
             }
         };
@@ -910,9 +915,11 @@
 
                 if (t['Описание'] && t['Детали']) {
                     detailsBadge.innerText = t['Детали'];
+                    detailsBadge.style.display = 'block';
                     detailsBadge.classList.remove('hidden');
                     descEl.innerText = String(t['Описание']);
                 } else {
+                    detailsBadge.style.display = 'none';
                     detailsBadge.classList.add('hidden');
                     descEl.innerText = String(t['Описание'] || t['Детали'] || 'Подробную программу тура уточняйте у менеджера');
                 }
@@ -921,6 +928,7 @@
                 document.getElementById('modal-tour-name').value = t['Название'] || 'Без названия';
                 document.getElementById('modal-tour-loc').value = t['Локация'] || '';
 
+                modal.style.display = 'flex';
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 document.body.style.overflow = 'hidden';
@@ -940,6 +948,7 @@
             modal.classList.add('modal-closed');
 
             setTimeout(() => {
+                modal.style.display = 'none';
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
                 document.body.style.overflow = '';
@@ -949,9 +958,9 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 const privacyEl = document.getElementById('privacy-modal');
-                if (privacyEl && !privacyEl.classList.contains('hidden')) {
+                if (privacyEl && privacyEl.style.display !== 'none') {
                     window.closePrivacy();
-                } else if (modal && !modal.classList.contains('hidden')) {
+                } else if (modal && modal.style.display !== 'none') {
                     window.closeModal();
                 }
             }
@@ -1074,8 +1083,11 @@
                     if (!resData.ok) throw new Error("Server rejected request");
 
                     localStorage.setItem('withiv_last_submit', String(Date.now()));
+                    simpleForm.style.display = 'none';
                     simpleForm.classList.add('hidden');
-                    document.getElementById('req-success').classList.remove('hidden');
+                    const successEl = document.getElementById('req-success');
+                    successEl.style.display = 'block';
+                    successEl.classList.remove('hidden');
                 } catch (err) {
                     btn.innerText = 'Ошибка сети. Попробуйте ещё раз';
                     btn.classList.add('bg-red-600');
