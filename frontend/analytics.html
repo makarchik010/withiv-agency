@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WITHIV ANALYTICS • LIVE</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0C0F12;
+      --bg-card: #13171C;
+      --bg-card-hover: #181D24;
+      --bg-input: #0B0E11;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text-main: #F3F5F7;
+      --text-muted: #8B95A1;
+      --green: #10B981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --blue: #3B82F6;
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --danger: #EF4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1B3B2B 0%, #10B981 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #FFF;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #F3F5F7;
+      color: #0C0F12;
+    }
+
+    .btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--bg-card-hover); }
+    .btn-white { background: #F3F5F7; color: #0C0F12; border-color: #F3F5F7; font-weight: 700; }
+    .btn-white:hover { background: #FFFFFF; }
+    .btn-sim-on { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.4); color: var(--amber); }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-sub {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    /* Data Source Panel */
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      margin: 10px 0 14px;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11.5px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-main);
+    }
+
+    .status-ok { background: var(--green-bg); color: var(--green); }
+    .status-err { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+    .source-form {
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input:focus, .select:focus { border-color: var(--green); }
+
+    .source-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .kpi-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    .kpi-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-val {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .kpi-pill-blue {
+      background: var(--blue-bg);
+      color: #60A5FA;
+    }
+
+    .kpi-bot {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Chart */
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .dot-amber { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+
+    .chart-wrap {
+      position: relative;
+      height: 230px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    canvas#activityChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #1D232A;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      display: none;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .chart-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Breakdown Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill-amber { background: var(--amber); }
+
+    /* Events Table */
+    .feed-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      min-width: 210px;
+      outline: none;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12.5px;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .ev-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .ev-page_view { background: var(--blue-bg); color: #60A5FA; }
+    .ev-tour_use { background: var(--amber-bg); color: var(--amber); }
+    .ev-lead { background: var(--green-bg); color: var(--green); }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .source-form { grid-template-columns: 1fr; }
+      .source-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">WH</div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">WITHIV ANALYTICS • LIVE</span>
+            <span class="live-pill"><span class="live-dot" id="liveDot"></span> <span id="liveLabel">LIVE • ПОТОК АКТИВЕН</span></span>
+          </div>
+          <div class="brand-sub">Мониторинг трафика, поиска туров и заявок travel.iv-group.pro</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="seg-group" id="periodGroup">
+          <button class="seg-btn active" data-days="1">Сегодня</button>
+          <button class="seg-btn" data-days="7">7 дней</button>
+          <button class="seg-btn" data-days="30">30 дней</button>
+        </div>
+        <button class="btn" id="refreshBtn">↻ Обновить</button>
+        <button class="btn" id="pauseBtn">Пауза</button>
+      </div>
+    </div>
+
+    <!-- Data Source -->
+    <div class="card">
+      <div class="card-header" style="margin-bottom: 4px;">
+        <div class="card-title">
+          <span>Источник данных и поток событий</span>
+          <span class="live-pill" style="text-transform:none; letter-spacing:0;">Режим: Живой поток + GAS</span>
+        </div>
+      </div>
+      <div class="card-sub">Укажите URL вебхука Google Apps Script (обязательно с <code style="color:#F3F5F7;">/exec</code> на конце).</div>
+
+      <div class="sync-status">
+        <span>Последний пакет:</span>
+        <span class="status-badge" id="syncBadge">Подключение к Google Apps Script...</span>
+      </div>
+
+      <div class="source-form">
+        <input type="text" class="input" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <select class="select" id="intervalSelect">
+          <option value="5000" selected>Интервал: каждые 5 сек</option>
+          <option value="15000">Интервал: каждые 15 сек</option>
+          <option value="30000">Интервал: каждые 30 сек</option>
+        </select>
+      </div>
+
+      <div class="source-actions">
+        <button class="btn btn-white" style="justify-content:center;" id="applyBtn">Применить</button>
+        <button class="btn" id="simBtn">Симулятор: ВЫКЛ</button>
+      </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Просмотры страниц</span>
+          <span class="kpi-code">page_view</span>
+        </div>
+        <div class="kpi-mid">
+          <span class="kpi-val" id="kpiViews">0</span>
+          <span class="kpi-pill" id="kpiViewsDelta">LIVE</span>
+        </div>
+        <div class="kpi-bot" id="kpiViewsSub">За сегодня: 0 просмотров</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Уникальные посетители</span>
+          <span class="kpi-code">unique</span>
+        </div>
+        <div class="kpi-mid">
+          <span class="kpi-val" id="kpiUnique">0</span>
+          <span class="kpi-pill" id="kpiNewShare">Новых: 0%</span>
+        </div>
+        <div class="kpi-bot" id="kpiUniqueSub">Доля новых визитов: 0%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Поиск и подбор туров</span>
+          <span class="kpi-code">tour_use</span>
+        </div>
+        <div class="kpi-mid">
+          <span class="kpi-val" id="kpiActions">0</span>
+          <span class="kpi-pill" id="kpiEngage">0%</span>
+        </div>
+        <div class="kpi-bot" id="kpiActionsSub">Вовлечённость: 0% от визитов</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Заявки (лиды)</span>
+          <span class="kpi-code">lead</span>
+        </div>
+        <div class="kpi-mid">
+          <span class="kpi-val" id="kpiLeads">0</span>
+          <span class="kpi-pill kpi-pill-blue" id="kpiCr">CR 0.0%</span>
+        </div>
+        <div class="kpi-bot" id="kpiLeadsSub">За сегодня: 0 заявок</div>
+      </div>
+    </div>
+
+    <!-- Activity Chart -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Активность по времени</div>
+          <div class="card-sub">Наведите курсор на точку для просмотра деталей</div>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="dot-green"></span> Просмотры</span>
+          <span class="legend-item"><span class="dot-amber"></span> Действия и заявки</span>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="activityChart"></canvas>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+
+      <div class="chart-footer">
+        <span id="chartStepLabel">Шаг интервала: по часам</span>
+        <span id="chartPeakLabel">Пик: —</span>
+      </div>
+    </div>
+
+    <!-- Breakdown -->
+    <div class="split-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">По страницам и действиям</div>
+          <span class="card-sub" id="pagesCount">Разделы</span>
+        </div>
+        <div class="bar-list" id="pagesList">
+          <div class="card-sub">Нет данных за выбранный период</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Источники трафика</div>
+          <span class="card-sub" id="sourcesCount">Каналы</span>
+        </div>
+        <div class="bar-list" id="sourcesList">
+          <div class="card-sub">Нет данных за выбранный период</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Event Feed -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Лента событий в реальном времени</div>
+          <div class="card-sub">Потоковые события page_view, tour_use и lead с мгновенной фильтрацией</div>
+        </div>
+        <div class="feed-controls">
+          <div class="seg-group" id="eventFilterGroup">
+            <button class="seg-btn active" data-ev="all">Все</button>
+            <button class="seg-btn" data-ev="page_view">page_view</button>
+            <button class="seg-btn" data-ev="tour_use">tour_use</button>
+            <button class="seg-btn" data-ev="lead">lead</button>
+          </div>
+          <input type="text" class="search-input" id="feedSearch" placeholder="Поиск страница, источник..." />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Время</th>
+              <th>Событие</th>
+              <th>Страница</th>
+              <th>Источник</th>
+              <th>Детали</th>
+            </tr>
+          </thead>
+          <tbody id="feedBody">
+            <tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:24px;">Ожидание событий...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec';
+
+    let state = {
+      gasUrl: localStorage.getItem('withiv_analytics_url') || DEFAULT_GAS_URL,
+      days: 1,
+      intervalMs: 5000,
+      paused: false,
+      simulator: false,
+      eventFilter: 'all',
+      searchQuery: '',
+      events: [],
+      simEvents: []
+    };
+
+    const gasUrlInput = document.getElementById('gasUrlInput');
+    const intervalSelect = document.getElementById('intervalSelect');
+    const syncBadge = document.getElementById('syncBadge');
+    gasUrlInput.value = state.gasUrl;
+
+    let timerId = null;
+
+    function startPolling() {
+      if (timerId) clearInterval(timerId);
+      fetchAnalytics();
+      timerId = setInterval(() => {
+        if (!state.paused) fetchAnalytics();
+      }, state.intervalMs);
+    }
+
+    async function fetchAnalytics() {
+      if (state.simulator) {
+        generateSimTick();
+        syncBadge.className = 'status-badge status-ok';
+        syncBadge.textContent = `Симулятор активен (${new Date().toLocaleTimeString('ru-RU')})`;
+        renderAll();
+        return;
+      }
+
+      const rawUrl = state.gasUrl.trim();
+      if (!rawUrl || !rawUrl.endsWith('/exec')) {
+        syncBadge.className = 'status-badge status-err';
+        syncBadge.textContent = 'Ошибка: URL должен заканчиваться на /exec';
+        return;
+      }
+
+      try {
+        const url = new URL(rawUrl);
+        url.searchParams.set('action', 'analytics');
+        url.searchParams.set('days', String(state.days));
+        url.searchParams.set('_t', String(Date.now()));
+
+        const res = await fetch(url.toString());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (!data.ok) throw new Error(data.error || 'GAS error');
+
+        state.events = Array.isArray(data.events) ? data.events : [];
+        syncBadge.className = 'status-badge status-ok';
+        syncBadge.textContent = `Синхронизировано в ${new Date().toLocaleTimeString('ru-RU')} • Событий: ${state.events.length}`;
+        renderAll();
+      } catch (err) {
+        syncBadge.className = 'status-badge status-err';
+        syncBadge.textContent = `Ошибка связи с GAS (${err.message}). Проверьте развёртывание Code.gs`;
+      }
+    }
+
+    function generateSimTick() {
+      const now = Date.now();
+      if (state.simEvents.length === 0) {
+        const sources = ['Яндекс Поиск', 'Telegram (@withivtravel13)', 'Прямой заход', 'MAX', 'Google'];
+        const pages = ['/', '/#tourvisor-search', '/#tours', '/#request-section'];
+        const detailsList = [
+          'Главная страница (ПК)',
+          'Поиск туров: Турция, 7 ночей',
+          'Просмотр отеля из подборки',
+          'Переход в Telegram-канал',
+          'Заявка: Анна (+7 912 ***-**-14)'
+        ];
+        for (let i = 28; i >= 0; i--) {
+          const ts = now - i * 18 * 60 * 1000;
+          const r = Math.random();
+          const ev = r < 0.62 ? 'page_view' : (r < 0.9 ? 'tour_use' : 'lead');
+          state.simEvents.push({
+            timeStr: new Date(ts).toLocaleString('ru-RU'),
+            ts: ts,
+            event: ev,
+            visitorId: 'v_' + (i % 14),
+            isNew: i % 3 === 0,
+            page: pages[i % pages.length],
+            source: sources[i % sources.length],
+            device: i % 2 === 0 ? 'Мобильный' : 'ПК',
+            details: detailsList[i % detailsList.length]
+          });
+        }
+      } else {
+        const r = Math.random();
+        const ev = r < 0.6 ? 'page_view' : (r < 0.92 ? 'tour_use' : 'lead');
+        state.simEvents.push({
+          timeStr: new Date(now).toLocaleString('ru-RU'),
+          ts: now,
+          event: ev,
+          visitorId: 'v_' + Math.floor(Math.random() * 25),
+          isNew: Math.random() > 0.45,
+          page: ev === 'lead' ? '/#request-section' : '/#tourvisor-search',
+          source: Math.random() > 0.5 ? 'Яндекс Поиск' : 'Telegram (@withivtravel13)',
+          device: 'Мобильный',
+          details: ev === 'lead' ? 'Тестовая заявка на подбор тура' : 'Живое событие потока'
+        });
+      }
+    }
+
+    function renderAll() {
+      const list = state.simulator ? state.simEvents : state.events;
+      const startOfToday = new Date(new Date().setHours(0, 0, 0, 0)).getTime();
+
+      const views = list.filter(e => e.event === 'page_view');
+      const todayViews = views.filter(e => e.ts >= startOfToday);
+      const actions = list.filter(e => e.event === 'tour_use');
+      const leads = list.filter(e => e.event === 'lead');
+      const todayLeads = leads.filter(e => e.ts >= startOfToday);
+
+      const uniqueSet = new Set(list.map(e => e.visitorId).filter(Boolean));
+      const uniqueCount = uniqueSet.size;
+      const newVisitors = new Set(list.filter(e => e.isNew).map(e => e.visitorId)).size;
+      const newShare = uniqueCount > 0 ? Math.round((newVisitors / uniqueCount) * 100) : 0;
+      const engage = uniqueCount > 0 ? Math.round((actions.length / uniqueCount) * 100) : 0;
+      const cr = uniqueCount > 0 ? ((leads.length / uniqueCount) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpiViews').textContent = views.length;
+      document.getElementById('kpiViewsSub').textContent = `За сегодня: ${todayViews.length} просмотров`;
+
+      document.getElementById('kpiUnique').textContent = uniqueCount;
+      document.getElementById('kpiNewShare').textContent = `Новых: ${newShare}%`;
+      document.getElementById('kpiUniqueSub').textContent = `Доля новых визитов: ${newShare}%`;
+
+      document.getElementById('kpiActions').textContent = actions.length;
+      document.getElementById('kpiEngage').textContent = `${engage}%`;
+      document.getElementById('kpiActionsSub').textContent = `Вовлечённость: ${engage}% от визитов`;
+
+      document.getElementById('kpiLeads').textContent = leads.length;
+      document.getElementById('kpiCr').textContent = `CR ${cr}%`;
+      document.getElementById('kpiLeadsSub').textContent = `За сегодня: ${todayLeads.length} заявок`;
+
+      renderBreakdown(list, 'page', 'pagesList', 'pagesCount', false);
+      renderBreakdown(list, 'source', 'sourcesList', 'sourcesCount', true);
+      renderFeed(list);
+      renderChart(list);
+    }
+
+    function renderBreakdown(list, key, containerId, countId, isAmber) {
+      const box = document.getElementById(containerId);
+      const badge = document.getElementById(countId);
+      if (list.length === 0) {
+        box.innerHTML = '<div class="card-sub">Нет данных за выбранный период</div>';
+        badge.textContent = '0';
+        return;
+      }
+
+      const map = {};
+      list.forEach(item => {
+        const val = item[key] || 'Не указано';
+        map[val] = (map[val] || 0) + 1;
+      });
+
+      const entries = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const total = list.length;
+      badge.textContent = `${entries.length} шт.`;
+
+      box.innerHTML = entries.map(([label, count]) => {
+        const pct = Math.round((count / total) * 100);
+        return `
+          <div>
+            <div class="bar-row-top">
+              <span>${escapeHtml(label)}</span>
+              <span style="color:var(--text-muted); font-variant-numeric:tabular-nums;">${count} (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${isAmber ? 'bar-fill-amber' : ''}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFeed(list) {
+      const tbody = document.getElementById('feedBody');
+      const q = state.searchQuery.toLowerCase();
+
+      const filtered = list
+        .slice()
+        .sort((a, b) => b.ts - a.ts)
+        .filter(e => state.eventFilter === 'all' || e.event === state.eventFilter)
+        .filter(e => !q || `${e.page} ${e.source} ${e.details} ${e.event}`.toLowerCase().includes(q))
+        .slice(0, 60);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:24px;">Событий по выбранному фильтру пока нет</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(e => `
+        <tr>
+          <td style="color:var(--text-muted); white-space:nowrap; font-variant-numeric:tabular-nums;">${escapeHtml(e.timeStr)}</td>
+          <td><span class="ev-badge ev-${escapeHtml(e.event)}">${escapeHtml(e.event)}</span></td>
+          <td>${escapeHtml(e.page)}</td>
+          <td>${escapeHtml(e.source)}</td>
+          <td style="color:var(--text-muted);">${escapeHtml(e.details)}</td>
+        </tr>
+      `).join('');
+    }
+
+    let chartPoints = [];
+
+    function renderChart(list) {
+      const canvas = document.getElementById('activityChart');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const buckets = [];
+      const now = new Date();
+
+      if (state.days === 1) {
+        document.getElementById('chartStepLabel').textContent = 'Шаг интервала: по часам (сегодня)';
+        for (let h = 0; h <= now.getHours(); h++) {
+          const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, 0, 0).getTime();
+          const end = start + 3600000;
+          buckets.push({
+            label: `${String(h).padStart(2, '0')}:00`,
+            views: list.filter(e => e.ts >= start && e.ts < end && e.event === 'page_view').length,
+            actions: list.filter(e => e.ts >= start && e.ts < end && e.event !== 'page_view').length
+          });
+        }
+      } else {
+        document.getElementById('chartStepLabel').textContent = `Шаг интервала: по дням (${state.days} дн.)`;
+        for (let d = state.days - 1; d >= 0; d--) {
+          const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - d);
+          const start = dt.getTime();
+          const end = start + 86400000;
+          buckets.push({
+            label: `${String(dt.getDate()).padStart(2, '0')}.${String(dt.getMonth() + 1).padStart(2, '0')}`,
+            views: list.filter(e => e.ts >= start && e.ts < end && e.event === 'page_view').length,
+            actions: list.filter(e => e.ts >= start && e.ts < end && e.event !== 'page_view').length
+          });
+        }
+      }
+
+      if (buckets.length === 0) return;
+
+      const maxVal = Math.max(4, ...buckets.map(b => Math.max(b.views, b.actions)));
+      const peakBucket = buckets.reduce((best, cur) => (cur.views + cur.actions > best.views + best.actions ? cur : best), buckets[0]);
+      document.getElementById('chartPeakLabel').textContent = (peakBucket.views + peakBucket.actions) > 0
+        ? `Пик: ${peakBucket.label} (${peakBucket.views} просм. / ${peakBucket.actions} действ.)`
+        : 'Пик: —';
+
+      const padL = 34, padR = 16, padT = 16, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillStyle = '#8B95A1';
+      ctx.font = '11px Inter, sans-serif';
+      ctx.lineWidth = 1;
+
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (plotH / 4) * g;
+        const val = Math.round(maxVal - (maxVal / 4) * g);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        ctx.fillText(String(val), 4, y + 4);
+      }
+
+      chartPoints = buckets.map((b, i) => {
+        const x = buckets.length === 1
+          ? padL + plotW / 2
+          : padL + (plotW / (buckets.length - 1)) * i;
+        const yViews = padT + plotH - (b.views / maxVal) * plotH;
+        const yActions = padT + plotH - (b.actions / maxVal) * plotH;
+        return { x, yViews, yActions, ...b };
+      });
+
+      // X labels
+      const step = Math.ceil(chartPoints.length / 8);
+      chartPoints.forEach((p, idx) => {
+        if (idx % step === 0 || idx === chartPoints.length - 1) {
+          ctx.fillText(p.label, p.x - 14, H - 8);
+        }
+      });
+
+      drawSmoothSeries(ctx, chartPoints, 'yViews', '#10B981', 'rgba(16, 185, 129, 0.14)', padT + plotH);
+      drawSmoothSeries(ctx, chartPoints, 'yActions', '#F59E0B', 'rgba(245, 158, 11, 0.10)', padT + plotH);
+    }
+
+    function drawSmoothSeries(ctx, pts, key, strokeColor, fillColor, baseY) {
+      if (pts.length === 0) return;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0][key]);
+      for (let i = 1; i < pts.length; i++) {
+        ctx.lineTo(pts[i].x, pts[i][key]);
+      }
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      ctx.lineTo(pts[pts.length - 1].x, baseY);
+      ctx.lineTo(pts[0].x, baseY);
+      ctx.closePath();
+      ctx.fillStyle = fillColor;
+      ctx.fill();
+
+      pts.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p[key], 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = strokeColor;
+        ctx.fill();
+      });
+    }
+
+    // Hover Tooltip
+    const canvasEl = document.getElementById('activityChart');
+    const tooltipEl = document.getElementById('chartTooltip');
+
+    canvasEl.addEventListener('mousemove', (e) => {
+      if (chartPoints.length === 0) return;
+      const rect = canvasEl.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      let nearest = chartPoints[0];
+      let minDist = Math.abs(mx - nearest.x);
+
+      chartPoints.forEach(p => {
+        const d = Math.abs(mx - p.x);
+        if (d < minDist) { minDist = d; nearest = p; }
+      });
+
+      if (minDist > 45) {
+        tooltipEl.style.display = 'none';
+        return;
+      }
+
+      tooltipEl.style.display = 'block';
+      tooltipEl.innerHTML = `
+        <div style="font-weight:700; margin-bottom:4px;">${nearest.label}</div>
+        <div style="color:#10B981;">Просмотры: <b>${nearest.views}</b></div>
+        <div style="color:#F59E0B;">Действия и заявки: <b>${nearest.actions}</b></div>
+      `;
+      const leftPos = Math.min(rect.width - 170, Math.max(8, nearest.x - 75));
+      tooltipEl.style.left = leftPos + 'px';
+      tooltipEl.style.top = '10px';
+    });
+
+    canvasEl.addEventListener('mouseleave', () => {
+      tooltipEl.style.display = 'none';
+    });
+
+    // Event Listeners
+    document.querySelectorAll('#periodGroup .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#periodGroup .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.days = Number(btn.dataset.days);
+        fetchAnalytics();
+      });
+    });
+
+    document.querySelectorAll('#eventFilterGroup .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#eventFilterGroup .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.eventFilter = btn.dataset.ev;
+        renderFeed(state.simulator ? state.simEvents : state.events);
+      });
+    });
+
+    document.getElementById('feedSearch').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderFeed(state.simulator ? state.simEvents : state.events);
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', fetchAnalytics);
+
+    document.getElementById('pauseBtn').addEventListener('click', (e) => {
+      state.paused = !state.paused;
+      e.target.textContent = state.paused ? 'Продолжить' : 'Пауза';
+      document.getElementById('liveLabel').textContent = state.paused ? 'ПОТОК НА ПАУЗЕ' : 'LIVE • ПОТОК АКТИВЕН';
+      document.getElementById('liveDot').style.background = state.paused ? '#F59E0B' : '#10B981';
+    });
+
+    document.getElementById('applyBtn').addEventListener('click', () => {
+      state.gasUrl = gasUrlInput.value.trim();
+      state.intervalMs = Number(intervalSelect.value);
+      localStorage.setItem('withiv_analytics_url', state.gasUrl);
+      startPolling();
+    });
+
+    document.getElementById('simBtn').addEventListener('click', (e) => {
+      state.simulator = !state.simulator;
+      e.target.textContent = state.simulator ? 'Симулятор: ВКЛ' : 'Симулятор: ВЫКЛ';
+      e.target.classList.toggle('btn-sim-on', state.simulator);
+      fetchAnalytics();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    window.addEventListener('resize', () => renderChart(state.simulator ? state.simEvents : state.events));
+    startPolling();
+  </script>
+</body>
+</html>
