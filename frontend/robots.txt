@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /panel.html
+
+Sitemap: https://travel.iv-group.pro/sitemap.xml
+Host: https://travel.iv-group.pro
