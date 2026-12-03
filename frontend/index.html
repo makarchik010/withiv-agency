@@ -10,7 +10,7 @@
     <link rel="canonical" href="https://travel.iv-group.pro/">
     <link rel="icon" type="image/jpeg" href="logo.jpg">
 
-    <!-- Open Graph / Соцсети и мессенджеры -->
+    <!-- Open Graph -->
     <meta property="og:title" content="Withiv — Онлайн поиск туров по 80 туроператорам">
     <meta property="og:description" content="Сравнение цен 80 туроператоров в реальном времени, горящие предложения и полное сопровождение в поездке по всему миру.">
     <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="Withiv Турагентство">
     <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop">
 
-    <!-- Микроразметка Schema.org для Яндекса и Google -->
+    <!-- Schema.org -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -136,8 +136,22 @@
         .type-label { font-size: var(--fs-label); line-height: 1.2; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
         .tabular { font-variant-numeric: tabular-nums; }
 
-        .glass-header { background: rgba(247, 244, 239, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .logo-light-bg { mix-blend-mode: multiply; }
+        .glass-header {
+            background: rgba(247, 244, 239, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Мгновенное растворение светлого фона логотипа до срабатывания canvas */
+        .logo-clean {
+            mix-blend-mode: multiply;
+            filter: brightness(1.13) contrast(1.16);
+        }
+
+        .logo-ready {
+            mix-blend-mode: normal !important;
+            filter: none !important;
+        }
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
@@ -176,7 +190,6 @@
             overflow-x: auto !important;
         }
 
-        /* Скрытая ловушка от спам-ботов */
         .hp-trap {
             position: absolute !important;
             left: -9999px !important;
@@ -196,27 +209,26 @@
 <body class="font-sans selection:bg-brand_dark selection:text-white flex flex-col min-h-screen">
 
     <!-- Header -->
-    <header class="fixed top-0 left-0 right-0 w-full max-w-[100vw] z-[1000] glass-header border-b border-brand_dark/10">
-        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-2">
+    <header class="fixed top-0 left-0 right-0 w-full max-w-[100vw] z-[1000] glass-header border-b border-brand_dark/8">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
             <a href="#" class="flex items-center shrink-0 transition-opacity duration-300 hover:opacity-80">
-                <div class="h-9 md:h-10 overflow-hidden flex items-start">
-                    <img src="logo.jpg" alt="Withiv Турагентство" class="h-[52px] md:h-[58px] w-auto max-w-none block logo-light-bg">
+                <div class="h-10 md:h-11 overflow-hidden flex items-start">
+                    <img src="logo.jpg" alt="Withiv Турагентство" class="withiv-logo h-[56px] md:h-[64px] w-auto max-w-none block logo-clean">
                 </div>
             </a>
 
-            <nav class="hidden lg:flex items-center gap-2 text-xs xl:text-[13px] font-medium text-brand_dark/85">
-                <a href="#tourvisor-search" class="px-3.5 py-1.5 rounded-full border border-brand_dark/15 hover:border-brand_dark hover:bg-brand_dark hover:text-white transition-all whitespace-nowrap">Подбор тура</a>
-                <a href="#tours" class="px-3.5 py-1.5 rounded-full border border-brand_dark/15 hover:border-brand_dark hover:bg-brand_dark hover:text-white transition-all whitespace-nowrap">Предложения</a>
-                <a href="#reviews" class="px-3.5 py-1.5 rounded-full border border-brand_dark/15 hover:border-brand_dark hover:bg-brand_dark hover:text-white transition-all whitespace-nowrap">Отзывы</a>
-                <a href="#contacts" class="px-3.5 py-1.5 rounded-full border border-brand_dark/15 hover:border-brand_dark hover:bg-brand_dark hover:text-white transition-all whitespace-nowrap">Контакты</a>
+            <nav class="hidden lg:flex items-center gap-7 text-[14px] font-semibold text-brand_dark/80">
+                <a href="#tourvisor-search" class="hover:text-brand_accent transition-colors whitespace-nowrap">Поиск туров</a>
+                <a href="#tours" class="hover:text-brand_accent transition-colors whitespace-nowrap">Подборка агентства</a>
+                <a href="#reviews" class="hover:text-brand_accent transition-colors whitespace-nowrap">Отзывы</a>
+                <a href="#contacts" class="hover:text-brand_accent transition-colors whitespace-nowrap">Контакты</a>
             </nav>
 
-            <div class="hidden lg:flex items-center gap-3 shrink-0">
-                <div class="text-right hidden xl:block">
-                    <a href="tel:+79127415413" class="block text-xs font-bold text-brand_dark hover:text-brand_accent transition-colors tabular whitespace-nowrap">+7 (912) 741-54-13</a>
-                    <span class="block text-[10px] text-brand_dark/60 whitespace-nowrap">Онлайн турагентство</span>
-                </div>
-                <a href="#request-section" class="bg-brand_accent text-white px-4 py-2.5 rounded-lg text-xs xl:text-[13px] font-bold hover:bg-brand_dark transition-colors shadow-sm whitespace-nowrap">
+            <div class="hidden lg:flex items-center gap-4 shrink-0">
+                <a href="tel:+79127415413" class="text-[13px] font-bold text-brand_dark hover:text-brand_accent transition-colors tabular whitespace-nowrap">
+                    +7 (912) 741-54-13
+                </a>
+                <a href="#request-section" class="bg-brand_accent text-white px-5 py-2.5 rounded-xl text-[13px] font-bold hover:bg-brand_dark transition-colors shadow-sm whitespace-nowrap">
                     Оставить запрос
                 </a>
             </div>
@@ -237,15 +249,15 @@
     <div id="mobile-menu" style="display: none; background-color: #F7F4EF; z-index: 999;" class="fixed inset-0 pt-24 px-6 pb-8 hidden flex-col lg:hidden overflow-y-auto">
         <nav class="flex flex-col space-y-5 text-center type-h3">
             <a href="#tourvisor-search" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Поиск туров</a>
-            <a href="#tours" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Интересные предложения</a>
+            <a href="#tours" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Подборка агентства</a>
             <a href="#reviews" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Отзывы туристов</a>
             <a href="#request-section" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Отправить запрос</a>
             <a href="#contacts" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Контакты</a>
             <hr class="border-brand_dark/10 my-2">
             <div class="flex flex-col gap-3 w-full max-w-sm mx-auto pt-2">
                 <a href="tel:+79127415413" class="type-h3 text-brand_dark tabular">+7 (912) 741-54-13</a>
-                <a href="https://t.me/withivtravel13" target="_blank" rel="noopener noreferrer" class="w-full bg-brand_dark text-brand_bg px-5 py-4 rounded-lg type-small font-bold text-center">
-                    Telegram-канал Withiv
+                <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="w-full bg-brand_dark text-brand_bg px-5 py-4 rounded-xl type-small font-bold text-center">
+                    Написать менеджеру в MAX
                 </a>
             </div>
         </nav>
@@ -285,7 +297,7 @@
     </section>
 
     <!-- Interesting Offers -->
-    <section id="tours" class="py-14 md:py-24 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
+    <section id="tours" class="py-16 md:py-24 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 gap-5">
             <div>
                 <span class="type-label text-brand_accent block mb-2">Подборка агентства</span>
@@ -304,17 +316,17 @@
     </section>
 
     <!-- Reviews Section -->
-    <section id="reviews" class="py-14 md:py-24 bg-white border-t border-brand_dark/5 overflow-hidden w-full">
+    <section id="reviews" class="py-16 md:py-24 bg-white border-t border-brand_dark/5 overflow-hidden w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 mb-8 md:mb-10 flex items-end justify-between gap-4">
             <div>
                 <span class="type-label text-brand_accent block mb-2">Доверие</span>
                 <h2 class="type-h2">Отзывы наших туристов</h2>
             </div>
             <div class="hidden md:flex items-center gap-2 shrink-0">
-                <button type="button" onclick="scrollReviews(-380)" aria-label="Предыдущие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/20 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
+                <button type="button" onclick="scrollReviews(-380)" aria-label="Предыдущие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <button type="button" onclick="scrollReviews(380)" aria-label="Следующие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/20 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
+                <button type="button" onclick="scrollReviews(380)" aria-label="Следующие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                 </button>
             </div>
@@ -329,7 +341,7 @@
     <div id="tour-modal" style="display: none;" class="fixed inset-0 z-[1050] hidden items-end md:items-center justify-center sm:p-6 modal-closed">
         <div id="modal-backdrop" class="absolute inset-0 bg-brand_dark/80 backdrop-blur-md opacity-0" onclick="closeModal()"></div>
 
-        <div id="modal-content" class="relative bg-brand_bg w-full md:max-w-4xl rounded-t-2xl md:rounded-xl shadow-2xl flex flex-col md:flex-row max-h-[92vh] overflow-y-auto md:overflow-hidden z-10">
+        <div id="modal-content" class="relative bg-brand_bg w-full md:max-w-4xl rounded-t-2xl md:rounded-2xl shadow-2xl flex flex-col md:flex-row max-h-[92vh] overflow-y-auto md:overflow-hidden z-10">
 
             <button onclick="closeModal()" type="button" aria-label="Закрыть" class="absolute top-4 right-4 z-30 w-10 h-10 bg-black/45 hover:bg-brand_dark text-white md:bg-brand_dark/10 md:text-brand_dark md:hover:bg-brand_dark md:hover:text-white backdrop-blur-md rounded-full flex items-center justify-center transition-all duration-300 shadow-sm border border-white/20 md:border-transparent">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -353,7 +365,7 @@
                     <h3 id="modal-title-desktop" class="type-h2 text-brand_dark">Название</h3>
                 </div>
 
-                <div id="modal-details-badge" style="display: none;" class="hidden mb-4 p-3 bg-white border border-brand_dark/10 rounded-lg type-small font-medium text-brand_dark/80"></div>
+                <div id="modal-details-badge" style="display: none;" class="hidden mb-4 p-3 bg-white border border-brand_dark/10 rounded-xl type-small font-medium text-brand_dark/80"></div>
 
                 <div class="type-small text-brand_dark/85 leading-relaxed mb-6 whitespace-pre-wrap flex-1" id="modal-desc">
                     Описание...
@@ -369,13 +381,13 @@
                         <input type="text" name="website_hp" class="hp-trap" tabindex="-1" autocomplete="off">
                         <input type="hidden" id="modal-tour-name">
                         <input type="hidden" id="modal-tour-loc">
-                        <input type="text" id="modal-client-name" placeholder="Ваше имя" required class="w-full bg-white border border-brand_dark/20 rounded-lg px-4 py-3 outline-none focus:border-brand_dark transition-colors">
-                        <input type="text" id="modal-contact" placeholder="Телефон или @telegram" required class="w-full bg-white border border-brand_dark/20 rounded-lg px-4 py-3 outline-none focus:border-brand_dark transition-colors">
+                        <input type="text" id="modal-client-name" placeholder="Ваше имя" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
+                        <input type="text" id="modal-contact" placeholder="Телефон или @telegram" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
                         <label class="flex items-start gap-2 text-[11px] text-brand_dark/70 cursor-pointer">
                             <input type="checkbox" required class="mt-0.5 shrink-0">
                             <span>Соглашаюсь с <button type="button" onclick="openPrivacy()" class="underline hover:text-brand_dark">Политикой конфиденциальности</button> и даю согласие на обработку персональных данных (152-ФЗ)</span>
                         </label>
-                        <button type="submit" class="w-full bg-brand_dark text-brand_bg font-bold py-3.5 rounded-lg hover:bg-brand_accent transition-colors shadow-md type-small">
+                        <button type="submit" class="w-full bg-brand_dark text-brand_bg font-bold py-3.5 rounded-xl hover:bg-brand_accent transition-colors shadow-md type-small">
                             Хочу сюда
                         </button>
                     </form>
@@ -387,7 +399,7 @@
     <!-- Политика конфиденциальности (152-ФЗ / 420-ФЗ) -->
     <div id="privacy-modal" style="display: none;" class="fixed inset-0 z-[1100] hidden items-center justify-center p-4">
         <div class="absolute inset-0 bg-brand_dark/80 backdrop-blur-sm" onclick="closePrivacy()"></div>
-        <div class="relative bg-white text-brand_dark max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-xl p-6 md:p-8 shadow-2xl z-10">
+        <div class="relative bg-white text-brand_dark max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 md:p-8 shadow-2xl z-10">
             <div class="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-brand_dark/10">
                 <h3 class="type-h3">Политика конфиденциальности (152-ФЗ)</h3>
                 <button type="button" onclick="closePrivacy()" aria-label="Закрыть" class="w-9 h-9 rounded-full bg-brand_dark/10 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
@@ -405,7 +417,7 @@
     </div>
 
     <!-- Простая форма запроса в конце -->
-    <section id="request-section" class="py-14 md:py-24 bg-brand_dark text-brand_bg w-full">
+    <section id="request-section" class="py-16 md:py-24 bg-brand_dark text-brand_bg w-full">
         <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
             <div class="text-center mb-8 md:mb-10">
                 <span class="type-label text-brand_accent block mb-2">Персональный подход</span>
@@ -413,23 +425,23 @@
                 <p class="text-brand_bg/75 type-small max-w-xl mx-auto">Напишите ваши пожелания и контакт — Анастасия подберёт лучшие варианты и свяжется с вами в мессенджере</p>
             </div>
 
-            <div class="bg-white text-brand_dark rounded-xl p-6 md:p-10 shadow-2xl">
+            <div class="bg-white text-brand_dark rounded-2xl p-6 md:p-10 shadow-2xl">
                 <form id="simple-request-form" class="space-y-4">
                     <input type="text" name="website_hp" class="hp-trap" tabindex="-1" autocomplete="off">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block type-label text-brand_dark/60 mb-1.5">Как к вам обращаться?</label>
-                            <input type="text" id="req-name" placeholder="Ваше имя" required class="w-full border border-brand_dark/20 px-4 py-3.5 rounded-lg outline-none focus:border-brand_dark bg-white">
+                            <input type="text" id="req-name" placeholder="Ваше имя" required class="w-full border border-brand_dark/20 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-white">
                         </div>
                         <div>
                             <label class="block type-label text-brand_dark/60 mb-1.5">Телефон, Telegram или MAX</label>
-                            <input type="text" id="req-contact" placeholder="+7 (999) 000-00-00 или @username" required class="w-full border border-brand_dark/20 px-4 py-3.5 rounded-lg outline-none focus:border-brand_dark bg-white">
+                            <input type="text" id="req-contact" placeholder="+7 (999) 000-00-00 или @username" required class="w-full border border-brand_dark/20 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-white">
                         </div>
                     </div>
 
                     <div>
                         <label class="block type-label text-brand_dark/60 mb-1.5">Пожелания по отдыху (необязательно)</label>
-                        <textarea id="req-notes" rows="3" placeholder="Страна, примерные даты, сколько взрослых и детей, пожелания по отелю или бюджету..." class="w-full border border-brand_dark/20 px-4 py-3 rounded-lg outline-none focus:border-brand_dark bg-white resize-none"></textarea>
+                        <textarea id="req-notes" rows="3" placeholder="Страна, примерные даты, сколько взрослых и детей, пожелания по отелю или бюджету..." class="w-full border border-brand_dark/20 px-4 py-3 rounded-xl outline-none focus:border-brand_dark bg-white resize-none"></textarea>
                     </div>
 
                     <div class="space-y-2 pt-1">
@@ -444,7 +456,7 @@
                     </div>
 
                     <div class="pt-2">
-                        <button type="submit" id="req-submit-btn" class="w-full bg-brand_accent text-white px-8 py-4 font-bold rounded-lg hover:bg-brand_dark transition-colors shadow-lg type-small">
+                        <button type="submit" id="req-submit-btn" class="w-full bg-brand_accent text-white px-8 py-4 font-bold rounded-xl hover:bg-brand_dark transition-colors shadow-lg type-small">
                             Отправить запрос
                         </button>
                     </div>
@@ -459,118 +471,55 @@
         </div>
     </section>
 
-    <!-- Единый блок связей -->
-    <section id="contacts" class="py-14 md:py-20 bg-brand_bg border-t border-brand_dark/10 w-full">
-        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-            <div class="mb-8 md:mb-10 text-center md:text-left">
-                <span class="type-label text-brand_accent block mb-2">Всегда на связи</span>
-                <h2 class="type-h2">Мессенджеры и соцсети</h2>
-            </div>
+    <!-- Единый лаконичный Footer без дублирования контактов -->
+    <footer id="contacts" class="bg-brand_bg text-brand_dark border-t border-brand_dark/10 mt-auto w-full">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Карточка 1: Telegram-канал -->
-                <div class="bg-white border border-brand_dark/10 rounded-xl p-6 md:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <div class="text-center sm:text-left flex-1">
-                        <span class="type-label text-brand_accent block mb-1.5">Горящие туры и обзоры</span>
-                        <h3 class="type-h3 mb-2">Telegram-канал Withiv</h3>
-                        <p class="type-small text-brand_dark/70 mb-5">Свежие подборки отелей, выгодные вылеты и полезные заметки для туристов.</p>
-                        <a href="https://t.me/withivtravel13" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-brand_dark text-white px-6 py-3 rounded-lg font-bold type-small hover:bg-brand_accent transition-colors w-full sm:w-auto">
-                            Перейти в Telegram-канал
-                        </a>
-                    </div>
-                    <div class="shrink-0 p-3 bg-brand_bg rounded-xl border border-brand_dark/10 text-center">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://t.me/withivtravel13&color=1B3B2B" alt="QR Telegram-канал Withiv" class="w-28 h-28 mx-auto rounded-lg" loading="lazy">
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-brand_dark/60 mt-2">Сканируйте камерой</span>
-                    </div>
-                </div>
-
-                <!-- Карточка 2: Личный контакт / MAX -->
-                <div class="bg-white border border-brand_dark/10 rounded-xl p-6 md:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <div class="text-center sm:text-left flex-1">
-                        <span class="type-label text-brand_accent block mb-1.5">Личный чат с менеджером</span>
-                        <h3 class="type-h3 mb-2">Анастасия Иванова</h3>
-                        <p class="type-small text-brand_dark/70 mb-5">Напишите напрямую в MAX, Telegram или WhatsApp для консультации и бронирования.</p>
-                        <div class="flex flex-wrap justify-center sm:justify-start gap-2">
-                            <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-brand_accent text-white px-5 py-3 rounded-lg font-bold type-small hover:bg-brand_dark transition-colors">
-                                Написать в MAX
-                            </a>
-                            <a href="https://t.me/nast_ivn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-brand_dark/20 text-brand_dark px-4 py-3 rounded-lg font-bold type-small hover:border-brand_dark transition-colors">
-                                Telegram
-                            </a>
-                            <a href="https://wa.me/79127415413" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-brand_dark/20 text-brand_dark px-4 py-3 rounded-lg font-bold type-small hover:border-brand_dark transition-colors">
-                                WhatsApp
-                            </a>
-                        </div>
-                    </div>
-                    <div class="shrink-0 p-3 bg-brand_bg rounded-xl border border-brand_dark/10 text-center">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8&color=1B3B2B" alt="QR профиль в MAX" class="w-28 h-28 mx-auto rounded-lg" loading="lazy">
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-brand_dark/60 mt-2">Профиль в MAX</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Чистый светлый многоколоночный Footer -->
-    <footer class="bg-white text-brand_dark border-t border-brand_dark/10 mt-auto w-full">
-        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-16">
-            <div class="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8">
-
-                <!-- Колонка 1 -->
-                <div class="col-span-2 lg:col-span-4 flex flex-col items-start">
-                    <a href="#" class="mb-3 block transition-opacity duration-300 hover:opacity-80">
+                <!-- Колонка 1: Бренд -->
+                <div class="md:col-span-5 flex flex-col items-start">
+                    <a href="#" class="mb-3 inline-block transition-opacity duration-300 hover:opacity-80">
                         <div class="h-12 md:h-14 overflow-hidden flex items-start">
-                            <img src="logo.jpg" alt="Withiv Турагентство" class="h-[70px] md:h-[82px] w-auto max-w-none block logo-light-bg">
+                            <img src="logo.jpg" alt="Withiv Турагентство" class="withiv-logo h-[68px] md:h-[78px] w-auto max-w-none block logo-clean">
                         </div>
                     </a>
-                    <p class="type-small text-brand_dark/70 max-w-xs mb-4">
-                        Отдыхайте так, как мечтаете! Горящие туры, выгодные цены и персональный подбор — всё в одном месте.
+                    <p class="type-small text-brand_dark/70 max-w-sm">
+                        Онлайн-подбор и бронирование туров по 80 туроператорам с полным сопровождением от подбора отеля до возвращения домой.
                     </p>
-                    <div class="flex items-center gap-2">
-                        <a href="https://t.me/withivtravel13" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full border border-brand_dark/20 text-brand_dark hover:bg-brand_dark hover:text-white transition-colors text-xs font-bold">
-                            Telegram
+                </div>
+
+                <!-- Колонка 2: Разделы -->
+                <div class="md:col-span-3">
+                    <h4 class="type-label text-brand_dark/50 mb-3.5">Разделы сайта</h4>
+                    <ul class="space-y-2.5 type-small font-medium text-brand_dark/80">
+                        <li><a href="#tourvisor-search" class="hover:text-brand_accent transition-colors">Поиск туров онлайн</a></li>
+                        <li><a href="#tours" class="hover:text-brand_accent transition-colors">Подборка агентства</a></li>
+                        <li><a href="#reviews" class="hover:text-brand_accent transition-colors">Отзывы туристов</a></li>
+                        <li><a href="#request-section" class="hover:text-brand_accent transition-colors">Оставить запрос</a></li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 3: Единые контакты -->
+                <div class="md:col-span-4">
+                    <h4 class="type-label text-brand_dark/50 mb-3.5">Связаться с Анастасией</h4>
+                    <a href="tel:+79127415413" class="inline-block font-bold text-lg text-brand_dark hover:text-brand_accent transition-colors tabular mb-4">
+                        +7 (912) 741-54-13
+                    </a>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand_dark text-white hover:bg-brand_accent transition-colors text-xs font-bold">
+                            Написать в MAX
                         </a>
-                        <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full border border-brand_dark/20 text-brand_dark hover:bg-brand_dark hover:text-white transition-colors text-xs font-bold">
-                            MAX
+                        <a href="https://t.me/withivtravel13" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-brand_dark/20 text-brand_dark hover:border-brand_dark transition-colors text-xs font-bold">
+                            Telegram-канал
                         </a>
-                        <a href="https://wa.me/79127415413" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full border border-brand_dark/20 text-brand_dark hover:bg-brand_dark hover:text-white transition-colors text-xs font-bold">
+                        <a href="https://wa.me/79127415413" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-brand_dark/20 text-brand_dark hover:border-brand_dark transition-colors text-xs font-bold">
                             WhatsApp
                         </a>
                     </div>
                 </div>
-
-                <!-- Колонка 2 -->
-                <div class="col-span-1 lg:col-span-3">
-                    <h4 class="font-bold type-small text-brand_dark mb-3">Подбор тура</h4>
-                    <ul class="space-y-2 type-small text-brand_dark/70">
-                        <li><a href="#tourvisor-search" class="hover:text-brand_accent transition-colors">Поиск туров онлайн</a></li>
-                        <li><a href="#tours" class="hover:text-brand_accent transition-colors">Интересные предложения</a></li>
-                        <li><a href="#request-section" class="hover:text-brand_accent transition-colors">Индивидуальный запрос</a></li>
-                    </ul>
-                </div>
-
-                <!-- Колонка 3 -->
-                <div class="col-span-1 lg:col-span-2">
-                    <h4 class="font-bold type-small text-brand_dark mb-3">О компании</h4>
-                    <ul class="space-y-2 type-small text-brand_dark/70">
-                        <li><a href="#reviews" class="hover:text-brand_accent transition-colors">Отзывы туристов</a></li>
-                        <li><a href="#contacts" class="hover:text-brand_accent transition-colors">Мессенджеры</a></li>
-                        <li><button type="button" onclick="openPrivacy()" class="hover:text-brand_accent transition-colors text-left">Политика данных</button></li>
-                    </ul>
-                </div>
-
-                <!-- Колонка 4 -->
-                <div class="col-span-2 lg:col-span-3">
-                    <h4 class="font-bold type-small text-brand_dark mb-3">Контакты</h4>
-                    <ul class="space-y-2 type-small text-brand_dark/75">
-                        <li><a href="tel:+79127415413" class="font-bold text-base text-brand_dark hover:text-brand_accent transition-colors tabular">+7 (912) 741-54-13</a></li>
-                        <li><a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent transition-colors">Чат в MAX (Анастасия)</a></li>
-                        <li><a href="https://t.me/withivtravel13" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent transition-colors">t.me/withivtravel13</a></li>
-                    </ul>
-                </div>
             </div>
 
-            <div class="border-t border-brand_dark/10 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-brand_dark/55">
+            <div class="border-t border-brand_dark/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-brand_dark/55">
                 <p>&copy; 2026 Withiv. Все права защищены. Не является публичной офертой (ст. 437 ГК РФ).</p>
                 <button type="button" onclick="openPrivacy()" class="hover:text-brand_dark transition-colors underline underline-offset-4">Политика конфиденциальности</button>
             </div>
@@ -590,6 +539,47 @@
         const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec';
         const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop';
         let globalTours = [];
+
+        // Автоматическое удаление однотонного фона у logo.jpg в прозрачный PNG
+        (function() {
+            function keyOutLogoBackground(img) {
+                if (!img || !img.naturalWidth || img.dataset.keyed === '1') return;
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.naturalWidth;
+                    canvas.height = img.naturalHeight;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const d = imgData.data;
+                    const bgR = d[0], bgG = d[1], bgB = d[2];
+
+                    for (let i = 0; i < d.length; i += 4) {
+                        const diff = Math.abs(d[i] - bgR) + Math.abs(d[i + 1] - bgG) + Math.abs(d[i + 2] - bgB);
+                        if (diff < 45) {
+                            d[i + 3] = 0;
+                        } else if (diff < 85) {
+                            d[i + 3] = Math.round(((diff - 45) / 40) * 255);
+                        }
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+                    const cleanUrl = canvas.toDataURL('image/png');
+                    document.querySelectorAll('.withiv-logo').forEach(el => {
+                        el.dataset.keyed = '1';
+                        el.src = cleanUrl;
+                        el.classList.add('logo-ready');
+                    });
+                } catch (e) {}
+            }
+
+            const firstLogo = document.querySelector('.withiv-logo');
+            if (firstLogo) {
+                if (firstLogo.complete) keyOutLogoBackground(firstLogo);
+                else firstLogo.addEventListener('load', () => keyOutLogoBackground(firstLogo));
+            }
+        })();
 
         // Cookie banner
         (function() {
@@ -766,12 +756,12 @@
                     const imgUrl = optimizeCloudinaryUrl(tour['Фото'], 800);
 
                     return `
-                        <article onclick="openModal(${realIdx})" class="cursor-pointer group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-brand_dark/10 overflow-hidden flex flex-col">
+                        <article onclick="openModal(${realIdx})" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand_dark/8 overflow-hidden flex flex-col">
                             <div class="h-52 md:h-64 overflow-hidden relative bg-brand_dark">
                                 <img src="${imgUrl}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" alt="${title}" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
                                 <div class="absolute bottom-3 left-3 bg-brand_dark/90 backdrop-blur-sm text-white px-3 py-1 type-label !tracking-wider rounded-full shadow-md">${location}</div>
                             </div>
-                            <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                            <div class="p-6 flex-1 flex flex-col justify-between bg-white">
                                 <div>
                                     <h3 class="type-h3 mb-2 group-hover:text-brand_accent transition-colors line-clamp-2">${title}</h3>
                                     ${details ? `<p class="type-small text-brand_dark/60 mb-4 line-clamp-1">${details}</p>` : ''}
@@ -819,18 +809,18 @@
                 const reviewDate = getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']).replace(/</g, "&lt;");
 
                 return `
-                <div class="w-80 md:w-96 shrink-0 bg-white border border-brand_dark/10 p-6 md:p-8 rounded-xl snap-center shadow-sm flex flex-col">
+                <div class="w-80 md:w-96 shrink-0 bg-brand_bg/60 border border-brand_dark/8 p-6 md:p-8 rounded-2xl snap-center flex flex-col">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-1 text-brand_accent">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="text-brand_dark/80 type-small leading-relaxed mb-6 italic flex-1">«${text}»</p>
+                    <p class="text-brand_dark/85 type-small leading-relaxed mb-6 italic flex-1">«${text}»</p>
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
                         <p class="font-bold type-small text-brand_dark">${name}</p>
                         ${country ? `
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand_bg border border-brand_dark/10 text-xs font-semibold text-brand_dark shrink-0">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-brand_dark/10 text-xs font-semibold text-brand_dark shrink-0">
                             <svg class="w-3.5 h-3.5 text-brand_accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                             ${country}
                         </span>` : ''}
@@ -864,7 +854,7 @@
                 }
             } catch (err) {
                 if (!cached) {
-                    grid.innerHTML = '<div class="col-span-full py-12 text-center font-medium text-brand_dark/60 bg-white border border-brand_dark/10 rounded-xl p-6 type-small">Временно не удалось загрузить предложения.</div>';
+                    grid.innerHTML = '<div class="col-span-full py-12 text-center font-medium text-brand_dark/60 bg-white border border-brand_dark/10 rounded-2xl p-6 type-small">Временно не удалось загрузить предложения.</div>';
                 }
             }
         }
@@ -1100,7 +1090,7 @@
             });
         }
 
-        // 3. Чистый перехват реальных заявок (с телефоном/почтой) из виджета Tourvisor
+        // 3. Чистый перехват реальных заявок из виджета Tourvisor
         (function() {
             let lastLeadHash = '';
             const origFetch = window.fetch;
@@ -1243,78 +1233,76 @@
             ]);
         });
     </script>
+
+    <!-- Трекер событий для живой аналитики -->
     <script>
-(function() {
-  const TRACK_URL = 'https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec';
+    (function() {
+      const TRACK_URL = 'https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec';
 
-  // Уникальный ID посетителя
-  let vid = localStorage.getItem('withiv_vid');
-  let isNew = '0';
-  if (!vid) {
-    vid = 'v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-    localStorage.setItem('withiv_vid', vid);
-    isNew = '1';
-  }
+      let vid = localStorage.getItem('withiv_vid');
+      let isNew = '0';
+      if (!vid) {
+        vid = 'v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        localStorage.setItem('withiv_vid', vid);
+        isNew = '1';
+      }
 
-  // Определение источника трафика
-  function detectSource() {
-    const params = new URLSearchParams(window.location.search);
-    const utm = params.get('utm_source');
-    if (utm) return 'UTM: ' + utm;
+      function detectSource() {
+        const params = new URLSearchParams(window.location.search);
+        const utm = params.get('utm_source');
+        if (utm) return 'UTM: ' + utm;
 
-    const ref = (document.referrer || '').toLowerCase();
-    if (!ref) return 'Прямой заход';
-    if (ref.includes('yandex.')) return 'Яндекс Поиск';
-    if (ref.includes('google.')) return 'Google Поиск';
-    if (ref.includes('t.me') || ref.includes('telegram')) return 'Telegram';
-    if (ref.includes('max.ru')) return 'MAX';
-    if (ref.includes('vk.com')) return 'ВКонтакте';
-    try { return new URL(document.referrer).hostname; } catch (e) { return 'Переход по ссылке'; }
-  }
+        const ref = (document.referrer || '').toLowerCase();
+        if (!ref) return 'Прямой заход';
+        if (ref.includes('yandex.')) return 'Яндекс Поиск';
+        if (ref.includes('google.')) return 'Google Поиск';
+        if (ref.includes('t.me') || ref.includes('telegram')) return 'Telegram';
+        if (ref.includes('max.ru')) return 'MAX';
+        if (ref.includes('vk.com')) return 'ВКонтакте';
+        try { return new URL(document.referrer).hostname; } catch (e) { return 'Переход по ссылке'; }
+      }
 
-  const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Мобильный' : 'ПК';
-  const source = detectSource();
+      const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Мобильный' : 'ПК';
+      const source = detectSource();
 
-  function sendEvent(eventName, pagePath, detailsText) {
-    const u = new URL(TRACK_URL);
-    u.searchParams.set('action', 'track');
-    u.searchParams.set('event', eventName);
-    u.searchParams.set('visitorId', vid);
-    u.searchParams.set('isNew', isNew);
-    u.searchParams.set('page', pagePath || window.location.pathname);
-    u.searchParams.set('source', source);
-    u.searchParams.set('device', device);
-    u.searchParams.set('details', detailsText || '');
-    u.searchParams.set('_t', String(Date.now()));
+      function sendEvent(eventName, pagePath, detailsText) {
+        const u = new URL(TRACK_URL);
+        u.searchParams.set('action', 'track');
+        u.searchParams.set('event', eventName);
+        u.searchParams.set('visitorId', vid);
+        u.searchParams.set('isNew', isNew);
+        u.searchParams.set('page', pagePath || window.location.pathname);
+        u.searchParams.set('source', source);
+        u.searchParams.set('device', device);
+        u.searchParams.set('details', detailsText || '');
+        u.searchParams.set('_t', String(Date.now()));
 
-    fetch(u.toString(), { mode: 'no-cors', keepalive: true }).catch(() => {});
-  }
+        fetch(u.toString(), { mode: 'no-cors', keepalive: true }).catch(() => {});
+      }
 
-  // 1. Просмотр страницы (1 раз за сессию вкладки)
-  if (!sessionStorage.getItem('withiv_pv_sent')) {
-    sessionStorage.setItem('withiv_pv_sent', '1');
-    sendEvent('page_view', '/', `Открытие сайта (${device})`);
-  }
+      if (!sessionStorage.getItem('withiv_pv_sent')) {
+        sessionStorage.setItem('withiv_pv_sent', '1');
+        sendEvent('page_view', '/', `Открытие сайта (${device})`);
+      }
 
-  // 2. Взаимодействие с поиском Tourvisor или клики по мессенджерам/карточкам
-  let lastActionTs = 0;
-  document.addEventListener('click', function(e) {
-    const now = Date.now();
-    if (now - lastActionTs < 10000) return;
+      let lastActionTs = 0;
+      document.addEventListener('click', function(e) {
+        const now = Date.now();
+        if (now - lastActionTs < 10000) return;
 
-    if (e.target.closest('#tourvisor-widget-container')) {
-      lastActionTs = now;
-      sendEvent('tour_use', '/#tourvisor-search', 'Поиск / выбор параметров в Tourvisor');
-      return;
-    }
+        if (e.target.closest('#tourvisor-widget-container')) {
+          lastActionTs = now;
+          sendEvent('tour_use', '/#tourvisor-search', 'Поиск / выбор параметров в Tourvisor');
+          return;
+        }
 
-    const link = e.target.closest('a[href*="t.me"], a[href*="max.ru"], a[href*="wa.me"], a[href^="tel:"]');
-    if (link) {
-      lastActionTs = now;
-      sendEvent('tour_use', '/#contacts', 'Клик по контакту: ' + (link.innerText.trim() || link.href));
-    }
-  }, true);
-})();
-</script>
+        const link = e.target.closest('a[href*="t.me"], a[href*="max.ru"], a[href*="wa.me"], a[href^="tel:"]');
+        if (link) {
+          lastActionTs = now;
+          sendEvent('tour_use', '/#contacts', 'Клик по контакту: ' + (link.innerText.trim() || link.href));
+        }
+      }, true);
+    })();
+    </script>
 </body>
 </html>
