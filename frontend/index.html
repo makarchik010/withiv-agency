@@ -142,15 +142,13 @@
             -webkit-backdrop-filter: blur(14px);
         }
 
-        /* Мгновенное растворение светлого фона логотипа до срабатывания canvas */
         .logo-clean {
-            mix-blend-mode: multiply;
-            filter: brightness(1.13) contrast(1.16);
+            opacity: 0;
+            transition: opacity 0.2s ease;
         }
 
         .logo-ready {
-            mix-blend-mode: normal !important;
-            filter: none !important;
+            opacity: 1 !important;
         }
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -254,11 +252,15 @@
             <a href="#request-section" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Отправить запрос</a>
             <a href="#contacts" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Контакты</a>
             <hr class="border-brand_dark/10 my-2">
-            <div class="flex flex-col gap-3 w-full max-w-sm mx-auto pt-2">
+            <div class="flex flex-col items-center gap-3 pt-2">
                 <a href="tel:+79127415413" class="type-h3 text-brand_dark tabular">+7 (912) 741-54-13</a>
-                <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="w-full bg-brand_dark text-brand_bg px-5 py-4 rounded-xl type-small font-bold text-center">
-                    Написать менеджеру в MAX
-                </a>
+                <div class="flex items-center gap-4 type-small font-semibold text-brand_dark/75">
+                    <a href="https://t.me/withivtravel13" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4">Telegram</a>
+                    <span>·</span>
+                    <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4">MAX</a>
+                    <span>·</span>
+                    <a href="https://wa.me/79127415413" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4">WhatsApp</a>
+                </div>
             </div>
         </nav>
     </div>
@@ -471,55 +473,63 @@
         </div>
     </section>
 
-    <!-- Единый лаконичный Footer без дублирования контактов -->
+    <!-- Спокойный, ненавязчивый Footer только с аккуратными ссылками -->
     <footer id="contacts" class="bg-brand_bg text-brand_dark border-t border-brand_dark/10 mt-auto w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
 
-                <!-- Колонка 1: Бренд -->
+                <!-- Бренд -->
                 <div class="md:col-span-5 flex flex-col items-start">
                     <a href="#" class="mb-3 inline-block transition-opacity duration-300 hover:opacity-80">
                         <div class="h-12 md:h-14 overflow-hidden flex items-start">
                             <img src="logo.jpg" alt="Withiv Турагентство" class="withiv-logo h-[68px] md:h-[78px] w-auto max-w-none block logo-clean">
                         </div>
                     </a>
-                    <p class="type-small text-brand_dark/70 max-w-sm">
-                        Онлайн-подбор и бронирование туров по 80 туроператорам с полным сопровождением от подбора отеля до возвращения домой.
+                    <p class="type-small text-brand_dark/65 max-w-sm">
+                        Онлайн-подбор и бронирование туров по 80 туроператорам с сопровождением на каждом этапе поездки.
                     </p>
                 </div>
 
-                <!-- Колонка 2: Разделы -->
+                <!-- Навигация -->
                 <div class="md:col-span-3">
-                    <h4 class="type-label text-brand_dark/50 mb-3.5">Разделы сайта</h4>
-                    <ul class="space-y-2.5 type-small font-medium text-brand_dark/80">
-                        <li><a href="#tourvisor-search" class="hover:text-brand_accent transition-colors">Поиск туров онлайн</a></li>
+                    <h4 class="type-label text-brand_dark/45 mb-3.5">Навигация</h4>
+                    <ul class="space-y-2.5 type-small text-brand_dark/75">
+                        <li><a href="#tourvisor-search" class="hover:text-brand_accent transition-colors">Поиск туров</a></li>
                         <li><a href="#tours" class="hover:text-brand_accent transition-colors">Подборка агентства</a></li>
                         <li><a href="#reviews" class="hover:text-brand_accent transition-colors">Отзывы туристов</a></li>
-                        <li><a href="#request-section" class="hover:text-brand_accent transition-colors">Оставить запрос</a></li>
+                        <li><a href="#request-section" class="hover:text-brand_accent transition-colors">Запрос на подбор</a></li>
                     </ul>
                 </div>
 
-                <!-- Колонка 3: Единые контакты -->
+                <!-- Аккуратные текстовые ссылки без кнопок и QR -->
                 <div class="md:col-span-4">
-                    <h4 class="type-label text-brand_dark/50 mb-3.5">Связаться с Анастасией</h4>
-                    <a href="tel:+79127415413" class="inline-block font-bold text-lg text-brand_dark hover:text-brand_accent transition-colors tabular mb-4">
-                        +7 (912) 741-54-13
-                    </a>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand_dark text-white hover:bg-brand_accent transition-colors text-xs font-bold">
-                            Написать в MAX
-                        </a>
-                        <a href="https://t.me/withivtravel13" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-brand_dark/20 text-brand_dark hover:border-brand_dark transition-colors text-xs font-bold">
-                            Telegram-канал
-                        </a>
-                        <a href="https://wa.me/79127415413" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-brand_dark/20 text-brand_dark hover:border-brand_dark transition-colors text-xs font-bold">
-                            WhatsApp
-                        </a>
-                    </div>
+                    <h4 class="type-label text-brand_dark/45 mb-3.5">Контакты</h4>
+                    <ul class="space-y-2.5 type-small text-brand_dark/80">
+                        <li>
+                            <a href="tel:+79127415413" class="font-semibold text-base text-brand_dark hover:text-brand_accent transition-colors tabular">
+                                +7 (912) 741-54-13
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://t.me/withivtravel13" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4 decoration-brand_dark/25 transition-colors">
+                                Telegram-канал Withiv
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4 decoration-brand_dark/25 transition-colors">
+                                Менеджер в MAX
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/79127415413" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4 decoration-brand_dark/25 transition-colors">
+                                WhatsApp
+                            </a>
+                        </li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="border-t border-brand_dark/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-brand_dark/55">
+            <div class="border-t border-brand_dark/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-brand_dark/50">
                 <p>&copy; 2026 Withiv. Все права защищены. Не является публичной офертой (ст. 437 ГК РФ).</p>
                 <button type="button" onclick="openPrivacy()" class="hover:text-brand_dark transition-colors underline underline-offset-4">Политика конфиденциальности</button>
             </div>
@@ -540,7 +550,7 @@
         const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop';
         let globalTours = [];
 
-        // Автоматическое удаление однотонного фона у logo.jpg в прозрачный PNG
+        // Перевод logo.jpg в чистый прозрачный PNG без белого фона и ореола
         (function() {
             function keyOutLogoBackground(img) {
                 if (!img || !img.naturalWidth || img.dataset.keyed === '1') return;
@@ -553,14 +563,17 @@
 
                     const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                     const d = imgData.data;
-                    const bgR = d[0], bgG = d[1], bgB = d[2];
 
                     for (let i = 0; i < d.length; i += 4) {
-                        const diff = Math.abs(d[i] - bgR) + Math.abs(d[i + 1] - bgG) + Math.abs(d[i + 2] - bgB);
-                        if (diff < 45) {
+                        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        if (lum >= 242) {
                             d[i + 3] = 0;
-                        } else if (diff < 85) {
-                            d[i + 3] = Math.round(((diff - 45) / 40) * 255);
+                        } else {
+                            const alpha = Math.min(255, Math.round(((242 - lum) / 185) * 255));
+                            d[i] = 24;
+                            d[i + 1] = 28;
+                            d[i + 2] = 26;
+                            d[i + 3] = alpha;
                         }
                     }
 
@@ -571,13 +584,18 @@
                         el.src = cleanUrl;
                         el.classList.add('logo-ready');
                     });
-                } catch (e) {}
+                } catch (e) {
+                    document.querySelectorAll('.withiv-logo').forEach(el => el.classList.add('logo-ready'));
+                }
             }
 
             const firstLogo = document.querySelector('.withiv-logo');
             if (firstLogo) {
-                if (firstLogo.complete) keyOutLogoBackground(firstLogo);
-                else firstLogo.addEventListener('load', () => keyOutLogoBackground(firstLogo));
+                if (firstLogo.complete && firstLogo.naturalWidth > 0) {
+                    keyOutLogoBackground(firstLogo);
+                } else {
+                    firstLogo.addEventListener('load', () => keyOutLogoBackground(firstLogo));
+                }
             }
         })();
 
