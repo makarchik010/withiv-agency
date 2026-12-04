@@ -12,86 +12,150 @@
             theme: {
                 extend: {
                     colors: {
-                        brand_dark: '#1B3B2B',
-                        brand_bg: '#F7F4EF',
-                        brand_accent: '#C59B27'
+                        brand_dark: '#19392E',
+                        brand_bg: '#F6F2E9',
+                        brand_accent: '#C5A059',
+                        brand_sky: '#DCECEF'
                     }
                 }
             }
         }
     </script>
+    <style>
+        input, select, textarea { font-size: 16px !important; }
+    </style>
 </head>
 <body class="bg-brand_bg text-brand_dark min-h-screen font-sans antialiased">
 
     <!-- ЭКРАН АВТОРИЗАЦИИ -->
     <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
-        <div class="bg-white p-8 rounded-lg shadow-lg max-w-sm w-full border border-brand_dark/10">
+        <div class="bg-white p-8 rounded-2xl shadow-lg max-w-sm w-full border border-brand_dark/10">
             <h1 class="text-2xl font-bold text-center mb-2">WITHIV ADMIN</h1>
-            <p class="text-xs text-center text-brand_dark/60 mb-6">Управление турами и отзывами</p>
+            <p class="text-xs text-center text-brand_dark/60 mb-6">Управление турами, странами и отзывами</p>
             <form id="login-form" class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider mb-1">Пароль доступа</label>
-                    <input type="password" id="admin-pass-input" required placeholder="Введите пароль" class="w-full px-4 py-3 border border-brand_dark/20 rounded focus:outline-none focus:border-brand_dark">
+                    <input type="password" id="admin-pass-input" required placeholder="Введите пароль" class="w-full px-4 py-3 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark">
                 </div>
-                <button type="submit" class="w-full py-3 bg-brand_dark text-white font-semibold rounded hover:bg-brand_dark/90 transition">Войти</button>
+                <button type="submit" class="w-full py-3 bg-brand_dark text-white font-semibold rounded-xl hover:bg-brand_dark/90 transition">Войти</button>
             </form>
         </div>
     </div>
 
     <!-- ОСНОВНАЯ ПАНЕЛЬ -->
     <div id="admin-panel" class="hidden max-w-4xl mx-auto p-4 md:p-8">
-        <header class="flex justify-between items-center pb-6 border-b border-brand_dark/10 mb-8">
+        <header class="flex justify-between items-center pb-6 border-b border-brand_dark/10 mb-6">
             <div>
-                <h1 class="text-2xl font-bold">Панель управления Withiv</h1>
+                <h1 class="text-xl md:text-2xl font-bold">Панель управления Withiv</h1>
                 <p class="text-xs text-brand_dark/60">Все изменения сразу появляются на сайте</p>
             </div>
             <button onclick="logout()" class="text-xs font-semibold text-red-600 hover:underline">Выйти</button>
         </header>
 
         <!-- ВКЛАДКИ -->
-        <div class="flex gap-4 mb-8">
-            <button onclick="switchTab('tours')" id="tab-btn-tours" class="px-5 py-2.5 bg-brand_dark text-white text-sm font-semibold rounded transition">Интересные предложения</button>
-            <button onclick="switchTab('reviews')" id="tab-btn-reviews" class="px-5 py-2.5 bg-white text-brand_dark border border-brand_dark/20 text-sm font-semibold rounded transition">Отзывы</button>
+        <div class="flex flex-wrap gap-2.5 mb-8">
+            <button onclick="switchTab('countries')" id="tab-btn-countries" class="px-4 py-2.5 bg-brand_dark text-white text-sm font-semibold rounded-xl transition">Проверено лично (Страны)</button>
+            <button onclick="switchTab('tours')" id="tab-btn-tours" class="px-4 py-2.5 bg-white text-brand_dark border border-brand_dark/20 text-sm font-semibold rounded-xl transition">Интересные предложения</button>
+            <button onclick="switchTab('reviews')" id="tab-btn-reviews" class="px-4 py-2.5 bg-white text-brand_dark border border-brand_dark/20 text-sm font-semibold rounded-xl transition">Отзывы</button>
+        </div>
+
+        <!-- РАЗДЕЛ: ПРОВЕРЕНО ЛИЧНО (СТРАНЫ) -->
+        <div id="section-countries" class="space-y-8">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand_dark/10">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 id="country-form-title" class="text-lg font-bold">Добавить страну на карту</h2>
+                    <button type="button" id="country-cancel-edit" onclick="resetCountryForm()" class="hidden text-xs font-semibold text-brand_dark/60 hover:text-brand_dark underline">Отменить редактирование</button>
+                </div>
+
+                <form id="country-form" class="space-y-4">
+                    <input type="hidden" id="country-edit-row" value="">
+                    <input type="hidden" id="country-existing-photo" value="">
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase mb-1">Страна или направление *</label>
+                            <input type="text" id="country-name" list="countries-presets" required placeholder="Например: Мальдивы" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
+                            <datalist id="countries-presets">
+                                <option value="Мексика"><option value="Куба"><option value="Испания"><option value="Греция и Крит">
+                                <option value="Кипр"><option value="Турция"><option value="Египет"><option value="ОАЭ">
+                                <option value="Катар"><option value="Бахрейн"><option value="Таиланд"><option value="Китай">
+                                <option value="Филиппины"><option value="Азербайджан"><option value="Чехия"><option value="Белоруссия">
+                                <option value="Мальдивы"><option value="Абхазия"><option value="Корея"><option value="Индонезия">
+                                <option value="Сингапур"><option value="Россия, Камчатка"><option value="Россия, Сахалин">
+                            </datalist>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase mb-1">Короткий тег (плашка)</label>
+                            <input type="text" id="country-tag" placeholder="Например: Океан и релакс" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase mb-1">Стоимость путёвки (по желанию)</label>
+                            <input type="text" id="country-cost" placeholder="Например: 210 000 ₽ на двоих" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Цитата / личное впечатление *</label>
+                        <textarea id="country-impression" rows="3" required placeholder="Опишите ваши впечатления, отель, пляж или яркий момент из поездки..." class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Фотография из поездки <span id="country-photo-req">*</span></label>
+                        <input type="file" id="country-photo-file" accept="image/*" class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand_dark file:text-white hover:file:bg-brand_dark/90">
+                        <p class="text-[11px] text-brand_dark/55 mt-1.5">Подходит любое фото (горизонтальное или вертикальное с телефона) — ИИ автоматически выровняет масштаб и центрирует кадр на сайте</p>
+                    </div>
+
+                    <button type="submit" id="country-submit-btn" class="px-6 py-3 bg-brand_accent text-white font-bold rounded-xl hover:opacity-90 transition">Добавить на карту</button>
+                </form>
+            </div>
+
+            <!-- СПИСОК СТРАН НА КАРТЕ -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand_dark/10">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-base font-bold">Страны на вашей карте (<span id="countries-count">0</span>)</h3>
+                    <span class="text-xs text-brand_dark/50">Нажмите «Изменить», чтобы поменять фото, текст или добавить цену</span>
+                </div>
+                <div id="admin-countries-list" class="space-y-3 text-sm text-brand_dark/70">Загрузка...</div>
+            </div>
         </div>
 
         <!-- РАЗДЕЛ: ТУРЫ -->
-        <div id="section-tours" class="space-y-8">
-            <div class="bg-white p-6 rounded-lg shadow-sm border border-brand_dark/10">
+        <div id="section-tours" class="hidden space-y-8">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand_dark/10">
                 <h2 class="text-lg font-bold mb-4">Добавить новое предложение</h2>
                 <form id="add-tour-form" class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Название отеля / тура *</label>
-                            <input type="text" id="tour-title" required placeholder="Например: Rixos Premium Belek 5*" class="w-full px-3 py-2 border border-brand_dark/20 rounded">
+                            <input type="text" id="tour-title" required placeholder="Например: Rixos Premium Belek 5*" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Страна и курорт *</label>
-                            <input type="text" id="tour-location" required placeholder="Например: Турция, Белек" class="w-full px-3 py-2 border border-brand_dark/20 rounded">
+                            <input type="text" id="tour-location" required placeholder="Например: Турция, Белек" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Цена *</label>
-                            <input type="text" id="tour-price" required placeholder="Например: от 245 000 ₽" class="w-full px-3 py-2 border border-brand_dark/20 rounded">
+                            <input type="text" id="tour-price" required placeholder="Например: от 245 000 ₽" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Краткие детали (плашка)</label>
-                            <input type="text" id="tour-details" placeholder="7 ночей • Ультра всё включено • Вылет из Казани" class="w-full px-3 py-2 border border-brand_dark/20 rounded">
+                            <input type="text" id="tour-details" placeholder="7 ночей • Ультра всё включено • Вылет из Казани" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase mb-1">Подробное описание</label>
-                        <textarea id="tour-desc" rows="3" placeholder="Почему стоит выбрать этот отель, особенности пляжа, фишки..." class="w-full px-3 py-2 border border-brand_dark/20 rounded"></textarea>
+                        <textarea id="tour-desc" rows="3" placeholder="Почему стоит выбрать этот отель, особенности пляжа, фишки..." class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl"></textarea>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase mb-1">Фотография отеля *</label>
-                        <input type="file" id="tour-photo-file" accept="image/*" required class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-brand_dark file:text-white hover:file:bg-brand_dark/90">
-                        <p class="text-[11px] text-brand_dark/50 mt-1">Фото автоматически сожмется для быстрой загрузки сайта</p>
+                        <label class="block text-xs font-bold uppercase mb-1">Фотография отеля или баннер *</label>
+                        <input type="file" id="tour-photo-file" accept="image/*" required class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand_dark file:text-white hover:file:bg-brand_dark/90">
+                        <p class="text-[11px] text-brand_dark/55 mt-1.5">Подходит любое фото или готовый баннер с текстом — система автоматически подстроит кадр под карточку и окно «Подробнее»</p>
                     </div>
-                    <button type="submit" id="tour-submit-btn" class="px-6 py-3 bg-brand_accent text-white font-bold rounded hover:opacity-90 transition">Опубликовать тур</button>
+                    <button type="submit" id="tour-submit-btn" class="px-6 py-3 bg-brand_accent text-white font-bold rounded-xl hover:opacity-90 transition">Опубликовать тур</button>
                 </form>
             </div>
 
-            <!-- СПИСОК ТЕКУЩИХ ТУРОВ -->
-            <div class="bg-white p-6 rounded-lg shadow-sm border border-brand_dark/10">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand_dark/10">
                 <h3 class="text-base font-bold mb-4">Текущие предложения на сайте</h3>
                 <div id="admin-tours-list" class="space-y-3 text-sm text-brand_dark/70">Загрузка...</div>
             </div>
@@ -99,33 +163,32 @@
 
         <!-- РАЗДЕЛ: ОТЗЫВЫ -->
         <div id="section-reviews" class="hidden space-y-8">
-            <div class="bg-white p-6 rounded-lg shadow-sm border border-brand_dark/10">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand_dark/10">
                 <h2 class="text-lg font-bold mb-4">Добавить отзыв клиента</h2>
                 <form id="add-review-form" class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Имя клиента *</label>
-                            <input type="text" id="rev-name" required placeholder="Например: Елена и Сергей" class="w-full px-3 py-2 border border-brand_dark/20 rounded">
+                            <input type="text" id="rev-name" required placeholder="Например: Елена и Сергей" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Куда летали (страна)</label>
-                            <input type="text" id="rev-location" placeholder="Например: Дагестан" class="w-full px-3 py-2 border border-brand_dark/20 rounded">
+                            <input type="text" id="rev-location" placeholder="Например: Турция" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Дата написания</label>
-                            <input type="text" id="rev-date" placeholder="Например: 15.11.2026" class="w-full px-3 py-2 border border-brand_dark/20 rounded">
+                            <input type="text" id="rev-date" placeholder="Например: 04.12.2026" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase mb-1">Текст отзыва *</label>
-                        <textarea id="rev-text" rows="3" required placeholder="Вставьте текст отзыва..." class="w-full px-3 py-2 border border-brand_dark/20 rounded"></textarea>
+                        <textarea id="rev-text" rows="3" required placeholder="Вставьте текст отзыва..." class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl"></textarea>
                     </div>
-                    <button type="submit" id="rev-submit-btn" class="px-6 py-3 bg-brand_accent text-white font-bold rounded hover:opacity-90 transition">Опубликовать отзыв</button>
+                    <button type="submit" id="rev-submit-btn" class="px-6 py-3 bg-brand_accent text-white font-bold rounded-xl hover:opacity-90 transition">Опубликовать отзыв</button>
                 </form>
             </div>
 
-            <!-- СПИСОК ТЕКУЩИХ ОТЗЫВОВ -->
-            <div class="bg-white p-6 rounded-lg shadow-sm border border-brand_dark/10">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand_dark/10">
                 <h3 class="text-base font-bold mb-4">Текущие отзывы на сайте</h3>
                 <div id="admin-reviews-list" class="space-y-3 text-sm text-brand_dark/70">Загрузка...</div>
             </div>
@@ -137,11 +200,78 @@
         const CLOUDINARY_CLOUD_NAME = 'g9u4par5';
         const CLOUDINARY_UPLOAD_PRESET = 'withiv_preset';
 
-        let adminPassword = localStorage.getItem('withiv_admin_pass') || '';
+        // База координат и стартовых 21 страны для синхронизации
+        const GEO_LOOKUP = {
+            'мексика': { flag: '🇲🇽', coords: '254,192' },
+            'куба': { flag: '🇨🇺', coords: '279,189' },
+            'испания': { flag: '🇪🇸', coords: '484,146' },
+            'греция': { flag: '🇬🇷', coords: '566,144' },
+            'крит': { flag: '🇬🇷', coords: '566,144' },
+            'кипр': { flag: '🇨🇾', coords: '590,156' },
+            'турция': { flag: '🇹🇷', coords: '598,146' },
+            'египет': { flag: '🇪🇬', coords: '584,184' },
+            'оаэ': { flag: '🇦🇪', coords: '658,183' },
+            'дубай': { flag: '🇦🇪', coords: '658,183' },
+            'катар': { flag: '🇶🇦', coords: '644,178' },
+            'бахрейн': { flag: '🇧🇭', coords: '638,174' },
+            'таиланд': { flag: '🇹🇭', coords: '785,222' },
+            'китай': { flag: '🇨🇳', coords: '825,162' },
+            'филиппины': { flag: '🇵🇭', coords: '840,218' },
+            'азербайджан': { flag: '🇦🇿', coords: '626,138' },
+            'чехия': { flag: '🇨🇿', coords: '534,118' },
+            'белоруссия': { flag: '🇧🇾', coords: '562,104' },
+            'беларусь': { flag: '🇧🇾', coords: '562,104' },
+            'мальдивы': { flag: '🇲🇻', coords: '704,238' },
+            'абхазия': { flag: '🇬🇪', coords: '608,138' },
+            'корея': { flag: '🇰🇷', coords: '874,146' },
+            'индонезия': { flag: '🇮🇩', coords: '820,273' },
+            'бали': { flag: '🇮🇩', coords: '820,273' },
+            'сингапур': { flag: '🇸🇬', coords: '788,246' },
+            'камчатка': { flag: '🇷🇺', coords: '941,100' },
+            'сахалин': { flag: '🇷🇺', coords: '896,119' },
+            'россия': { flag: '🇷🇺', coords: '650,95' },
+            'вьетнам': { flag: '🇻🇳', coords: '802,222' },
+            'шри-ланка': { flag: '🇱🇰', coords: '728,230' },
+            'италия': { flag: '🇮🇹', coords: '528,136' },
+            'франция': { flag: '🇫🇷', coords: '498,126' }
+        };
 
-        if (adminPassword) {
-            showPanel();
+        const DEFAULT_COUNTRIES_SEED = [
+            ['Мексика', '🇲🇽', 'История и океан', 'Прикоснулась к истории цивилизации майя в Чичен-Ице — одном из семи новых чудес света', '', 'https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1000&auto=format&fit=crop', '254,192'],
+            ['Куба', '🇨🇺', 'Ритмы Карибов', 'Танцевала с местными жителями, погружаясь в атмосферу острова', '', 'https://images.unsplash.com/photo-1500759285222-a95626b934cb?q=80&w=1000&auto=format&fit=crop', '279,189'],
+            ['Испания', '🇪🇸', 'Средиземноморье и стиль', 'Подберу солнечные курорты, гастрономию и маршруты по побережью Испании под ваш ритм отдыха', '', 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=1000&auto=format&fit=crop', '484,146'],
+            ['Греция и Крит', '🇬🇷', 'Гастрономия и острова', 'Открывала страну через её гастрономические традиции и островной отдых', '', 'https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1000&auto=format&fit=crop', '566,144'],
+            ['Кипр', '🇨🇾', 'Пляжи и мягкий климат', 'Отличный вариант для спокойного пляжного отпуска, семейных отелей и прогулок у моря', '', 'https://images.unsplash.com/photo-1580541631950-7282082b533a?q=80&w=1000&auto=format&fit=crop', '590,156'],
+            ['Турция', '🇹🇷', 'Всё включено и VIP', 'Лично знаю отели разных категорий — от семейных курортов до премиального отдыха', '', 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop', '598,146'],
+            ['Египет', '🇪🇬', 'Красное море и рифы', 'Подскажу отели с живыми коралловыми рифами, хорошим входом в море и комфортными условиями для детей', '', 'https://images.unsplash.com/photo-1539768942893-daf53e448371?q=80&w=1000&auto=format&fit=crop', '584,184'],
+            ['ОАЭ', '🇦🇪', 'Персидский залив', 'Поднялась на Бурдж-Халифу — самый высокий небоскрёб мира, и отлично знаю городские и пляжные отели ОАЭ', '', 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1000&auto=format&fit=crop', '658,183'],
+            ['Катар', '🇶🇦', 'Современный Восток', 'Сочетание стильных отелей, чистого залива и удобной стыковки для дальних путешествий', '', 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop', '644,178'],
+            ['Бахрейн', '🇧🇭', 'Островной отдых', 'Уютное направление в Персидском заливе для смены обстановки и спокойного отдыха у воды', '', 'https://images.unsplash.com/photo-1548574505-5e239809ee19?q=80&w=1000&auto=format&fit=crop', '638,174'],
+            ['Таиланд', '🇹🇭', 'Тропики и острова', 'Помогу выбрать между активными курортами, уединёнными островами и насыщенной программой поездок', '', 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1000&auto=format&fit=crop', '785,222'],
+            ['Китай', '🇨🇳', 'Масштаб и контрасты', 'Подберу маршруты и курорты в Китае с учётом логистики, перелётов и задач поездки', '', 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop', '825,162'],
+            ['Филиппины', '🇵🇭', 'Дикая природа', 'Плавала с китовыми акулами', '', 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1000&auto=format&fit=crop', '840,218'],
+            ['Азербайджан', '🇦🇿', 'Кавказ и гостеприимство', 'Отличный вариант для коротких поездок, гастрономических впечатлений и знакомства с Баку', '', 'https://images.unsplash.com/photo-1565008576549-57569a49371d?q=80&w=1000&auto=format&fit=crop', '626,138'],
+            ['Чехия', '🇨🇿', 'Европейская классика', 'Старинная архитектура, прогулки по историческим улочкам и размеренный европейский отдых', '', 'https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=1000&auto=format&fit=crop', '534,118'],
+            ['Белоруссия', '🇧🇾', 'Природа и санатории', 'Ухоженная природа, оздоровительные программы и спокойные поездки без сложных перелётов', '', 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop', '562,104'],
+            ['Мальдивы', '🇲🇻', 'Океан и релакс', 'Плавала с гигантскими скатами-мантами', '', 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1000&auto=format&fit=crop', '704,238'],
+            ['Абхазия', '🇬🇪', 'Горы и Чёрное море', 'Живописные горные озёра, водопады и спокойный отдых у моря', '', 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop', '608,138'],
+            ['Корея', '🇰🇷', 'Современная Азия', 'Динамичные мегаполисы, культура и яркие впечатления в поездке по Южной Корее', '', 'https://images.unsplash.com/photo-1538485399081-7191377e8241?q=80&w=1000&auto=format&fit=crop', '874,146'],
+            ['Индонезия', '🇮🇩', 'Джунгли и острова', 'Испытала адреналин на качелях над джунглями и сплавлялась по горной реке на Бали', '', 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop', '820,273'],
+            ['Сингапур', '🇸🇬', 'Город будущего', 'Побывала в футуристическом саду гигантских светящихся деревьев', '', 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1000&auto=format&fit=crop', '788,246']
+        ];
+
+        function resolveGeoMeta(countryName) {
+            const lower = String(countryName || '').toLowerCase();
+            for (const key of Object.keys(GEO_LOOKUP)) {
+                if (lower.includes(key)) return GEO_LOOKUP[key];
+            }
+            return { flag: '🌍', coords: '560,140' };
         }
+
+        let adminPassword = localStorage.getItem('withiv_admin_pass') || '';
+        let cachedCountriesList = [];
+
+        if (adminPassword) showPanel();
 
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -177,16 +307,13 @@
         }
 
         function switchTab(tab) {
-            const isTours = tab === 'tours';
-            document.getElementById('section-tours').classList.toggle('hidden', !isTours);
-            document.getElementById('section-reviews').classList.toggle('hidden', isTours);
-
-            document.getElementById('tab-btn-tours').className = isTours
-                ? 'px-5 py-2.5 bg-brand_dark text-white text-sm font-semibold rounded transition'
-                : 'px-5 py-2.5 bg-white text-brand_dark border border-brand_dark/20 text-sm font-semibold rounded transition';
-            document.getElementById('tab-btn-reviews').className = !isTours
-                ? 'px-5 py-2.5 bg-brand_dark text-white text-sm font-semibold rounded transition'
-                : 'px-5 py-2.5 bg-white text-brand_dark border border-brand_dark/20 text-sm font-semibold rounded transition';
+            ['countries', 'tours', 'reviews'].forEach(t => {
+                const isActive = t === tab;
+                document.getElementById(`section-${t}`).classList.toggle('hidden', !isActive);
+                document.getElementById(`tab-btn-${t}`).className = isActive
+                    ? 'px-4 py-2.5 bg-brand_dark text-white text-sm font-semibold rounded-xl transition'
+                    : 'px-4 py-2.5 bg-white text-brand_dark border border-brand_dark/20 text-sm font-semibold rounded-xl transition';
+            });
         }
 
         async function postToGAS(payload) {
@@ -207,14 +334,13 @@
             return data;
         }
 
-        function compressImage(file, maxWidth = 1200, quality = 0.8) {
+        function compressImage(file, maxWidth = 1400, quality = 0.84) {
             return new Promise((resolve) => {
                 if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
                     resolve(file);
                     return;
                 }
-
-                const timeout = setTimeout(() => resolve(file), 3000);
+                const timeout = setTimeout(() => resolve(file), 3500);
                 const reader = new FileReader();
                 reader.onerror = () => { clearTimeout(timeout); resolve(file); };
                 reader.readAsDataURL(file);
@@ -267,6 +393,84 @@
             return data.secure_url;
         }
 
+        // Редактирование существующей страны
+        window.editCountry = function(idx) {
+            const c = cachedCountriesList[idx];
+            if (!c) return;
+            document.getElementById('country-edit-row').value = c.row_index || '';
+            document.getElementById('country-existing-photo').value = c['Фото'] || '';
+            document.getElementById('country-name').value = c['Страна'] || '';
+            document.getElementById('country-tag').value = c['Тег'] || '';
+            document.getElementById('country-cost').value = c['Стоимость'] || '';
+            document.getElementById('country-impression').value = c['Впечатление'] || '';
+
+            document.getElementById('country-form-title').innerText = `Редактирование: ${c['Страна']}`;
+            document.getElementById('country-submit-btn').innerText = 'Сохранить изменения';
+            document.getElementById('country-photo-req').innerText = '(оставьте пустым, чтобы оставить текущее фото)';
+            document.getElementById('country-cancel-edit').classList.remove('hidden');
+            document.getElementById('section-countries').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.resetCountryForm = function() {
+            document.getElementById('country-form').reset();
+            document.getElementById('country-edit-row').value = '';
+            document.getElementById('country-existing-photo').value = '';
+            document.getElementById('country-form-title').innerText = 'Добавить страну на карту';
+            document.getElementById('country-submit-btn').innerText = 'Добавить на карту';
+            document.getElementById('country-photo-req').innerText = '*';
+            document.getElementById('country-cancel-edit').classList.add('hidden');
+        };
+
+        // Добавление / обновление страны
+        document.getElementById('country-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('country-submit-btn');
+            const origText = btn.innerText;
+            const editRow = document.getElementById('country-edit-row').value;
+            const fileInput = document.getElementById('country-photo-file');
+            const file = fileInput.files[0];
+
+            if (!editRow && !file) {
+                alert('Пожалуйста, выберите фотографию из поездки');
+                return;
+            }
+
+            btn.disabled = true;
+            try {
+                let photoUrl = document.getElementById('country-existing-photo').value;
+                if (file) {
+                    btn.innerText = 'Загружаем и подстраиваем фото...';
+                    photoUrl = await uploadToCloudinary(file);
+                }
+
+                const name = document.getElementById('country-name').value.trim();
+                const tag = document.getElementById('country-tag').value.trim() || 'Личный маршрут';
+                const cost = document.getElementById('country-cost').value.trim();
+                const impression = document.getElementById('country-impression').value.trim();
+                const meta = resolveGeoMeta(name);
+
+                btn.innerText = 'Сохраняем на сайт...';
+                const row = [name, meta.flag, tag, impression, cost, photoUrl, meta.coords];
+
+                if (editRow) {
+                    await postToGAS({ action: 'country_update', row_index: Number(editRow), row });
+                    alert('Изменения по стране сохранены!');
+                } else {
+                    await postToGAS({ action: 'country_add', row });
+                    alert('Страна добавлена на карту!');
+                }
+
+                resetCountryForm();
+                loadAdminData();
+            } catch (err) {
+                if (err.message !== 'Unauthorized') alert('Ошибка: ' + err.message);
+            } finally {
+                btn.innerText = origText;
+                btn.disabled = false;
+            }
+        });
+
+        // Добавление тура
         document.getElementById('add-tour-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('tour-submit-btn');
@@ -302,6 +506,7 @@
             }
         });
 
+        // Добавление отзыва
         document.getElementById('add-review-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('rev-submit-btn');
@@ -344,21 +549,52 @@
 
         async function loadAdminData() {
             try {
-                const [toursRes, revRes] = await Promise.all([
+                const [countriesRes, toursRes, revRes] = await Promise.all([
+                    fetch(`${GAS_API_URL}?action=countries&_t=${Date.now()}`),
                     fetch(`${GAS_API_URL}?action=tours&_t=${Date.now()}`),
                     fetch(`${GAS_API_URL}?action=reviews&_t=${Date.now()}`)
                 ]);
+
+                let countries = await countriesRes.json();
                 const tours = await toursRes.json();
                 const reviews = await revRes.json();
 
+                // Если лист Countries ещё пустой — автоматически переносим туда текущие 21 страну с сайта
+                if (!Array.isArray(countries) || countries.length === 0) {
+                    await postToGAS({ action: 'country_seed', rows: DEFAULT_COUNTRIES_SEED });
+                    const retryRes = await fetch(`${GAS_API_URL}?action=countries&_t=${Date.now()}`);
+                    countries = await retryRes.json();
+                }
+
+                cachedCountriesList = Array.isArray(countries) ? countries : [];
+                document.getElementById('countries-count').innerText = cachedCountriesList.length;
+
+                document.getElementById('admin-countries-list').innerHTML = cachedCountriesList.length
+                    ? cachedCountriesList.map((c, idx) => `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-brand_bg rounded-xl border border-brand_dark/10">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img src="${c['Фото'] || ''}" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-brand_sky">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-brand_dark truncate">${c['Флаг'] || '🌍'} ${c['Страна'] || ''} ${c['Стоимость'] ? `<span class="ml-1.5 text-xs font-semibold text-brand_accent">(${c['Стоимость']})</span>` : ''}</p>
+                                    <p class="text-xs text-brand_dark/70 line-clamp-1">${c['Впечатление'] || ''}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                <button onclick="editCountry(${idx})" class="px-3 py-1.5 bg-white border border-brand_dark/15 text-brand_dark text-xs font-bold rounded-lg hover:bg-brand_dark hover:text-white transition">Изменить</button>
+                                <button onclick="deleteItem('country', ${c.row_index})" class="px-3 py-1.5 bg-red-100 text-red-700 text-xs font-bold rounded-lg hover:bg-red-200 transition">Удалить</button>
+                            </div>
+                        </div>
+                    `).join('')
+                    : 'Стран пока нет';
+
                 document.getElementById('admin-tours-list').innerHTML = tours.length
                     ? tours.map((t) => `
-                        <div class="flex justify-between items-center p-3 bg-brand_bg rounded border border-brand_dark/10">
+                        <div class="flex justify-between items-center p-3 bg-brand_bg rounded-xl border border-brand_dark/10">
                             <div>
                                 <p class="font-bold text-brand_dark">${t['Название'] || ''}</p>
                                 <p class="text-xs">${t['Локация'] || ''} — ${t['Цена'] || ''}</p>
                             </div>
-                            <button onclick="deleteItem('tour', ${t.row_index})" class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded hover:bg-red-200">Удалить</button>
+                            <button onclick="deleteItem('tour', ${t.row_index})" class="px-3 py-1.5 bg-red-100 text-red-700 text-xs font-bold rounded-lg hover:bg-red-200">Удалить</button>
                         </div>
                     `).join('')
                     : 'Туров пока нет';
@@ -372,12 +608,12 @@
                         const meta = [country, revDate].filter(Boolean).join(' • ');
 
                         return `
-                        <div class="flex justify-between items-center p-3 bg-brand_bg rounded border border-brand_dark/10">
+                        <div class="flex justify-between items-center p-3 bg-brand_bg rounded-xl border border-brand_dark/10">
                             <div class="pr-4">
                                 <p class="font-bold text-brand_dark">${name} ${meta ? `<span class="font-normal text-xs text-brand_dark/60">(${meta})</span>` : ''}</p>
                                 <p class="text-xs line-clamp-1">${text}</p>
                             </div>
-                            <button onclick="deleteItem('review', ${r.row_index})" class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded hover:bg-red-200 shrink-0">Удалить</button>
+                            <button onclick="deleteItem('review', ${r.row_index})" class="px-3 py-1.5 bg-red-100 text-red-700 text-xs font-bold rounded-lg hover:bg-red-200 shrink-0">Удалить</button>
                         </div>`;
                     }).join('')
                     : 'Отзывов пока нет';
