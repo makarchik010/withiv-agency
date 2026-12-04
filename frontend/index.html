@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
 <head>
-    <meta name="yandex-verification" content="5236d40df74bd165" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Турагентство Withiv — Не просто туры. Впечатления на всю жизнь | Поиск по 80 туроператорам</title>
@@ -9,8 +8,9 @@
     <meta name="keywords" content="турагентство withiv, withiv travel, турагентство визив, не просто туры впечатления на всю жизнь, поиск туров онлайн, горящие туры, подбор тура по всем туроператорам, туры в Турцию, Египет, ОАЭ, Таиланд, Мальдивы, Индонезию, Сингапур, Мексику, Кубу, Испанию, Грецию, Кипр, Катар, Бахрейн, Китай, Корею, Азербайджан, Чехию, Белоруссию, Абхазию, Филиппины">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://travel.iv-group.pro/">
-  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/logo.jpg">
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/logo.jpg">
+
     <!-- Open Graph -->
     <meta property="og:title" content="Турагентство Withiv — Не просто туры. Впечатления на всю жизнь">
     <meta property="og:description" content="Индивидуальный подбор путешествий и сравнение цен 80 туроператоров в реальном времени от эксперта с личным опытом в 21 стране.">
@@ -461,18 +461,18 @@
                     <div id="map-chips-container" class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-brand_dark/8"></div>
                 </div>
 
-                <!-- Карточка выбранного направления с умным AI-кадрированием любых фото -->
+                <!-- Карточка выбранного направления -->
                 <div class="lg:col-span-5 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm flex flex-col">
-                    <div class="relative h-60 sm:h-72 bg-brand_sky overflow-hidden">
-                        <img id="exp-photo-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-45">
-                        <img id="exp-photo" src="" alt="Направление" class="relative z-10 w-full h-full object-cover transition-all duration-500">
-                        <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#19392E]/80 via-transparent to-transparent"></div>
+                    <div class="relative h-64 sm:h-72 bg-brand_dark overflow-hidden flex items-center justify-center">
+                        <img id="exp-photo-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-50">
+                        <img id="exp-photo" src="" alt="Направление" class="relative z-10 w-full h-full object-contain transition-all duration-500">
+                        <div class="absolute inset-x-0 bottom-0 h-28 z-20 bg-gradient-to-t from-[#19392E]/90 via-[#19392E]/45 to-transparent pointer-events-none"></div>
                         <div class="absolute bottom-4 left-5 right-5 z-30 flex items-end justify-between gap-2 text-white">
                             <div>
                                 <span id="exp-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest bg-brand_accent px-2.5 py-1 rounded-full mb-1.5">Личный маршрут</span>
-                                <h3 id="exp-title" class="type-h3 text-white">Мексика</h3>
+                                <h3 id="exp-title" class="type-h3 text-white">Сингапур</h3>
                             </div>
-                            <span id="exp-counter" class="text-xs font-semibold text-white/85 tabular">1 / 21</span>
+                            <span id="exp-counter" class="text-xs font-semibold text-white/85 tabular">1 / 28</span>
                         </div>
                     </div>
 
@@ -483,7 +483,7 @@
                                 <span id="exp-cost-badge" style="display: none;" class="hidden inline-flex items-center px-3 py-1 rounded-full bg-brand_sky/80 text-brand_dark text-xs font-bold tabular"></span>
                             </div>
                             <blockquote id="exp-impression" class="text-base sm:text-lg font-medium text-brand_dark leading-relaxed">
-                                «Прикоснулась к истории цивилизации майя в Чичен-Ице — одном из семи новых чудес света»
+                                «Побывала на панорамной площадке с видом на Marina Bay Sands и в футуристическом саду светящихся деревьев»
                             </blockquote>
                         </div>
 
@@ -510,15 +510,13 @@
 
     <!-- Interesting Offers -->
     <section id="tours" class="py-16 md:py-24 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
-    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-8 md:mb-12 gap-5">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-8 md:mb-12 gap-5">
             <div>
                 <span class="type-label text-brand_accent block mb-2">Подборка агентства</span>
                 <h2 class="type-h2">Интересные предложения</h2>
             </div>
 
             <div id="filter-tabs" class="flex flex-wrap gap-2 w-full lg:w-auto"></div>
-        </div>
-            <div id="filter-tabs" class="flex gap-2 overflow-x-auto pb-2 w-full md:w-auto hide-scrollbar"></div>
         </div>
 
         <div id="tours-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -551,7 +549,7 @@
         </div>
     </section>
 
-    <!-- Quick View Modal (с умной адаптацией баннеров и любых фото, чтобы ничего не обрезалось) -->
+    <!-- Quick View Modal -->
     <div id="tour-modal" style="display: none;" class="fixed inset-0 z-[1050] hidden items-end md:items-center justify-center sm:p-6 modal-closed">
         <div id="modal-backdrop" class="absolute inset-0 bg-brand_dark/75 backdrop-blur-md opacity-0" onclick="closeModal()"></div>
 
@@ -561,7 +559,6 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
 
-            <!-- Блок изображения с размытой подложкой и цельным отображением баннеров/вертикальных кадров -->
             <div class="w-full md:w-1/2 min-h-[240px] sm:min-h-[290px] md:min-h-[420px] bg-brand_dark shrink-0 relative overflow-hidden flex items-center justify-center">
                 <img id="modal-img-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-55">
                 <img id="modal-img" src="" alt="Тур" class="relative z-10 w-full h-full max-h-[340px] md:max-h-full object-contain">
@@ -849,41 +846,45 @@
             }
         })();
 
-        // Умная AI-оптимизация Cloudinary: c_fill,g_auto центрирует лица и ключевые объекты
-        function optimizeCloudinaryUrl(url, width = 900, height = null) {
+        // Сохранение исходных пропорций без обрезки текста и лиц
+        function optimizeCloudinaryUrl(url, width = 900) {
             if (!url || !String(url).startsWith('http')) return FALLBACK_IMAGE;
             if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
-                const transform = height
-                    ? `c_fill,g_auto,f_auto,q_auto,w_${width},h_${height}`
-                    : `c_limit,f_auto,q_auto,w_${width}`;
-                return url.replace(/\/upload\/(?:[^/]+\/)?/, `/upload/${transform}/`);
+                return url.replace(/\/upload\/(?:[^/]+\/)?/, `/upload/c_limit,f_auto,q_auto,w_${width}/`);
             }
             return url;
         }
 
-        // Базовый список 21 страны для мгновенного отображения (0 мс до ответа сервера)
+        // Базовый список 28 локаций для мгновенного отображения (0 мс до ответа сервера)
         let expertDestinations = [
+            { flag: '🇸🇬', name: 'Сингапур', tag: 'Город будущего', x: 788, y: 246, cost: '', impression: 'Побывала на панорамной площадке с видом на Marina Bay Sands и в футуристическом саду светящихся деревьев', image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇮🇩', name: 'Индонезия', tag: 'Джунгли и водопады', x: 820, y: 273, cost: '', impression: 'Испытала адреналин на качелях над джунглями, побывала у водопадов Бали и сплавлялась по горной реке', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇰🇷', name: 'Корея', tag: 'Традиции и мегаполисы', x: 874, y: 146, cost: '', impression: 'Открыла для себя Южную Корею — от древних буддийских храмов до динамичных современных кварталов', image: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇳', name: 'Китай, Шанхай', tag: 'Огни мегаполиса', x: 842, y: 166, cost: '', impression: 'Вечерняя прогулка по набережной Вайтань с видом на футуристические небоскрёбы Пудуна и телебашню «Жемчужина Востока»', image: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇳', name: 'Китай, Хайнань', tag: 'Тропический остров', x: 808, y: 198, cost: '', impression: 'Прогулка по стеклянным мостам над тропическими джунглями и пляжный отдых на острове Хайнань', image: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇹🇷', name: 'Турция', tag: 'Бухты и всё включено', x: 598, y: 146, cost: '', impression: 'Лично проверяла живописные бухты с яхтами и отели разных категорий — от семейных курортов до премиального отдыха', image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇹🇷', name: 'Турция, Стамбул', tag: 'Город двух континентов', x: 580, y: 138, cost: '', impression: 'Атмосферные улочки у Галатской башни, восточные базары и прогулки вдоль Босфора', image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇲🇻', name: 'Мальдивы', tag: 'Океан и релакс', x: 704, y: 238, cost: '', impression: 'Плавала с гигантскими скатами-мантами и отдыхала на уединённых виллах среди тропической зелени', image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇵🇭', name: 'Филиппины', tag: 'Дикая природа', x: 840, y: 218, cost: '', impression: 'Плавала с китовыми акулами и прошла каньонинг по бирюзовым горным рекам', image: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇧🇾', name: 'Белоруссия', tag: 'Масштаб и природа', x: 562, y: 104, cost: '', impression: 'Увидела легендарные карьерные самосвалы БЕЛАЗ вживую, ухоженную природу и оздоровительные курорты', image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇧🇭', name: 'Бахрейн', tag: 'Островной Восток', x: 638, y: 174, cost: '', impression: 'Исследовала древнюю крепость Калат-аль-Бахрейн и уютные курорты Персидского залива', image: 'https://images.unsplash.com/photo-1548574505-5e239809ee19?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇶🇦', name: 'Катар', tag: 'Восточный колорит', x: 644, y: 178, cost: '', impression: 'Знакомство с традициями соколиной охоты, стильными отелями Дохи и чистым заливом', image: 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇦🇪', name: 'ОАЭ', tag: 'Архитектура будущего', x: 658, y: 183, cost: '', impression: 'Поднялась на Бурдж-Халифу — самый высокий небоскрёб мира, и лично знаю городские и пляжные отели ОАЭ', image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇹🇭', name: 'Таиланд', tag: 'Тропики и джунгли', x: 785, y: 222, cost: '', impression: 'Сплав на бамбуковом плоту по лесной реке и подбор лучших пляжных островов Таиланда', image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇺', name: 'Куба', tag: 'Ритмы Карибов', x: 279, y: 189, cost: '', impression: 'Прогулки по колониальной Гаване, живая музыка и танцы с местными жителями', image: 'https://images.unsplash.com/photo-1500759285222-a95626b934cb?q=80&w=1000&auto=format&fit=crop' },
             { flag: '🇲🇽', name: 'Мексика', tag: 'История и океан', x: 254, y: 192, cost: '', impression: 'Прикоснулась к истории цивилизации майя в Чичен-Ице — одном из семи новых чудес света', image: 'https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇨🇺', name: 'Куба', tag: 'Ритмы Карибов', x: 279, y: 189, cost: '', impression: 'Танцевала с местными жителями, погружаясь в атмосферу острова', image: 'https://images.unsplash.com/photo-1500759285222-a95626b934cb?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇪🇸', name: 'Испания', tag: 'Средиземноморье и стиль', x: 484, y: 146, cost: '', impression: 'Подберу солнечные курорты, гастрономию и маршруты по побережью Испании под ваш ритм отдыха', image: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇬🇷', name: 'Греция и Крит', tag: 'Гастрономия и острова', x: 566, y: 144, cost: '', impression: 'Открывала страну через её гастрономические традиции и островной отдых', image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇨🇾', name: 'Кипр', tag: 'Пляжи и мягкий климат', x: 590, y: 156, cost: '', impression: 'Отличный вариант для спокойного пляжного отпуска, семейных отелей и прогулок у моря', image: 'https://images.unsplash.com/photo-1580541631950-7282082b533a?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇹🇷', name: 'Турция', tag: 'Всё включено и VIP', x: 598, y: 146, cost: '', impression: 'Лично знаю отели разных категорий — от семейных курортов до премиального отдыха', image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇪🇬', name: 'Египет', tag: 'Красное море и рифы', x: 584, y: 184, cost: '', impression: 'Подскажу отели с живыми коралловыми рифами, хорошим входом в море и комфортными условиями для детей', image: 'https://images.unsplash.com/photo-1539768942893-daf53e448371?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇦🇪', name: 'ОАЭ', tag: 'Персидский залив', x: 658, y: 183, cost: '', impression: 'Поднялась на Бурдж-Халифу — самый высокий небоскрёб мира, и отлично знаю городские и пляжные отели ОАЭ', image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇶🇦', name: 'Катар', tag: 'Современный Восток', x: 644, y: 178, cost: '', impression: 'Сочетание стильных отелей, чистого залива и удобной стыковки для дальних путешествий', image: 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇧🇭', name: 'Бахрейн', tag: 'Островной отдых', x: 638, y: 174, cost: '', impression: 'Уютное направление в Персидском заливе для смены обстановки и спокойного отдыха у воды', image: 'https://images.unsplash.com/photo-1548574505-5e239809ee19?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇹🇭', name: 'Таиланд', tag: 'Тропики и острова', x: 785, y: 222, cost: '', impression: 'Помогу выбрать между активными курортами, уединёнными островами и насыщенной программой поездок', image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇨🇳', name: 'Китай', tag: 'Масштаб и контрасты', x: 825, y: 162, cost: '', impression: 'Подберу маршруты и курорты в Китае с учётом логистики, перелётов и задач поездки', image: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇵🇭', name: 'Филиппины', tag: 'Дикая природа', x: 840, y: 218, cost: '', impression: 'Плавала с китовыми акулами', image: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇦🇿', name: 'Азербайджан', tag: 'Кавказ и гостеприимство', x: 626, y: 138, cost: '', impression: 'Отличный вариант для коротких поездок, гастрономических впечатлений и знакомства с Баку', image: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇨🇿', name: 'Чехия', tag: 'Европейская классика', x: 534, y: 118, cost: '', impression: 'Старинная архитектура, прогулки по историческим улочкам и размеренный европейский отдых', image: 'https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇧🇾', name: 'Белоруссия', tag: 'Природа и санатории', x: 562, y: 104, cost: '', impression: 'Ухоженная природа, оздоровительные программы и спокойные поездки без сложных перелётов', image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇲🇻', name: 'Мальдивы', tag: 'Океан и релакс', x: 704, y: 238, cost: '', impression: 'Плавала с гигантскими скатами-мантами', image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇬🇪', name: 'Абхазия', tag: 'Горы и Чёрное море', x: 608, y: 138, cost: '', impression: 'Живописные горные озёра, водопады и спокойный отдых у моря', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇰🇷', name: 'Корея', tag: 'Современная Азия', x: 874, y: 146, cost: '', impression: 'Динамичные мегаполисы, культура и яркие впечатления в поездке по Южной Корее', image: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇮🇩', name: 'Индонезия', tag: 'Джунгли и острова', x: 820, y: 273, cost: '', impression: 'Испытала адреналин на качелях над джунглями и сплавлялась по горной реке на Бали', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop' },
-            { flag: '🇸🇬', name: 'Сингапур', tag: 'Город будущего', x: 788, y: 246, cost: '', impression: 'Побывала в футуристическом саду гигантских светящихся деревьев', image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1000&auto=format&fit=crop' }
+            { flag: '🇷🇺', name: 'Россия, Камчатка', tag: 'Край вулканов', x: 941, y: 100, cost: '', impression: 'Побывала у легендарной стелы «Здесь начинается Россия» и наблюдала за медведями в дикой природе', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇷🇺', name: 'Россия, Сахалин', tag: 'Дальний Восток', x: 896, y: 119, cost: '', impression: 'Свежайшие морепродукты на берегу Тихого океана и старинные японские железнодорожные мосты', image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇷🇺', name: 'Россия, Эльбрус', tag: 'Высота и горы', x: 612, y: 134, cost: '', impression: 'Подъём на канатной дороге к заснеженным склонам Эльбруса и панорамы Главного Кавказского хребта', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇷🇺', name: 'Россия, Дагестан', tag: 'Каспий и горы', x: 620, y: 132, cost: '', impression: 'Увидела легендарный экраноплан «Лунь» на берегу Каспийского моря, Сулакский каньон и древний Дербент', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇷🇺', name: 'Россия, Крым', tag: 'Чёрное море', x: 584, y: 132, cost: '', impression: 'Набережная Севастополя, Памятник затопленным кораблям и живописные бухты крымского побережья', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇾', name: 'Кипр', tag: 'Пляжи и история', x: 590, y: 156, cost: '', impression: 'Живописное побережье, античные легенды и комфортные семейные курорты Средиземноморья', image: 'https://images.unsplash.com/photo-1580541631950-7282082b533a?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇪🇬', name: 'Египет', tag: 'Пирамиды и Красное море', x: 584, y: 184, cost: '', impression: 'Величественные пирамиды Гизы и лучшие отели Красного моря с живыми коралловыми рифами', image: 'https://images.unsplash.com/photo-1539768942893-daf53e448371?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇿', name: 'Чехия', tag: 'Европейская классика', x: 534, y: 118, cost: '', impression: 'Атмосферные площади Праги, современное искусство и неспешные прогулки по историческому центру', image: 'https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇪🇸', name: 'Испания, Тенерифе', tag: 'Вулканы и Атлантика', x: 454, y: 171, cost: '', impression: 'Хвойные леса на склонах вулкана Тейде, океанские пляжи и мягкий климат Канарских островов', image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇪🇸', name: 'Испания, Барселона', tag: 'Архитектура Гауди', x: 496, y: 140, cost: '', impression: 'Величественный собор Саграда Фамилия, солнечные бульвары и средиземноморский ритм Барселоны', image: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇦🇿', name: 'Азербайджан', tag: 'Огни Баку', x: 626, y: 138, cost: '', impression: 'Футуристические Пламенные башни, колоритный Старый город Ичери-Шехер и кавказское гостеприимство', image: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇬🇷', name: 'Греция и Крит', tag: 'Гастрономия и острова', x: 566, y: 144, cost: '', impression: 'Открывала страну через её гастрономические традиции и островной отдых', image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1000&auto=format&fit=crop' }
         ];
 
         let activeDestIndex = 0;
@@ -940,7 +941,7 @@
             }).join('');
 
             const current = expertDestinations[activeDestIndex];
-            const smartImg = optimizeCloudinaryUrl(current.image, 900, 620);
+            const smartImg = optimizeCloudinaryUrl(current.image, 900);
             const photoEl = document.getElementById('exp-photo');
             const bgEl = document.getElementById('exp-photo-bg');
             if (photoEl) {
