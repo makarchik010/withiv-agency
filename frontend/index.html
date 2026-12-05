@@ -5,77 +5,98 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Главный сниппет выдачи Яндекса и Google -->
-    <title>Турагентство Withiv (ВизАйВи / Визив) — подбор и поиск туров в Ижевске | travel.iv-group.pro</title>
+    <title>Турагентство Withiv (ВизАйВи / Визив) — подбор и поиск туров по всему миру | travel.iv-group.pro</title>
 
-    <!-- Описание с геопривязкой, вариантами названия и ключевыми фразами -->
-    <meta name="description" content="Официальный сайт: Турагентство Withiv (travel.iv-group.pro / ВизАйВи / Визив / Виз Ай Ви). Основатель — турагент Анастасия Иванова (Ижевск). Онлайн-поиск и подбор туров по 80 туроператорам с вылетом из Ижевска, Казани, Москвы, Екатеринбурга: горящие путёвки, пляжный, семейный, VIP и экскурсионный отдых в Турцию, Египет, ОАЭ, Таиланд, на Мальдивы и по России.">
-    <meta name="keywords" content="турагентство withiv, withiv, withiv travel, визайви, турагентство визайви, визайви ижевск, турагентство визайви ижевск, виз ай ви, турагентство виз ай ви, визив, турагентство визив, визив ижевск, уизив, анастасия иванова турагентство, турагентство ижевск, подбор туров ижевск, поиск туров онлайн ижевск, горящие туры из ижевска, travel.iv-group.pro">
+    <!-- Описание с вариантами названия и ключевыми фразами -->
+    <meta name="description" content="Официальный сайт: Турагентство Withiv (travel.iv-group.pro / ВизАйВи / Визив / Виз Ай Ви). Основатель — турагент Анастасия Иванова. Онлайн-поиск и индивидуальный подбор туров по 80 туроператорам по всему миру: пляжный, семейный, VIP и экскурсионный отдых в Турцию, Египет, ОАЭ, Таиланд, на Мальдивы и в другие страны.">
+    <meta name="keywords" content="турагентство withiv, withiv, withiv travel, визайви, турагентство визайви, визайви ижевск, турагентство визайви ижевск, виз ай ви, турагентство виз ай ви, визив, турагентство визив, уизив, анастасия иванова турагентство, подбор туров онлайн, поиск туров по всем туроператорам, горящие туры, travel.iv-group.pro">
     <meta name="author" content="Анастасия Иванова — Турагентство Withiv">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://travel.iv-group.pro/">
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/logo.jpg">
 
-    <!-- Блокировка автоскролла и перехвата фокуса сторонними виджетами (Tourvisor) при загрузке страницы -->
+    <!-- Полная защита от прыжков страницы при загрузке, обновлении и закрытии окон Tourvisor -->
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
-        if (!window.location.hash) {
-            window.scrollTo(0, 0);
-            (function() {
-                let unlocked = false;
-                const startTime = Date.now();
-                const unlock = () => { unlocked = true; };
+        (function() {
+            let allowProgramScroll = false;
+            let savedScrollY = 0;
 
-                window.addEventListener('wheel', unlock, { passive: true, once: true });
-                window.addEventListener('touchstart', unlock, { passive: true, once: true });
-                window.addEventListener('pointerdown', (e) => {
-                    if (e.isTrusted) unlock();
-                }, { passive: true });
-                window.addEventListener('keydown', (e) => {
-                    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space'].includes(e.code)) unlock();
-                }, { passive: true });
+            window.__withivAllowScroll = function(ms = 1200) {
+                allowProgramScroll = true;
+                setTimeout(() => { allowProgramScroll = false; }, ms);
+            };
 
-                const origFocus = HTMLElement.prototype.focus;
-                HTMLElement.prototype.focus = function(options) {
-                    if (!unlocked && Date.now() - startTime < 6000) {
-                        return origFocus.call(this, Object.assign({}, options, { preventScroll: true }));
-                    }
-                    return origFocus.apply(this, arguments);
-                };
+            const origScrollTo = window.scrollTo.bind(window);
+            const origScroll = window.scroll.bind(window);
 
-                const origScrollIntoView = Element.prototype.scrollIntoView;
-                Element.prototype.scrollIntoView = function() {
-                    if (!unlocked && Date.now() - startTime < 6000) return;
-                    return origScrollIntoView.apply(this, arguments);
-                };
+            window.scrollTo = function(xOrOpts, y) {
+                const targetY = (typeof xOrOpts === 'object' && xOrOpts !== null) ? xOrOpts.top : y;
+                if (!allowProgramScroll && typeof targetY === 'number' && Math.abs(targetY - window.scrollY) > 120) {
+                    return;
+                }
+                return origScrollTo.apply(window, arguments);
+            };
 
-                const guard = setInterval(() => {
-                    if (unlocked || Date.now() - startTime > 6000) {
-                        clearInterval(guard);
-                        document.documentElement.classList.add('scroll-smooth');
-                        return;
-                    }
-                    if (window.scrollY > 0) {
-                        window.scrollTo(0, 0);
-                    }
-                }, 30);
-            })();
-        } else {
-            document.documentElement.classList.add('scroll-smooth');
-        }
+            window.scroll = function(xOrOpts, y) {
+                const targetY = (typeof xOrOpts === 'object' && xOrOpts !== null) ? xOrOpts.top : y;
+                if (!allowProgramScroll && typeof targetY === 'number' && Math.abs(targetY - window.scrollY) > 120) {
+                    return;
+                }
+                return origScroll.apply(window, arguments);
+            };
+
+            const origFocus = HTMLElement.prototype.focus;
+            HTMLElement.prototype.focus = function(options) {
+                return origFocus.call(this, Object.assign({}, options, { preventScroll: true }));
+            };
+
+            const origScrollIntoView = Element.prototype.scrollIntoView;
+            Element.prototype.scrollIntoView = function() {
+                if (!allowProgramScroll) return;
+                return origScrollIntoView.apply(this, arguments);
+            };
+
+            // Запоминаем позицию перед кликом по элементам Tourvisor и возвращаем её после закрытия попапа
+            document.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('#tourvisor-widget-container, .TVModalContainer, [class*="TV"]')) {
+                    savedScrollY = window.scrollY;
+                }
+            }, true);
+
+            document.addEventListener('click', (e) => {
+                const closeBtn = e.target.closest('[class*="TVClose"], [class*="tv-close"], .TVModalClose, [class*="close"]');
+                if (closeBtn && e.target.closest('.TVModalContainer, [class*="TVPopup"], [class*="TVModal"], #tourvisor-widget-container')) {
+                    const restoreY = savedScrollY || window.scrollY;
+                    setTimeout(() => { origScrollTo(0, restoreY); }, 10);
+                    setTimeout(() => { origScrollTo(0, restoreY); }, 120);
+                }
+            }, true);
+
+            window.addEventListener('hashchange', (e) => {
+                if (!window.location.hash || window.location.hash === '#' || window.location.hash.startsWith('#tv')) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+            });
+
+            if (!window.location.hash) {
+                origScrollTo(0, 0);
+            }
+        })();
     </script>
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Турагентство Withiv — подбор и поиск туров | Ижевск">
-    <meta property="og:description" content="Официальный сайт турагентства Withiv в Ижевске. Индивидуальный подбор путешествий от Анастасии Ивановой и сравнение цен 80 туроператоров онлайн.">
+    <meta property="og:title" content="Турагентство Withiv — подбор и поиск туров по всему миру">
+    <meta property="og:description" content="Официальный сайт турагентства Withiv. Индивидуальный подбор путешествий от Анастасии Ивановой и сравнение цен 80 туроператоров онлайн.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://travel.iv-group.pro/">
     <meta property="og:site_name" content="Турагентство Withiv">
     <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop">
 
-    <!-- Расширенная микроразметка Schema.org (скрыта от глаз пользователей, работает только для роботов Яндекса и Google) -->
+    <!-- Расширенная микроразметка Schema.org (скрыта от глаз пользователей, работает только для поисковых роботов) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -84,38 +105,25 @@
       "alternateName": [
         "Withiv",
         "Withiv Travel",
-        "Withiv Ижевск",
         "Турагентство Withiv",
-        "Турагентство Withiv Ижевск",
         "Withiv турагентство",
-        "Withiv турагентство Ижевск",
         "ВизАйВи",
-        "ВизАйВи Ижевск",
         "Турагентство ВизАйВи",
+        "ВизАйВи Ижевск",
         "Турагентство ВизАйВи Ижевск",
         "Виз Ай Ви",
-        "Виз Ай Ви Ижевск",
         "Турагентство Виз Ай Ви",
-        "Турагентство Виз Ай Ви Ижевск",
         "Визайви",
-        "Визайви Ижевск",
         "Визив",
-        "Визив Ижевск",
         "Турагентство Визив",
-        "Турагентство Визив Ижевск",
         "Уизив",
         "Турагентство Уизив",
         "ВизИв",
         "Турагентство ВизИв",
-        "Визиф",
-        "ВизАйВ",
         "Анастасия Иванова турагент",
         "Анастасия Иванова турагентство",
-        "Анастасия Иванова туры Ижевск",
         "travel.iv-group.pro",
-        "iv-group.pro",
-        "withiv.ru",
-        "withiv travel ижевск"
+        "iv-group.pro"
       ],
       "slogan": "Не просто туры. Впечатления на всю жизнь",
       "founder": {
@@ -123,30 +131,15 @@
         "name": "Анастасия Иванова",
         "jobTitle": "Основатель турагентства Withiv, персональный эксперт по путешествиям"
       },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ижевск",
-        "addressRegion": "Удмуртская Республика",
-        "addressCountry": "RU"
-      },
       "url": "https://travel.iv-group.pro/",
       "logo": "https://travel.iv-group.pro/logo.jpg",
       "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "description": "Официальный сайт турагентства Withiv (ВизАйВи / Визив) в Ижевске — travel.iv-group.pro. Индивидуальный подбор туров от Анастасии Ивановой и онлайн поиск путёвок по 80 туроператорам с вылетом из Ижевска, Казани, Москвы и Екатеринбурга.",
+      "description": "Официальный сайт турагентства Withiv (ВизАйВи / Визив) — travel.iv-group.pro. Индивидуальный подбор туров от Анастасии Ивановой и онлайн поиск путёвок по 80 туроператорам по всему миру.",
       "telephone": "+7-912-741-54-13",
       "priceRange": "$$",
-      "areaServed": [
-        "Ижевск",
-        "Удмуртская Республика",
-        "Россия"
-      ],
       "knowsAbout": [
-        "Турагентство ВизАйВи Ижевск",
-        "Турагентство Withiv Ижевск",
-        "Подбор туров в Ижевске",
         "Онлайн поиск туров по 80 туроператорам",
-        "Горящие туры из Ижевска",
-        "Туры с вылетом из Ижевска и Казани",
+        "Индивидуальный подбор туров по всему миру",
         "Пляжный отдых",
         "Семейный отдых с детьми",
         "Экскурсионные туры",
@@ -172,10 +165,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Как забронировать тур онлайн в турагентстве Withiv в Ижевске?",
+          "name": "Как забронировать тур онлайн в турагентстве Withiv?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Выберите город вылета (Ижевск, Казань, Москва, Екатеринбург или другой город), страну, даты и количество туристов в форме поиска туров на сайте турагентства Withiv. Система сравнит предложения 80 туроператоров в реальном времени. Оставьте заявку на понравившийся отель — основатель агентства Анастасия Иванова проверит актуальность мест, топливные сборы и оформит официальный договор."
+            "text": "Выберите город вылета, страну, даты и количество туристов в форме поиска туров на сайте турагентства Withiv. Система сравнит предложения 80 туроператоров в реальном времени. Оставьте заявку на понравившийся отель — основатель агентства Анастасия Иванова проверит актуальность мест, топливные сборы и оформит официальный договор."
           }
         },
         {
@@ -191,7 +184,7 @@
           "name": "Какие виды отдыха подбирает турагентство Withiv?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Мы подбираем пляжный, семейный, экскурсионный, VIP, корпоративный, оздоровительный отдых, морские круизы и индивидуальные авторские маршруты по всему миру для туристов из Ижевска и всей России."
+            "text": "Мы подбираем пляжный, семейный, экскурсионный, VIP, корпоративный, оздоровительный отдых, морские круизы и индивидуальные авторские маршруты по всему миру."
           }
         }
       ]
@@ -349,32 +342,32 @@
     <!-- Header -->
     <header class="fixed top-0 left-0 right-0 w-full max-w-[100vw] z-[1000] glass-header border-b border-brand_dark/8">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-            <a href="#" class="flex items-center shrink-0 transition-opacity duration-300 hover:opacity-80">
+            <a href="#" onclick="window.__withivAllowScroll(800); window.scrollTo({top:0,behavior:'smooth'}); return false;" class="flex items-center shrink-0 transition-opacity duration-300 hover:opacity-80">
                 <div class="h-10 md:h-11 overflow-hidden flex items-start">
                     <img src="logo.jpg" alt="Турагентство Withiv" class="withiv-logo h-[56px] md:h-[64px] w-auto max-w-none block logo-clean">
                 </div>
             </a>
 
             <nav class="hidden lg:flex items-center gap-7 text-[14px] font-semibold text-brand_dark/80">
-                <a href="#tourvisor-search" class="hover:text-brand_accent transition-colors whitespace-nowrap">Поиск туров</a>
-                <a href="#about-expert" class="hover:text-brand_accent transition-colors whitespace-nowrap">Об эксперте</a>
-                <a href="#travel-map" class="hover:text-brand_accent transition-colors whitespace-nowrap">Проверено лично</a>
-                <a href="#tours" class="hover:text-brand_accent transition-colors whitespace-nowrap">Подборка</a>
-                <a href="#reviews" class="hover:text-brand_accent transition-colors whitespace-nowrap">Отзывы</a>
-                <a href="#contacts" class="hover:text-brand_accent transition-colors whitespace-nowrap">Контакты</a>
+                <a href="#tourvisor-search" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Поиск туров</a>
+                <a href="#about-expert" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Об эксперте</a>
+                <a href="#travel-map" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Проверено лично</a>
+                <a href="#tours" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Подборка</a>
+                <a href="#reviews" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Отзывы</a>
+                <a href="#contacts" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Контакты</a>
             </nav>
 
             <div class="hidden lg:flex items-center gap-4 shrink-0">
                 <a href="tel:+79127415413" class="text-[13px] font-bold text-brand_dark hover:text-brand_accent transition-colors tabular whitespace-nowrap">
                     +7 (912) 741-54-13
                 </a>
-                <a href="#request-section" class="bg-brand_accent text-white px-5 py-2.5 rounded-xl text-[13px] font-bold hover:bg-brand_dark transition-colors shadow-sm whitespace-nowrap">
+                <a href="#request-section" class="nav-scroll bg-brand_accent text-white px-5 py-2.5 rounded-xl text-[13px] font-bold hover:bg-brand_dark transition-colors shadow-sm whitespace-nowrap">
                     Доверить подбор
                 </a>
             </div>
 
             <div class="flex items-center gap-2 lg:hidden shrink-0">
-                <a href="#request-section" class="bg-brand_accent text-white px-3.5 py-2 rounded-lg type-label !tracking-wider shadow-sm whitespace-nowrap">
+                <a href="#request-section" class="nav-scroll bg-brand_accent text-white px-3.5 py-2 rounded-lg type-label !tracking-wider shadow-sm whitespace-nowrap">
                     Запрос
                 </a>
                 <button id="mobile-menu-btn" type="button" aria-label="Меню" class="p-2 text-brand_dark">
@@ -388,12 +381,12 @@
     <!-- Mobile & Tablet Menu -->
     <div id="mobile-menu" style="display: none; background-color: #F6F2E9; z-index: 999;" class="fixed inset-0 pt-24 px-6 pb-8 hidden flex-col lg:hidden overflow-y-auto">
         <nav class="flex flex-col space-y-5 text-center type-h3">
-            <a href="#tourvisor-search" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Поиск туров</a>
-            <a href="#about-expert" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Об эксперте</a>
-            <a href="#travel-map" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Проверено лично</a>
-            <a href="#tours" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Подборка агентства</a>
-            <a href="#reviews" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Отзывы туристов</a>
-            <a href="#contacts" class="mobile-link text-brand_dark hover:text-brand_accent py-1">Контакты</a>
+            <a href="#tourvisor-search" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Поиск туров</a>
+            <a href="#about-expert" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Об эксперте</a>
+            <a href="#travel-map" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Проверено лично</a>
+            <a href="#tours" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Подборка агентства</a>
+            <a href="#reviews" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Отзывы туристов</a>
+            <a href="#contacts" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Контакты</a>
             <hr class="border-brand_dark/10 my-2">
             <div class="flex flex-col items-center gap-3 pt-2">
                 <a href="tel:+79127415413" class="type-h3 text-brand_dark tabular">+7 (912) 741-54-13</a>
@@ -426,14 +419,14 @@
         <div class="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-6 lg:px-8 mt-auto">
             <div class="max-w-3xl mb-6 md:mb-10 text-white">
                 <span class="inline-block type-label text-white/95 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full mb-3.5">
-                    Турагентство Withiv · Ижевск и вся Россия
+                    Турагентство Withiv
                 </span>
                 <h1 class="type-h1 mb-3 md:mb-4 drop-shadow-sm">
                     Не просто туры.<br>
                     Впечатления на всю жизнь
                 </h1>
                 <p class="type-lead text-white/95 drop-shadow-sm max-w-2xl">
-                    Индивидуальный подбор путешествий в Ижевске и онлайн-поиск туров среди 80 туроператоров с сопровождением 24/7
+                    Индивидуальный подбор путешествий по всему миру и онлайн-поиск туров среди 80 туроператоров с сопровождением 24/7
                 </p>
             </div>
 
@@ -485,7 +478,7 @@
                         Меня зовут Анастасия, я основатель турагентства <strong>Withiv</strong>.
                     </p>
                     <p class="text-brand_dark/75 leading-relaxed mb-6">
-                        Я не просто выбираю отели по картинкам в каталоге — я сама много путешествую и 2–3 раза в год езжу в профессиональные рекламные туры, чтобы лично проверять пляжи, номера, питание и сервис. Подбираю туры для туристов из Ижевска и всей России по прямым ценам туроператоров.
+                        Я не просто выбираю отели по картинкам в каталоге — я сама много путешествую и 2–3 раза в год езжу в профессиональные рекламные туры, чтобы лично проверять пляжи, номера, питание и сервис. Подбираю и бронирую туры онлайн для туристов из любых городов и стран по прямым ценам туроператоров.
                     </p>
 
                     <div class="mb-7">
@@ -746,7 +739,7 @@
                 <p>Настоящая Политика конфиденциальности действует в отношении всей информации, которую туристическое агентство <strong>Withiv</strong> получает о пользователе во время использования сайта <strong>travel.iv-group.pro</strong>.</p>
                 <p><strong>1. Какие данные собираются:</strong> имя, номер телефона, никнейм в Telegram/MAX и пожелания по подбору тура, которые пользователь добровольно указывает в формах обратной связи.</p>
                 <p><strong>2. Цель обработки:</strong> связь с пользователем для расчёта стоимости, подбора и бронирования туристических услуг в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
-                <p><strong>3. Защита и локализация данных:</strong> персональные данные обрабатываются с соблюдением требований законодательства РФ, трансграничная передача данных на зарубежные серверы без отдельного согласия субъекта не осуществляется.</p>
+                <p><strong>3. Защита данных:</strong> персональные данные обрабатываются с соблюдением требований законодательства и не передаются третьим лицам без согласия субъекта.</p>
                 <p><strong>4. Отзыв согласия:</strong> пользователь вправе в любой момент запросить уточнение или удаление своих персональных данных, обратившись по телефону <a href="tel:+79127415413" class="underline font-semibold">+7 (912) 741-54-13</a> или в чат менеджера.</p>
             </div>
         </div>
@@ -777,7 +770,7 @@
 
                     <div>
                         <label class="block type-label text-brand_dark/60 mb-1.5">Пожелания по отдыху (необязательно)</label>
-                        <textarea id="req-notes" rows="3" placeholder="Город вылета (Ижевск, Казань, Москва...), страна, примерные даты, сколько взрослых и детей..." class="w-full border border-brand_dark/15 px-4 py-3 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35 resize-none"></textarea>
+                        <textarea id="req-notes" rows="3" placeholder="Город вылета, страна, примерные даты, сколько взрослых и детей, пожелания по отелю или бюджету..." class="w-full border border-brand_dark/15 px-4 py-3 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35 resize-none"></textarea>
                     </div>
 
                     <div class="space-y-2 pt-1">
@@ -814,7 +807,7 @@
 
                 <!-- Бренд -->
                 <div class="lg:col-span-4 flex flex-col items-start">
-                    <a href="#" class="mb-3 inline-block transition-opacity duration-300 hover:opacity-80">
+                    <a href="#" onclick="window.__withivAllowScroll(800); window.scrollTo({top:0,behavior:'smooth'}); return false;" class="mb-3 inline-block transition-opacity duration-300 hover:opacity-80">
                         <div class="h-12 md:h-14 overflow-hidden flex items-start">
                             <img src="logo.jpg" alt="Турагентство Withiv" class="withiv-logo h-[68px] md:h-[78px] w-auto max-w-none block logo-clean">
                         </div>
@@ -823,7 +816,7 @@
                         Не просто туры. Впечатления на всю жизнь
                     </p>
                     <p class="type-small text-brand_dark/65 max-w-sm">
-                        Турагентство Withiv, г. Ижевск — индивидуальный подбор путешествий от Анастасии Ивановой и бронирование туров по 80 туроператорам.
+                        Турагентство Withiv — индивидуальный подбор путешествий от Анастасии Ивановой и онлайн-бронирование туров по 80 туроператорам по всему миру.
                     </p>
                 </div>
 
@@ -831,17 +824,17 @@
                 <div class="lg:col-span-3">
                     <h4 class="type-label text-brand_dark/45 mb-3.5">Навигация</h4>
                     <ul class="space-y-2.5 type-small text-brand_dark/75">
-                        <li><a href="#tourvisor-search" class="hover:text-brand_accent transition-colors">Поиск туров</a></li>
-                        <li><a href="#about-expert" class="hover:text-brand_accent transition-colors">Об эксперте</a></li>
-                        <li><a href="#travel-map" class="hover:text-brand_accent transition-colors">Проверено лично</a></li>
-                        <li><a href="#tours" class="hover:text-brand_accent transition-colors">Подборка агентства</a></li>
-                        <li><a href="#reviews" class="hover:text-brand_accent transition-colors">Отзывы туристов</a></li>
+                        <li><a href="#tourvisor-search" class="nav-scroll hover:text-brand_accent transition-colors">Поиск туров</a></li>
+                        <li><a href="#about-expert" class="nav-scroll hover:text-brand_accent transition-colors">Об эксперте</a></li>
+                        <li><a href="#travel-map" class="nav-scroll hover:text-brand_accent transition-colors">Проверено лично</a></li>
+                        <li><a href="#tours" class="nav-scroll hover:text-brand_accent transition-colors">Подборка агентства</a></li>
+                        <li><a href="#reviews" class="nav-scroll hover:text-brand_accent transition-colors">Отзывы туристов</a></li>
                     </ul>
                 </div>
 
                 <!-- Контакты и аккуратные QR-карточки Telegram -->
                 <div class="lg:col-span-5">
-                    <h4 class="type-label text-brand_dark/45 mb-3.5">Контакты и Telegram · Ижевск</h4>
+                    <h4 class="type-label text-brand_dark/45 mb-3.5">Контакты и Telegram</h4>
 
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mb-4 type-small text-brand_dark/80">
                         <a href="tel:+79127415413" class="font-bold text-base text-brand_dark hover:text-brand_accent transition-colors tabular">
@@ -895,7 +888,7 @@
 
             <div class="border-t border-brand_dark/10 mt-10 pt-6 flex flex-col items-center text-center gap-3 text-xs text-brand_dark/50">
                 <div class="w-full flex flex-col sm:flex-row justify-between items-center gap-3">
-                    <p>&copy; 2026 Турагентство Withiv · Ижевск. Все права защищены. Не является публичной офертой (ст. 437 ГК РФ).</p>
+                    <p>&copy; 2026 Турагентство Withiv. Все права защищены. Не является публичной офертой (ст. 437 ГК РФ).</p>
                     <button type="button" onclick="openPrivacy()" class="hover:text-brand_dark transition-colors underline underline-offset-4">Политика конфиденциальности</button>
                 </div>
 
@@ -919,6 +912,22 @@
         const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec';
         const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop';
         let globalTours = [];
+
+        // Плавная навигация по якорным ссылкам с разрешением скролла
+        document.querySelectorAll('a.nav-scroll').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#') && href.length > 1) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        window.__withivAllowScroll(1200);
+                        const top = target.getBoundingClientRect().top + window.scrollY - 76;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
 
         // Перевод logo.jpg в чистый прозрачный PNG без белого фона (изумруд визитки #19392E)
         (function() {
@@ -1263,7 +1272,9 @@
                 notesEl.value = `Интересует направление: ${current.name}. Подскажите, пожалуйста, актуальные варианты.`;
             }
             if (sectionEl) {
-                sectionEl.scrollIntoView({ behavior: 'smooth' });
+                window.__withivAllowScroll(1200);
+                const top = sectionEl.getBoundingClientRect().top + window.scrollY - 76;
+                window.scrollTo({ top, behavior: 'smooth' });
             }
         };
 
@@ -1563,11 +1574,13 @@
 
         const modal = document.getElementById('tour-modal');
         const modalBackdrop = document.getElementById('modal-backdrop');
+        let modalSavedScrollY = 0;
 
         window.openModal = function(idx) {
             try {
                 const t = globalTours[idx];
                 if (!t || !modal || !modalBackdrop) return;
+                modalSavedScrollY = window.scrollY;
 
                 const fullImg = optimizeCloudinaryUrl(t['Фото'], 1200);
                 const imgEl = document.getElementById('modal-img');
@@ -1626,6 +1639,8 @@
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
                 document.body.style.overflow = '';
+                window.__withivAllowScroll(300);
+                window.scrollTo(0, modalSavedScrollY);
             }, 350);
         };
 
@@ -1911,9 +1926,6 @@
         })();
 
         document.addEventListener('DOMContentLoaded', () => {
-            if (!window.location.hash) {
-                window.scrollTo(0, 0);
-            }
             expertDestinations = groupAndDedupeCountries(expertDestinations);
             renderTravelMap();
             Promise.allSettled([
