@@ -63,7 +63,7 @@
         <div id="section-countries" class="space-y-8">
             <div id="country-form-card" class="bg-white p-6 rounded-2xl shadow-sm border border-brand_dark/10 transition-all">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <h2 id="country-form-title" class="text-lg font-bold">Добавить страну на карту</h2>
+                    <h2 id="country-form-title" class="text-lg font-bold">Добавить страну или курорт на карту</h2>
                     <button type="button" id="country-cancel-edit" onclick="resetCountryForm()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold hover:bg-red-100 transition">
                         ✕ Выйти из редактирования
                     </button>
@@ -72,13 +72,15 @@
                 <form id="country-form" class="space-y-4" autocomplete="off">
                     <input type="hidden" id="country-edit-row" value="">
                     <input type="hidden" id="country-existing-photo" value="">
+                    <input type="hidden" id="country-selected-flag" value="">
+                    <input type="hidden" id="country-selected-coords" value="">
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div class="relative">
-                            <label class="block text-xs font-bold uppercase mb-1">Страна или направление *</label>
-                            <input type="text" id="country-name" required placeholder="Начните вводить страну..." class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark">
-                            <div id="country-suggest-box" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-brand_dark/15 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto divide-y divide-brand_dark/5"></div>
-                            <p id="country-geo-hint" class="text-[11px] text-brand_dark/55 mt-1">Выберите страну из подсказок — точка на карте поставится сама</p>
+                            <label class="block text-xs font-bold uppercase mb-1">Страна, город или курорт *</label>
+                            <input type="text" id="country-name" required placeholder="Например: Турция, Анталия" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark">
+                            <div id="country-suggest-box" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-brand_dark/15 rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto divide-y divide-brand_dark/5"></div>
+                            <p id="country-geo-hint" class="text-[11px] text-brand_dark/55 mt-1">Введите любую страну, город, остров или район — поиск найдёт точку на карте мира</p>
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Короткий тег (плашка)</label>
@@ -128,7 +130,7 @@
                     </div>
                 </div>
                 <div class="mb-4">
-                    <input type="text" id="admin-countries-search" placeholder="🔍 Поиск страны в списке..." class="w-full px-4 py-2.5 bg-brand_bg/50 border border-brand_dark/15 rounded-xl text-sm focus:outline-none focus:border-brand_dark">
+                    <input type="text" id="admin-countries-search" placeholder="🔍 Поиск страны или курорта в списке..." class="w-full px-4 py-2.5 bg-brand_bg/50 border border-brand_dark/15 rounded-xl text-sm focus:outline-none focus:border-brand_dark">
                 </div>
                 <input type="file" id="quick-country-photo-input" accept="image/*" class="hidden">
                 <div id="admin-countries-list" class="space-y-3 text-sm text-brand_dark/70">Загрузка...</div>
@@ -156,8 +158,8 @@
                         </div>
                         <div class="relative">
                             <label class="block text-xs font-bold uppercase mb-1">Страна / направление *</label>
-                            <input type="text" id="tour-location" required placeholder="Начните вводить страну..." class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark">
-                            <div id="tour-suggest-box" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-brand_dark/15 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto divide-y divide-brand_dark/5"></div>
+                            <input type="text" id="tour-location" required placeholder="Начните вводить страну или курорт..." class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark">
+                            <div id="tour-suggest-box" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-brand_dark/15 rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto divide-y divide-brand_dark/5"></div>
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Стоимость тура, ₽ (только цифры) *</label>
@@ -214,9 +216,9 @@
                             <input type="text" id="rev-name" required placeholder="Например: Елена и Сергей" class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark">
                         </div>
                         <div class="relative">
-                            <label class="block text-xs font-bold uppercase mb-1">Куда летали (страна)</label>
-                            <input type="text" id="rev-location" placeholder="Начните вводить страну..." class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark">
-                            <div id="review-suggest-box" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-brand_dark/15 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto divide-y divide-brand_dark/5"></div>
+                            <label class="block text-xs font-bold uppercase mb-1">Куда летали (страна / курорт)</label>
+                            <input type="text" id="rev-location" placeholder="Начните вводить страну или курорт..." class="w-full px-3.5 py-2.5 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark">
+                            <div id="review-suggest-box" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-brand_dark/15 rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto divide-y divide-brand_dark/5"></div>
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase mb-1">Дата отзыва</label>
@@ -249,19 +251,40 @@
         const CLOUDINARY_CLOUD_NAME = 'g9u4par5';
         const CLOUDINARY_UPLOAD_PRESET = 'withiv_preset';
 
-        // Координаты через точку с запятой (788;246), чтобы Google Таблица не превращала их в дробное число
+        // Перевод реальной широты и долготы (lat, lon) в координаты SVG-карты (1000 x 470)
+        function geoToSvgCoords(lat, lon) {
+            const x = Math.round(((Number(lon) + 180) / 360) * 1000);
+            const y = Math.round(((90 - Number(lat)) / 180) * 470);
+            const clampedX = Math.max(20, Math.min(980, x));
+            const clampedY = Math.max(20, Math.min(450, y));
+            return `${clampedX};${clampedY}`;
+        }
+
+        // Генерация эмодзи-флага по 2-буквенному коду страны (например, "tr" -> 🇹🇷)
+        function isoToFlag(isoCode) {
+            const code = String(isoCode || '').trim().toUpperCase();
+            if (!/^[A-Z]{2}$/.test(code)) return '🌍';
+            return String.fromCodePoint(...[...code].map(c => 127397 + c.charCodeAt(0)));
+        }
+
+        // Расширенный справочник популярных стран, городов, островов и курортов (мгновенные подсказки без ожидания сети)
         const WORLD_COUNTRIES = [
             { name: 'Абхазия', flag: '🇬🇪', coords: '608;138' },
+            { name: 'Абхазия, Гагра', flag: '🇬🇪', coords: '606;138' },
+            { name: 'Абхазия, Пицунда', flag: '🇬🇪', coords: '607;139' },
             { name: 'Австралия', flag: '🇦🇺', coords: '868;332' },
             { name: 'Австрия', flag: '🇦🇹', coords: '536;124' },
             { name: 'Азербайджан', flag: '🇦🇿', coords: '626;138' },
+            { name: 'Азербайджан, Баку', flag: '🇦🇿', coords: '638;129' },
             { name: 'Албания', flag: '🇦🇱', coords: '554;138' },
             { name: 'Алжир', flag: '🇩🇿', coords: '502;174' },
             { name: 'Андорра', flag: '🇦🇩', coords: '496;136' },
             { name: 'Аргентина', flag: '🇦🇷', coords: '322;358' },
             { name: 'Армения', flag: '🇦🇲', coords: '618;140' },
+            { name: 'Армения, Ереван', flag: '🇦🇲', coords: '623;130' },
             { name: 'Бахрейн', flag: '🇧🇭', coords: '638;174' },
             { name: 'Белоруссия', flag: '🇧🇾', coords: '562;104' },
+            { name: 'Белоруссия, Минск', flag: '🇧🇾', coords: '576;94' },
             { name: 'Бельгия', flag: '🇧🇪', coords: '506;114' },
             { name: 'Болгария', flag: '🇧🇬', coords: '568;134' },
             { name: 'Бразилия', flag: '🇧🇷', coords: '356;278' },
@@ -269,36 +292,54 @@
             { name: 'Венгрия', flag: '🇭🇺', coords: '548;122' },
             { name: 'Венесуэла', flag: '🇻🇪', coords: '312;222' },
             { name: 'Вьетнам', flag: '🇻🇳', coords: '802;222' },
+            { name: 'Вьетнам, Нячанг', flag: '🇻🇳', coords: '803;203' },
+            { name: 'Вьетнам, Фукуок', flag: '🇻🇳', coords: '788;208' },
             { name: 'Германия', flag: '🇩🇪', coords: '522;112' },
             { name: 'Гонконг', flag: '🇭🇰', coords: '816;188' },
             { name: 'Греция и Крит', flag: '🇬🇷', coords: '566;144' },
+            { name: 'Греция, Родос', flag: '🇬🇷', coords: '578;140' },
             { name: 'Грузия', flag: '🇬🇪', coords: '614;136' },
+            { name: 'Грузия, Батуми', flag: '🇬🇪', coords: '615;126' },
+            { name: 'Грузия, Тбилиси', flag: '🇬🇪', coords: '624;126' },
             { name: 'Дания', flag: '🇩🇰', coords: '520;98' },
             { name: 'Доминикана', flag: '🇩🇴', coords: '298;192' },
+            { name: 'Доминикана, Пунта-Кана', flag: '🇩🇴', coords: '310;186' },
             { name: 'Египет', flag: '🇪🇬', coords: '584;184' },
+            { name: 'Египет, Хургада', flag: '🇪🇬', coords: '594;164' },
+            { name: 'Египет, Шарм-эль-Шейх', flag: '🇪🇬', coords: '595;162' },
             { name: 'Израиль', flag: '🇮🇱', coords: '594;164' },
             { name: 'Индия', flag: '🇮🇳', coords: '718;196' },
+            { name: 'Индия, Гоа', flag: '🇮🇳', coords: '705;195' },
             { name: 'Индонезия', flag: '🇮🇩', coords: '820;273' },
+            { name: 'Индонезия, Бали', flag: '🇮🇩', coords: '820;257' },
             { name: 'Иордания', flag: '🇯🇴', coords: '598;168' },
             { name: 'Иран', flag: '🇮🇷', coords: '646;160' },
             { name: 'Ирландия', flag: '🇮🇪', coords: '474;108' },
             { name: 'Исландия', flag: '🇮🇸', coords: '448;74' },
             { name: 'Испания', flag: '🇪🇸', coords: '484;146' },
             { name: 'Испания, Барселона', flag: '🇪🇸', coords: '496;140' },
+            { name: 'Испания, Майорка', flag: '🇪🇸', coords: '507;131' },
             { name: 'Испания, Тенерифе', flag: '🇪🇸', coords: '454;171' },
             { name: 'Италия', flag: '🇮🇹', coords: '532;136' },
+            { name: 'Италия, Рим', flag: '🇮🇹', coords: '534;125' },
             { name: 'Казахстан', flag: '🇰🇿', coords: '678;116' },
             { name: 'Камбоджа', flag: '🇰🇭', coords: '792;216' },
             { name: 'Канада', flag: '🇨🇦', coords: '195;98' },
             { name: 'Катар', flag: '🇶🇦', coords: '644;178' },
             { name: 'Кения', flag: '🇰🇪', coords: '602;242' },
             { name: 'Кипр', flag: '🇨🇾', coords: '590;156' },
+            { name: 'Кипр, Айя-Напа', flag: '🇨🇾', coords: '594;143' },
+            { name: 'Кипр, Лимасол', flag: '🇨🇾', coords: '591;144' },
             { name: 'Киргизия', flag: '🇰🇬', coords: '704;136' },
             { name: 'Китай', flag: '🇨🇳', coords: '825;162' },
+            { name: 'Китай, Пекин', flag: '🇨🇳', coords: '823;131' },
             { name: 'Китай, Хайнань', flag: '🇨🇳', coords: '808;198' },
             { name: 'Китай, Шанхай', flag: '🇨🇳', coords: '842;166' },
             { name: 'Корея', flag: '🇰🇷', coords: '874;146' },
+            { name: 'Корея, Сеул', flag: '🇰🇷', coords: '852;137' },
             { name: 'Куба', flag: '🇨🇺', coords: '279;189' },
+            { name: 'Куба, Варадеро', flag: '🇨🇺', coords: '274;175' },
+            { name: 'Куба, Гавана', flag: '🇨🇺', coords: '271;175' },
             { name: 'Латвия', flag: '🇱🇻', coords: '558;98' },
             { name: 'Литва', flag: '🇱🇹', coords: '556;104' },
             { name: 'Маврикий', flag: '🇲🇺', coords: '656;296' },
@@ -307,9 +348,14 @@
             { name: 'Мальта', flag: '🇲🇹', coords: '538;152' },
             { name: 'Марокко', flag: '🇲🇦', coords: '476;164' },
             { name: 'Мексика', flag: '🇲🇽', coords: '254;192' },
+            { name: 'Мексика, Канкун', flag: '🇲🇽', coords: '259;180' },
             { name: 'Нидерланды', flag: '🇳🇱', coords: '508;110' },
             { name: 'Норвегия', flag: '🇳🇴', coords: '520;82' },
             { name: 'ОАЭ', flag: '🇦🇪', coords: '658;183' },
+            { name: 'ОАЭ, Абу-Даби', flag: '🇦🇪', coords: '651;171' },
+            { name: 'ОАЭ, Дубай', flag: '🇦🇪', coords: '653;169' },
+            { name: 'ОАЭ, Рас-эль-Хайма', flag: '🇦🇪', coords: '655;167' },
+            { name: 'ОАЭ, Фуджейра', flag: '🇦🇪', coords: '656;169' },
             { name: 'Оман', flag: '🇴🇲', coords: '656;192' },
             { name: 'Перу', flag: '🇵🇪', coords: '292;268' },
             { name: 'Польша', flag: '🇵🇱', coords: '546;110' },
@@ -318,8 +364,13 @@
             { name: 'Россия, Алтай', flag: '🇷🇺', coords: '736;108' },
             { name: 'Россия, Байкал', flag: '🇷🇺', coords: '794;104' },
             { name: 'Россия, Дагестан', flag: '🇷🇺', coords: '620;132' },
+            { name: 'Россия, Калининград', flag: '🇷🇺', coords: '557;92' },
             { name: 'Россия, Камчатка', flag: '🇷🇺', coords: '941;100' },
+            { name: 'Россия, Карелия', flag: '🇷🇺', coords: '592;74' },
+            { name: 'Россия, Красная Поляна', flag: '🇷🇺', coords: '612;121' },
             { name: 'Россия, Крым', flag: '🇷🇺', coords: '584;132' },
+            { name: 'Россия, Москва', flag: '🇷🇺', coords: '604;89' },
+            { name: 'Россия, Санкт-Петербург', flag: '🇷🇺', coords: '584;78' },
             { name: 'Россия, Сахалин', flag: '🇷🇺', coords: '896;119' },
             { name: 'Россия, Сочи', flag: '🇷🇺', coords: '604;134' },
             { name: 'Россия, Эльбрус', flag: '🇷🇺', coords: '612;134' },
@@ -329,23 +380,41 @@
             { name: 'Сингапур', flag: '🇸🇬', coords: '788;246' },
             { name: 'США', flag: '🇺🇸', coords: '198;142' },
             { name: 'Таиланд', flag: '🇹🇭', coords: '785;222' },
-            { name: 'Танзания', flag: '🇹🇿', coords: '596;262' },
+            { name: 'Таиланд, Паттайя', flag: '🇹🇭', coords: '780;201' },
+            { name: 'Таиланд, Пхукет', flag: '🇹🇭', coords: '773;214' },
+            { name: 'Таиланд, Самуи', flag: '🇹🇭', coords: '778;210' },
+            { name: 'Танзания, Занзибар', flag: '🇹🇿', coords: '609;251' },
             { name: 'Тунис', flag: '🇹🇳', coords: '524;160' },
             { name: 'Турция', flag: '🇹🇷', coords: '598;146' },
+            { name: 'Турция, Аланья', flag: '🇹🇷', coords: '589;139' },
+            { name: 'Турция, Анталия', flag: '🇹🇷', coords: '585;138' },
+            { name: 'Турция, Белек', flag: '🇹🇷', coords: '586;138' },
+            { name: 'Турция, Бодрум', flag: '🇹🇷', coords: '576;138' },
+            { name: 'Турция, Каппадокия', flag: '🇹🇷', coords: '596;134' },
+            { name: 'Турция, Кемер', flag: '🇹🇷', coords: '584;139' },
+            { name: 'Турция, Мармарис', flag: '🇹🇷', coords: '578;139' },
+            { name: 'Турция, Сиде', flag: '🇹🇷', coords: '587;139' },
             { name: 'Турция, Стамбул', flag: '🇹🇷', coords: '580;138' },
+            { name: 'Турция, Фетхие', flag: '🇹🇷', coords: '581;139' },
             { name: 'Узбекистан', flag: '🇺🇿', coords: '674;136' },
+            { name: 'Узбекистан, Самарканд', flag: '🇺🇿', coords: '686;131' },
             { name: 'Филиппины', flag: '🇵🇭', coords: '840;218' },
+            { name: 'Филиппины, Боракай', flag: '🇵🇭', coords: '838;204' },
+            { name: 'Филиппины, Себу', flag: '🇵🇭', coords: '844;208' },
             { name: 'Финляндия', flag: '🇫🇮', coords: '556;78' },
             { name: 'Франция', flag: '🇫🇷', coords: '502;126' },
+            { name: 'Франция, Париж', flag: '🇫🇷', coords: '506;107' },
             { name: 'Хорватия', flag: '🇭🇷', coords: '542;128' },
             { name: 'Черногория', flag: '🇲🇪', coords: '550;134' },
             { name: 'Чехия', flag: '🇨🇿', coords: '534;118' },
+            { name: 'Чехия, Прага', flag: '🇨🇿', coords: '540;104' },
             { name: 'Швейцария', flag: '🇨🇭', coords: '518;124' },
             { name: 'Швеция', flag: '🇸🇪', coords: '536;82' },
             { name: 'Шри-Ланка', flag: '🇱🇰', coords: '728;230' },
             { name: 'Эстония', flag: '🇪🇪', coords: '558;92' },
             { name: 'ЮАР', flag: '🇿🇦', coords: '562;326' },
-            { name: 'Япония', flag: '🇯🇵', coords: '888;146' }
+            { name: 'Япония', flag: '🇯🇵', coords: '888;146' },
+            { name: 'Япония, Токио', flag: '🇯🇵', coords: '888;142' }
         ];
 
         const DEFAULT_COUNTRIES_SEED = [
@@ -384,7 +453,58 @@
             if (!q) return null;
             return WORLD_COUNTRIES.find(c => c.name.toLowerCase() === q)
                 || WORLD_COUNTRIES.find(c => q.startsWith(c.name.toLowerCase()))
+                || WORLD_COUNTRIES.find(c => c.name.toLowerCase() === q.split(',')[0].trim())
                 || null;
+        }
+
+        // Запрос в глобальную гео-базу OpenStreetMap Nominatim для любых стран, городов, курортов и районов
+        async function searchGlobalPlaces(query) {
+            try {
+                const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&accept-language=ru&limit=10&q=${encodeURIComponent(query)}`;
+                const res = await fetch(url);
+                if (!res.ok) return [];
+                const items = await res.json();
+                if (!Array.isArray(items)) return [];
+
+                const seen = new Set();
+                const results = [];
+
+                items.forEach(item => {
+                    const addr = item.address || {};
+                    const country = addr.country || '';
+                    const place = addr.city || addr.town || addr.village || addr.resort || addr.island || addr.state || addr.county || item.name || '';
+                    const suburb = addr.suburb || addr.city_district || '';
+
+                    let label = '';
+                    if (country && place && place.toLowerCase() !== country.toLowerCase()) {
+                        label = suburb && suburb.toLowerCase() !== place.toLowerCase()
+                            ? `${country}, ${place} (${suburb})`
+                            : `${country}, ${place}`;
+                    } else if (place) {
+                        label = country ? `${country}, ${place}` : place;
+                    } else if (country) {
+                        label = country;
+                    } else {
+                        label = String(item.display_name || '').split(',').slice(0, 2).join(', ').trim();
+                    }
+
+                    const norm = label.toLowerCase();
+                    if (!label || seen.has(norm)) return;
+                    seen.add(norm);
+
+                    results.push({
+                        name: label,
+                        subtitle: String(item.display_name || '').split(',').slice(1, 4).join(',').trim(),
+                        flag: isoToFlag(addr.country_code),
+                        coords: geoToSvgCoords(item.lat, item.lon),
+                        isOnline: true
+                    });
+                });
+
+                return results;
+            } catch (e) {
+                return [];
+            }
         }
 
         function attachCountryAutocomplete(inputId, boxId, strictMode = false) {
@@ -392,9 +512,87 @@
             const box = document.getElementById(boxId);
             if (!input || !box) return;
 
-            function renderSuggestions() {
-                const val = input.value.trim().toLowerCase();
-                const matches = val
+            let debounceTimer = null;
+            let lastReqId = 0;
+
+            function bindOptionClicks() {
+                box.querySelectorAll('button[data-country]').forEach(btn => {
+                    btn.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        input.value = btn.dataset.country;
+                        box.classList.add('hidden');
+
+                        if (strictMode) {
+                            const flagEl = document.getElementById('country-selected-flag');
+                            const coordsEl = document.getElementById('country-selected-coords');
+                            if (flagEl) flagEl.value = btn.dataset.flag || '🌍';
+                            if (coordsEl) coordsEl.value = btn.dataset.coords || '560;140';
+
+                            const hint = document.getElementById('country-geo-hint');
+                            if (hint) {
+                                hint.innerText = `✓ Локация выбрана (${btn.dataset.flag || '🌍'} ${btn.dataset.country}) — точка поставится точно на это место`;
+                                hint.className = 'text-[11px] text-emerald-700 font-semibold mt-1';
+                            }
+                        }
+                    });
+                });
+            }
+
+            function renderList(localMatches, onlineMatches, isLoadingOnline) {
+                const combined = [...localMatches];
+                const existingNames = new Set(localMatches.map(m => m.name.toLowerCase()));
+                onlineMatches.forEach(om => {
+                    if (!existingNames.has(om.name.toLowerCase())) {
+                        combined.push(om);
+                        existingNames.add(om.name.toLowerCase());
+                    }
+                });
+
+                let html = '';
+                if (combined.length > 0) {
+                    html += combined.slice(0, 14).map(c => `
+                        <button type="button" data-country="${c.name.replace(/"/g, '&quot;')}" data-flag="${c.flag || '🌍'}" data-coords="${c.coords || '560;140'}" class="w-full text-left px-3.5 py-2.5 text-sm hover:bg-brand_bg flex items-center justify-between gap-2 transition">
+                            <div class="min-w-0">
+                                <span class="font-medium text-brand_dark block truncate">${c.flag} ${c.name}</span>
+                                ${c.subtitle ? `<span class="text-[11px] text-brand_dark/45 block truncate">${c.subtitle}</span>` : ''}
+                            </div>
+                            <span class="text-[11px] text-brand_dark/45 shrink-0">${c.isOnline ? '🌍 Карта мира' : 'Выбрать'}</span>
+                        </button>
+                    `).join('');
+                }
+
+                if (isLoadingOnline) {
+                    html += `<div class="px-3.5 py-2 text-xs text-brand_dark/55 bg-brand_bg/40 flex items-center gap-2">
+                        <span class="inline-block w-3 h-3 border-2 border-brand_accent border-t-transparent rounded-full animate-spin"></span>
+                        Ищем города, курорты и районы по всему миру...
+                    </div>`;
+                } else if (combined.length === 0) {
+                    html += `<div class="px-3.5 py-2.5 text-xs text-brand_dark/65">Ничего не найдено в базе — вы всё равно можете сохранить введённое название.</div>`;
+                }
+
+                box.innerHTML = html;
+                box.classList.remove('hidden');
+                bindOptionClicks();
+            }
+
+            function handleSearch() {
+                const rawVal = input.value.trim();
+                const val = rawVal.toLowerCase();
+
+                if (strictMode) {
+                    const matched = findWorldCountry(rawVal);
+                    const flagEl = document.getElementById('country-selected-flag');
+                    const coordsEl = document.getElementById('country-selected-coords');
+                    if (matched) {
+                        if (flagEl) flagEl.value = matched.flag;
+                        if (coordsEl) coordsEl.value = matched.coords;
+                    } else {
+                        if (flagEl) flagEl.value = '';
+                        if (coordsEl) coordsEl.value = '';
+                    }
+                }
+
+                const localMatches = val
                     ? WORLD_COUNTRIES.filter(c => c.name.toLowerCase().includes(val))
                         .sort((a, b) => {
                             const aStarts = a.name.toLowerCase().startsWith(val) ? 0 : 1;
@@ -403,53 +601,25 @@
                         })
                     : WORLD_COUNTRIES.slice(0, 12);
 
-                if (matches.length === 0) {
-                    box.innerHTML = `<div class="px-3.5 py-2.5 text-xs text-red-600 font-medium">Страна не найдена в справочнике. Проверьте написание.</div>`;
-                } else {
-                    box.innerHTML = matches.slice(0, 12).map(c => `
-                        <button type="button" data-country="${c.name}" class="w-full text-left px-3.5 py-2.5 text-sm hover:bg-brand_bg flex items-center justify-between gap-2 transition">
-                            <span class="font-medium text-brand_dark">${c.flag} ${c.name}</span>
-                            <span class="text-[11px] text-brand_dark/45">Выбрать</span>
-                        </button>
-                    `).join('');
-                }
-                box.classList.remove('hidden');
+                clearTimeout(debounceTimer);
+                const reqId = ++lastReqId;
 
-                box.querySelectorAll('button[data-country]').forEach(btn => {
-                    btn.addEventListener('mousedown', (e) => {
-                        e.preventDefault();
-                        input.value = btn.dataset.country;
-                        box.classList.add('hidden');
-                        if (strictMode) {
-                            const hint = document.getElementById('country-geo-hint');
-                            if (hint) {
-                                hint.innerText = '✓ Локация подтверждена, координаты на карте определены';
-                                hint.className = 'text-[11px] text-emerald-700 font-semibold mt-1';
-                            }
-                        }
-                    });
-                });
+                if (rawVal.length >= 2) {
+                    renderList(localMatches, [], true);
+                    debounceTimer = setTimeout(async () => {
+                        const online = await searchGlobalPlaces(rawVal);
+                        if (reqId !== lastReqId) return;
+                        renderList(localMatches, online, false);
+                    }, 380);
+                } else {
+                    renderList(localMatches, [], false);
+                }
             }
 
-            input.addEventListener('focus', renderSuggestions);
-            input.addEventListener('input', () => {
-                renderSuggestions();
-                if (strictMode) {
-                    const matched = findWorldCountry(input.value);
-                    const hint = document.getElementById('country-geo-hint');
-                    if (hint) {
-                        if (matched) {
-                            hint.innerText = '✓ Локация подтверждена, координаты на карте определены';
-                            hint.className = 'text-[11px] text-emerald-700 font-semibold mt-1';
-                        } else {
-                            hint.innerText = 'Выберите страну из выпадающего списка ниже';
-                            hint.className = 'text-[11px] text-brand_dark/55 mt-1';
-                        }
-                    }
-                }
-            });
+            input.addEventListener('focus', handleSearch);
+            input.addEventListener('input', handleSearch);
             input.addEventListener('blur', () => {
-                setTimeout(() => box.classList.add('hidden'), 150);
+                setTimeout(() => box.classList.add('hidden'), 180);
             });
         }
 
@@ -656,7 +826,9 @@
             try {
                 const photoUrl = await uploadToCloudinary(file);
                 const matched = findWorldCountry(c['Страна']);
-                const coords = matched ? matched.coords : String(c['Координаты'] || '560;140').replace(',', ';');
+                const coords = String(c['Координаты'] || '').includes(';')
+                    ? String(c['Координаты'])
+                    : (matched ? matched.coords : String(c['Координаты'] || '560;140').replace(',', ';'));
                 const row = [
                     c['Страна'] || '',
                     c['Флаг'] || '🌍',
@@ -679,7 +851,6 @@
             }
         });
 
-        // Удаление случайных дублей (приоритет отдаётся строкам, где уже загружено фото из Cloudinary)
         window.dedupeCountries = async function() {
             const btn = document.getElementById('dedupe-countries-btn');
             const byName = new Map();
@@ -705,7 +876,6 @@
                 return;
             }
 
-            // Удаляем снизу вверх, чтобы не сбивались индексы строк в Google Таблице
             rowsToDelete.sort((a, b) => b - a);
             btn.disabled = true;
             btn.innerText = `Удаляем (${rowsToDelete.length})...`;
@@ -729,7 +899,7 @@
             const missing = DEFAULT_COUNTRIES_SEED.filter(row => !existingNames.has(String(row[0]).trim().toLowerCase()));
 
             if (missing.length === 0) {
-                alert('Все 28 локаций уже есть в списке!');
+                alert('Все базовые локации уже есть в списке!');
                 return;
             }
 
@@ -757,6 +927,8 @@
             if (!c) return;
             document.getElementById('country-edit-row').value = c.row_index || '';
             document.getElementById('country-existing-photo').value = c['Фото'] || '';
+            document.getElementById('country-selected-flag').value = c['Флаг'] || '🌍';
+            document.getElementById('country-selected-coords').value = String(c['Координаты'] || '').replace(',', ';');
             document.getElementById('country-name').value = c['Страна'] || '';
             document.getElementById('country-tag').value = c['Тег'] || '';
             document.getElementById('country-cost').value = extractDigits(c['Стоимость']);
@@ -776,7 +948,9 @@
             document.getElementById('country-form').reset();
             document.getElementById('country-edit-row').value = '';
             document.getElementById('country-existing-photo').value = '';
-            document.getElementById('country-form-title').innerText = 'Добавить страну на карту';
+            document.getElementById('country-selected-flag').value = '';
+            document.getElementById('country-selected-coords').value = '';
+            document.getElementById('country-form-title').innerText = 'Добавить страну или курорт на карту';
             document.getElementById('country-submit-btn').innerText = 'Добавить на карту';
             document.getElementById('country-photo-req').innerText = '*';
             document.getElementById('country-cancel-edit').classList.add('hidden');
@@ -785,7 +959,7 @@
             document.getElementById('country-form-card').classList.remove('ring-2', 'ring-brand_accent');
             const hint = document.getElementById('country-geo-hint');
             if (hint) {
-                hint.innerText = 'Выберите страну из подсказок — точка на карте поставится сама';
+                hint.innerText = 'Введите любую страну, город, остров или район — поиск найдёт точку на карте мира';
                 hint.className = 'text-[11px] text-brand_dark/55 mt-1';
             }
         };
@@ -797,9 +971,9 @@
             const editRow = document.getElementById('country-edit-row').value;
             const file = document.getElementById('country-photo-file').files[0];
 
-            const matchedCountry = findWorldCountry(document.getElementById('country-name').value);
-            if (!matchedCountry) {
-                alert('Пожалуйста, выберите страну из выпадающего списка подсказок, чтобы мы могли точно отметить её на карте.');
+            const rawName = document.getElementById('country-name').value.trim();
+            if (!rawName) {
+                alert('Введите название страны или курорта');
                 document.getElementById('country-name').focus();
                 return;
             }
@@ -811,6 +985,29 @@
 
             btn.disabled = true;
             try {
+                let flag = document.getElementById('country-selected-flag').value;
+                let coords = document.getElementById('country-selected-coords').value;
+                let finalName = rawName;
+
+                // Если пользователь ввёл название вручную без клика по подсказке — пробуем найти координаты автоматически
+                if (!coords) {
+                    const localMatch = findWorldCountry(rawName);
+                    if (localMatch) {
+                        flag = localMatch.flag;
+                        coords = localMatch.coords;
+                    } else {
+                        btn.innerText = 'Определяем координаты...';
+                        const onlineMatches = await searchGlobalPlaces(rawName);
+                        if (onlineMatches.length > 0) {
+                            flag = onlineMatches[0].flag;
+                            coords = onlineMatches[0].coords;
+                        } else {
+                            flag = flag || '🌍';
+                            coords = '560;140';
+                        }
+                    }
+                }
+
                 let photoUrl = document.getElementById('country-existing-photo').value;
                 if (file) {
                     btn.innerText = 'Загружаем фото...';
@@ -822,7 +1019,7 @@
                 const impression = document.getElementById('country-impression').value.trim();
 
                 btn.innerText = 'Сохраняем на сайт...';
-                const row = [matchedCountry.name, matchedCountry.flag, tag, impression, costFormatted, photoUrl, matchedCountry.coords];
+                const row = [finalName, flag || '🌍', tag, impression, costFormatted, photoUrl, coords];
 
                 if (editRow) {
                     await postToGAS({ action: 'country_update', row_index: Number(editRow), row });
