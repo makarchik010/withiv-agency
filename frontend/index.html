@@ -855,6 +855,96 @@
             return url;
         }
 
+        // Надёжный справочник координат на случай, если Google Таблица преобразует строку координат в число
+        const COUNTRY_COORDS_FALLBACK = {
+            'абхазия': [608, 138],
+            'австралия': [868, 332],
+            'австрия': [536, 124],
+            'азербайджан': [626, 138],
+            'албания': [554, 138],
+            'армения': [618, 140],
+            'бахрейн': [638, 174],
+            'белоруссия': [562, 104],
+            'болгария': [568, 134],
+            'бразилия': [356, 278],
+            'великобритания': [488, 110],
+            'венгрия': [548, 122],
+            'вьетнам': [802, 222],
+            'германия': [522, 112],
+            'греция и крит': [566, 144],
+            'греция': [566, 144],
+            'грузия': [614, 136],
+            'доминикана': [298, 192],
+            'египет': [584, 184],
+            'израиль': [594, 164],
+            'индия': [718, 196],
+            'индонезия': [820, 273],
+            'испания': [484, 146],
+            'испания, барселона': [496, 140],
+            'испания, тенерифе': [454, 171],
+            'италия': [532, 136],
+            'казахстан': [678, 116],
+            'катар': [644, 178],
+            'кипр': [590, 156],
+            'китай': [825, 162],
+            'китай, хайнань': [808, 198],
+            'китай, шанхай': [842, 166],
+            'корея': [874, 146],
+            'куба': [279, 189],
+            'маврикий': [656, 296],
+            'малайзия': [788, 238],
+            'мальдивы': [704, 238],
+            'марокко': [476, 164],
+            'мексика': [254, 192],
+            'оаэ': [658, 183],
+            'оман': [656, 192],
+            'португалия': [472, 144],
+            'россия': [650, 92],
+            'россия, алтай': [736, 108],
+            'россия, байкал': [794, 104],
+            'россия, дагестан': [620, 132],
+            'россия, камчатка': [941, 100],
+            'россия, крым': [584, 132],
+            'россия, сахалин': [896, 119],
+            'россия, сочи': [604, 134],
+            'россия, эльбрус': [612, 134],
+            'сейшелы': [654, 254],
+            'сербия': [554, 130],
+            'сингапур': [788, 246],
+            'сша': [198, 142],
+            'таиланд': [785, 222],
+            'танзания': [596, 262],
+            'тунис': [524, 160],
+            'турция': [598, 146],
+            'турция, стамбул': [580, 138],
+            'узбекистан': [674, 136],
+            'филиппины': [840, 218],
+            'франция': [502, 126],
+            'хорватия': [542, 128],
+            'черногория': [550, 134],
+            'чехия': [534, 118],
+            'швейцария': [518, 124],
+            'шри-ланка': [728, 230],
+            'япония': [888, 146]
+        };
+
+        function resolveCoords(rawCoords, countryName) {
+            const nameKey = String(countryName || '').trim().toLowerCase();
+            if (COUNTRY_COORDS_FALLBACK[nameKey]) {
+                return COUNTRY_COORDS_FALLBACK[nameKey];
+            }
+            const str = String(rawCoords || '').trim();
+            const parts = str.split(/[;,\s]+/).map(Number).filter(n => !isNaN(n) && n > 0);
+            if (parts.length >= 2 && parts[0] <= 1000 && parts[1] <= 470) {
+                return [parts[0], parts[1]];
+            }
+            const baseKey = nameKey.split(',')[0].trim();
+            if (COUNTRY_COORDS_FALLBACK[baseKey]) {
+                return COUNTRY_COORDS_FALLBACK[baseKey];
+            }
+            return [560, 140];
+        }
+
         // Базовый список 28 локаций для мгновенного отображения (0 мс до ответа сервера)
         let expertDestinations = [
             { flag: '🇸🇬', name: 'Сингапур', tag: 'Город будущего', x: 788, y: 246, cost: '', impression: 'Побывала на панорамной площадке с видом на Marina Bay Sands и в футуристическом саду светящихся деревьев', image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1000&auto=format&fit=crop' },
@@ -889,9 +979,26 @@
 
         let activeDestIndex = 0;
 
-        function groupSimilarCountries(list) {
-            const groups = new Map();
+        // Автоматическое удаление дублей (приоритет у строк с личным фото из Cloudinary) и группировка повторяющихся стран рядом
+        function groupAndDedupeCountries(list) {
+            const uniqueByName = new Map();
             list.forEach(item => {
+                const key = String(item.name || '').trim().toLowerCase();
+                if (!key) return;
+                const existing = uniqueByName.get(key);
+                if (!existing) {
+                    uniqueByName.set(key, item);
+                } else {
+                    const existingPersonal = String(existing.image || '').includes('cloudinary.com');
+                    const currentPersonal = String(item.image || '').includes('cloudinary.com');
+                    if (currentPersonal && !existingPersonal) {
+                        uniqueByName.set(key, item);
+                    }
+                }
+            });
+
+            const groups = new Map();
+            Array.from(uniqueByName.values()).forEach(item => {
                 const base = String(item.name || '').split(',')[0].trim().toLowerCase();
                 if (!groups.has(base)) groups.set(base, []);
                 groups.get(base).push(item);
@@ -902,19 +1009,20 @@
         function mapSheetCountriesToState(rows) {
             if (!Array.isArray(rows) || rows.length === 0) return null;
             const mapped = rows.map(r => {
-                const parts = String(r['Координаты'] || '560,140').split(',');
+                const name = String(r['Страна'] || 'Направление').trim();
+                const [x, y] = resolveCoords(r['Координаты'], name);
                 return {
                     flag: String(r['Флаг'] || '🌍').trim(),
-                    name: String(r['Страна'] || 'Направление').trim(),
+                    name,
                     tag: String(r['Тег'] || 'Личный маршрут').trim(),
                     impression: String(r['Впечатление'] || '').trim(),
                     cost: String(r['Стоимость'] || '').trim(),
                     image: String(r['Фото'] || FALLBACK_IMAGE).trim(),
-                    x: Number(parts[0]) || 560,
-                    y: Number(parts[1]) || 140
+                    x,
+                    y
                 };
             });
-            return groupSimilarCountries(mapped);
+            return groupAndDedupeCountries(mapped);
         }
 
         function renderTravelMap() {
@@ -1676,7 +1784,7 @@
         })();
 
         document.addEventListener('DOMContentLoaded', () => {
-            expertDestinations = groupSimilarCountries(expertDestinations);
+            expertDestinations = groupAndDedupeCountries(expertDestinations);
             renderTravelMap();
             Promise.allSettled([
                 loadCountries(),
