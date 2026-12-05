@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,13 +16,36 @@
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/logo.jpg">
 
-    <!-- Запрет браузеру самовольно прыгать вниз при обновлении страницы -->
+    <!-- Жёсткая фиксация позиции в начале страницы при обновлении (защита от автофокуса Tourvisor) -->
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
         if (!window.location.hash) {
             window.scrollTo(0, 0);
+            (function() {
+                let userScrolled = false;
+                const startTime = Date.now();
+                const stopGuard = () => { userScrolled = true; };
+                window.addEventListener('wheel', stopGuard, { passive: true, once: true });
+                window.addEventListener('touchstart', stopGuard, { passive: true, once: true });
+                window.addEventListener('keydown', (e) => {
+                    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space'].includes(e.code)) stopGuard();
+                }, { passive: true });
+
+                const guardInterval = setInterval(() => {
+                    if (userScrolled || Date.now() - startTime > 3500) {
+                        clearInterval(guardInterval);
+                        document.documentElement.classList.add('scroll-smooth');
+                        return;
+                    }
+                    if (window.scrollY > 0) {
+                        window.scrollTo(0, 0);
+                    }
+                }, 40);
+            })();
+        } else {
+            document.documentElement.classList.add('scroll-smooth');
         }
     </script>
 
@@ -482,10 +505,24 @@
     <!-- Интерактивная карта путешествий: «Проверено лично» -->
     <section id="travel-map" class="py-16 md:py-24 bg-gradient-to-b from-brand_sky/45 via-brand_sky/25 to-brand_bg border-y border-brand_dark/8 w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-            <div class="max-w-2xl mb-8 md:mb-12">
+            <div class="max-w-3xl mb-8 md:mb-12">
                 <span class="type-label text-brand_accent block mb-2">Личный опыт</span>
-                <h2 class="type-h2 text-brand_dark mb-3">Проверено лично</h2>
-                <p class="type-small text-brand_dark/70">Нажмите на любую отметку на карте или выберите направление ниже — откроются фотографии, впечатления и детали поездок</p>
+                <h2 class="type-h2 text-brand_dark mb-4">Мир моими глазами</h2>
+                <div class="space-y-3 text-brand_dark/85 leading-relaxed mb-4">
+                    <p class="type-lead text-brand_dark">
+                        За каждой отметкой на этой карте — моя личная история, настоящие эмоции и бесценный опыт.
+                    </p>
+                    <p>
+                        Я плавала с китовыми акулами, поднималась на вулкан, наблюдала за медведями в дикой природе, исследовала древние цивилизации и путешествовала по морям и океанам.
+                    </p>
+                    <p>
+                        Я сама открываю мир, чтобы помогать открывать его вам.
+                    </p>
+                    <p class="font-semibold text-brand_dark">
+                        Рекомендую не только то, что знаю, но и то, что испытала лично.
+                    </p>
+                </div>
+                <p class="type-small text-brand_dark/60">Нажмите на любую отметку на карте или выберите направление ниже — откроются фотографии и детали поездок</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
@@ -996,7 +1033,6 @@
             'япония': [888, 146]
         };
 
-        // Приоритет: 1) точные координаты города/района из таблицы (через «;»), 2) справочник по названию, 3) базовые координаты страны
         function resolveCoords(rawCoords, countryName) {
             const str = String(rawCoords || '').trim();
             if (str.includes(';')) {
