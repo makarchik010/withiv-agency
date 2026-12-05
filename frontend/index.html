@@ -34,7 +34,7 @@
     <meta property="og:site_name" content="Турагентство Withiv (ВизАйВи)">
     <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop">
 
-    <!-- Расширенная микроразметка Schema.org (все варианты написания, транслитерации, опечатки и запросы для поисковиков) -->
+    <!-- Расширенная микроразметка Schema.org -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -983,6 +983,7 @@
             'танзания': [596, 262],
             'тунис': [524, 160],
             'турция': [598, 146],
+            'турция, анталия': [585, 138],
             'турция, стамбул': [580, 138],
             'узбекистан': [674, 136],
             'филиппины': [840, 218],
@@ -995,15 +996,22 @@
             'япония': [888, 146]
         };
 
+        // Приоритет: 1) точные координаты города/района из таблицы (через «;»), 2) справочник по названию, 3) базовые координаты страны
         function resolveCoords(rawCoords, countryName) {
+            const str = String(rawCoords || '').trim();
+            if (str.includes(';')) {
+                const parts = str.split(';').map(Number).filter(n => !isNaN(n) && n > 0);
+                if (parts.length >= 2 && parts[0] <= 1000 && parts[1] <= 470) {
+                    return [parts[0], parts[1]];
+                }
+            }
             const nameKey = String(countryName || '').trim().toLowerCase();
             if (COUNTRY_COORDS_FALLBACK[nameKey]) {
                 return COUNTRY_COORDS_FALLBACK[nameKey];
             }
-            const str = String(rawCoords || '').trim();
-            const parts = str.split(/[;,\s]+/).map(Number).filter(n => !isNaN(n) && n > 0);
-            if (parts.length >= 2 && parts[0] <= 1000 && parts[1] <= 470) {
-                return [parts[0], parts[1]];
+            const partsFallback = str.split(/[,\s]+/).map(Number).filter(n => !isNaN(n) && n > 0);
+            if (partsFallback.length >= 2 && partsFallback[0] <= 1000 && partsFallback[1] <= 470) {
+                return [partsFallback[0], partsFallback[1]];
             }
             const baseKey = nameKey.split(',')[0].trim();
             if (COUNTRY_COORDS_FALLBACK[baseKey]) {
