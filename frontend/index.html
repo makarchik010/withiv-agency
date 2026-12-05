@@ -16,7 +16,7 @@
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/logo.jpg">
 
-    <!-- Жёсткая фиксация позиции в начале страницы при обновлении (защита от автофокуса Tourvisor) -->
+    <!-- Блокировка автоскролла и перехвата фокуса сторонними виджетами (Tourvisor) при загрузке страницы -->
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
@@ -24,25 +24,43 @@
         if (!window.location.hash) {
             window.scrollTo(0, 0);
             (function() {
-                let userScrolled = false;
+                let unlocked = false;
                 const startTime = Date.now();
-                const stopGuard = () => { userScrolled = true; };
-                window.addEventListener('wheel', stopGuard, { passive: true, once: true });
-                window.addEventListener('touchstart', stopGuard, { passive: true, once: true });
+                const unlock = () => { unlocked = true; };
+
+                window.addEventListener('wheel', unlock, { passive: true, once: true });
+                window.addEventListener('touchstart', unlock, { passive: true, once: true });
+                window.addEventListener('pointerdown', (e) => {
+                    if (e.isTrusted) unlock();
+                }, { passive: true });
                 window.addEventListener('keydown', (e) => {
-                    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space'].includes(e.code)) stopGuard();
+                    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space'].includes(e.code)) unlock();
                 }, { passive: true });
 
-                const guardInterval = setInterval(() => {
-                    if (userScrolled || Date.now() - startTime > 3500) {
-                        clearInterval(guardInterval);
+                const origFocus = HTMLElement.prototype.focus;
+                HTMLElement.prototype.focus = function(options) {
+                    if (!unlocked && Date.now() - startTime < 6000) {
+                        return origFocus.call(this, Object.assign({}, options, { preventScroll: true }));
+                    }
+                    return origFocus.apply(this, arguments);
+                };
+
+                const origScrollIntoView = Element.prototype.scrollIntoView;
+                Element.prototype.scrollIntoView = function() {
+                    if (!unlocked && Date.now() - startTime < 6000) return;
+                    return origScrollIntoView.apply(this, arguments);
+                };
+
+                const guard = setInterval(() => {
+                    if (unlocked || Date.now() - startTime > 6000) {
+                        clearInterval(guard);
                         document.documentElement.classList.add('scroll-smooth');
                         return;
                     }
                     if (window.scrollY > 0) {
                         window.scrollTo(0, 0);
                     }
-                }, 40);
+                }, 30);
             })();
         } else {
             document.documentElement.classList.add('scroll-smooth');
@@ -50,14 +68,14 @@
     </script>
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Турагентство Withiv (ВизАйВи / Визив) — подбор и поиск туров | Ижевск">
-    <meta property="og:description" content="Официальный сайт турагентства Withiv (ВизАйВи) в Ижевске. Индивидуальный подбор путешествий от Анастасии Ивановой и сравнение цен 80 туроператоров онлайн.">
+    <meta property="og:title" content="Турагентство Withiv — подбор и поиск туров | Ижевск">
+    <meta property="og:description" content="Официальный сайт турагентства Withiv в Ижевске. Индивидуальный подбор путешествий от Анастасии Ивановой и сравнение цен 80 туроператоров онлайн.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://travel.iv-group.pro/">
-    <meta property="og:site_name" content="Турагентство Withiv (ВизАйВи)">
+    <meta property="og:site_name" content="Турагентство Withiv">
     <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop">
 
-    <!-- Расширенная микроразметка Schema.org -->
+    <!-- Расширенная микроразметка Schema.org (скрыта от глаз пользователей, работает только для роботов Яндекса и Google) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -154,10 +172,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Как забронировать тур онлайн в турагентстве Withiv (ВизАйВи) в Ижевске?",
+          "name": "Как забронировать тур онлайн в турагентстве Withiv в Ижевске?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Выберите город вылета (Ижевск, Казань, Москва, Екатеринбург или другой город), страну, даты и количество туристов в форме поиска туров на сайте турагентства Withiv (ВизАйВи / Визив). Система сравнит предложения 80 туроператоров в реальном времени. Оставьте заявку на понравившийся отель — основатель агентства Анастасия Иванова проверит актуальность мест, топливные сборы и оформит официальный договор."
+            "text": "Выберите город вылета (Ижевск, Казань, Москва, Екатеринбург или другой город), страну, даты и количество туристов в форме поиска туров на сайте турагентства Withiv. Система сравнит предложения 80 туроператоров в реальном времени. Оставьте заявку на понравившийся отель — основатель агентства Анастасия Иванова проверит актуальность мест, топливные сборы и оформит официальный договор."
           }
         },
         {
@@ -165,12 +183,12 @@
           "name": "Есть ли скрытые комиссии и наценки к цене туроператора?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Нет, в турагентстве Withiv (ВизАйВи) все туры бронируются строго по прямым ценам туроператоров без дополнительных наценок. В стоимость уже включены перелёт, проживание, выбранное питание, трансфер и медицинская страховка."
+            "text": "Нет, в турагентстве Withiv все туры бронируются строго по прямым ценам туроператоров без дополнительных наценок. В стоимость уже включены перелёт, проживание, выбранное питание, трансфер и медицинская страховка."
           }
         },
         {
           "@type": "Question",
-          "name": "Какие виды отдыха подбирает турагентство Withiv (ВизАйВи)?",
+          "name": "Какие виды отдыха подбирает турагентство Withiv?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Мы подбираем пляжный, семейный, экскурсионный, VIP, корпоративный, оздоровительный отдых, морские круизы и индивидуальные авторские маршруты по всему миру для туристов из Ижевска и всей России."
@@ -333,7 +351,7 @@
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
             <a href="#" class="flex items-center shrink-0 transition-opacity duration-300 hover:opacity-80">
                 <div class="h-10 md:h-11 overflow-hidden flex items-start">
-                    <img src="logo.jpg" alt="Турагентство Withiv (ВизАйВи) Ижевск" class="withiv-logo h-[56px] md:h-[64px] w-auto max-w-none block logo-clean">
+                    <img src="logo.jpg" alt="Турагентство Withiv" class="withiv-logo h-[56px] md:h-[64px] w-auto max-w-none block logo-clean">
                 </div>
             </a>
 
@@ -400,7 +418,7 @@
                         https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=2200&auto=format&fit=crop 2200w"
                 sizes="100vw"
                 fetchpriority="high"
-                alt="Турагентство Withiv (ВизАйВи) Ижевск — Не просто туры. Впечатления на всю жизнь"
+                alt="Турагентство Withiv — Не просто туры. Впечатления на всю жизнь"
                 class="w-full h-full object-cover object-center brightness-105 saturate-110">
             <div class="absolute inset-0 bg-gradient-to-t from-[#102920]/70 via-[#102920]/15 to-transparent"></div>
         </div>
@@ -437,7 +455,7 @@
                         <img
                             id="anastasia-photo"
                             src="anastasia.jpg"
-                            alt="Анастасия Иванова — основатель турагентства Withiv (ВизАйВи) Ижевск"
+                            alt="Анастасия Иванова — основатель турагентства Withiv"
                             onerror="this.style.display='none'; document.getElementById('anastasia-fallback').style.display='flex';"
                             class="w-full h-full object-cover object-top">
 
@@ -464,7 +482,7 @@
                     <span class="type-label text-brand_accent block mb-2.5">Давайте знакомиться</span>
                     <h2 class="type-h2 text-brand_dark mb-4">Ваш личный эксперт по путешествиям</h2>
                     <p class="type-lead text-brand_dark/90 mb-3">
-                        Меня зовут Анастасия, я основатель турагентства <strong>Withiv</strong> (ВизАйВи / Визив).
+                        Меня зовут Анастасия, я основатель турагентства <strong>Withiv</strong>.
                     </p>
                     <p class="text-brand_dark/75 leading-relaxed mb-6">
                         Я не просто выбираю отели по картинкам в каталоге — я сама много путешествую и 2–3 раза в год езжу в профессиональные рекламные туры, чтобы лично проверять пляжи, номера, питание и сервис. Подбираю туры для туристов из Ижевска и всей России по прямым ценам туроператоров.
@@ -502,7 +520,7 @@
         </div>
     </section>
 
-    <!-- Интерактивная карта путешествий: «Проверено лично» -->
+    <!-- Интерактивная карта путешествий: «Мир моими глазами» -->
     <section id="travel-map" class="py-16 md:py-24 bg-gradient-to-b from-brand_sky/45 via-brand_sky/25 to-brand_bg border-y border-brand_dark/8 w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
             <div class="max-w-3xl mb-8 md:mb-12">
@@ -725,7 +743,7 @@
                 </button>
             </div>
             <div class="space-y-3 type-small text-brand_dark/80 leading-relaxed">
-                <p>Настоящая Политика конфиденциальности действует в отношении всей информации, которую туристическое агентство <strong>Withiv (ВизАйВи)</strong> получает о пользователе во время использования сайта <strong>travel.iv-group.pro</strong>.</p>
+                <p>Настоящая Политика конфиденциальности действует в отношении всей информации, которую туристическое агентство <strong>Withiv</strong> получает о пользователе во время использования сайта <strong>travel.iv-group.pro</strong>.</p>
                 <p><strong>1. Какие данные собираются:</strong> имя, номер телефона, никнейм в Telegram/MAX и пожелания по подбору тура, которые пользователь добровольно указывает в формах обратной связи.</p>
                 <p><strong>2. Цель обработки:</strong> связь с пользователем для расчёта стоимости, подбора и бронирования туристических услуг в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
                 <p><strong>3. Защита и локализация данных:</strong> персональные данные обрабатываются с соблюдением требований законодательства РФ, трансграничная передача данных на зарубежные серверы без отдельного согласия субъекта не осуществляется.</p>
@@ -798,14 +816,14 @@
                 <div class="lg:col-span-4 flex flex-col items-start">
                     <a href="#" class="mb-3 inline-block transition-opacity duration-300 hover:opacity-80">
                         <div class="h-12 md:h-14 overflow-hidden flex items-start">
-                            <img src="logo.jpg" alt="Турагентство Withiv (ВизАйВи)" class="withiv-logo h-[68px] md:h-[78px] w-auto max-w-none block logo-clean">
+                            <img src="logo.jpg" alt="Турагентство Withiv" class="withiv-logo h-[68px] md:h-[78px] w-auto max-w-none block logo-clean">
                         </div>
                     </a>
                     <p class="text-xs font-bold uppercase tracking-widest text-brand_dark/80 mb-2">
                         Не просто туры. Впечатления на всю жизнь
                     </p>
                     <p class="type-small text-brand_dark/65 max-w-sm">
-                        Турагентство Withiv (ВизАйВи / Визив), г. Ижевск — официальный сайт travel.iv-group.pro. Индивидуальный подбор путешествий от Анастасии Ивановой и бронирование туров по 80 туроператорам.
+                        Турагентство Withiv, г. Ижевск — индивидуальный подбор путешествий от Анастасии Ивановой и бронирование туров по 80 туроператорам.
                     </p>
                 </div>
 
@@ -877,7 +895,7 @@
 
             <div class="border-t border-brand_dark/10 mt-10 pt-6 flex flex-col items-center text-center gap-3 text-xs text-brand_dark/50">
                 <div class="w-full flex flex-col sm:flex-row justify-between items-center gap-3">
-                    <p>&copy; 2026 Турагентство Withiv (ВизАйВи · travel.iv-group.pro) · Ижевск. Все права защищены. Не является публичной офертой (ст. 437 ГК РФ).</p>
+                    <p>&copy; 2026 Турагентство Withiv · Ижевск. Все права защищены. Не является публичной офертой (ст. 437 ГК РФ).</p>
                     <button type="button" onclick="openPrivacy()" class="hover:text-brand_dark transition-colors underline underline-offset-4">Политика конфиденциальности</button>
                 </div>
 
