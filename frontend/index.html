@@ -16,13 +16,14 @@
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/logo.jpg">
 
-    <!-- Полная защита от прыжков страницы при загрузке, обновлении и закрытии окон Tourvisor -->
+    <!-- Полная защита от прыжков страницы при обновлении (Cmd+R / F5), загрузке и закрытии окон Tourvisor -->
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
         (function() {
             let allowProgramScroll = false;
+            let userInteracted = false;
             let savedScrollY = 0;
 
             window.__withivAllowScroll = function(ms = 1200) {
@@ -32,6 +33,13 @@
 
             const origScrollTo = window.scrollTo.bind(window);
             const origScroll = window.scroll.bind(window);
+
+            const markInteracted = () => { userInteracted = true; };
+            window.addEventListener('wheel', markInteracted, { passive: true, once: true });
+            window.addEventListener('touchstart', markInteracted, { passive: true, once: true });
+            window.addEventListener('keydown', (e) => {
+                if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space'].includes(e.code)) markInteracted();
+            }, { passive: true });
 
             window.scrollTo = function(xOrOpts, y) {
                 const targetY = (typeof xOrOpts === 'object' && xOrOpts !== null) ? xOrOpts.top : y;
@@ -60,6 +68,29 @@
                 return origScrollIntoView.apply(this, arguments);
             };
 
+            function forceTopIfFresh() {
+                if (!window.location.hash && !userInteracted) {
+                    origScrollTo(0, 0);
+                }
+            }
+
+            window.addEventListener('beforeunload', () => {
+                if (!window.location.hash) origScrollTo(0, 0);
+            });
+
+            window.addEventListener('pageshow', () => {
+                forceTopIfFresh();
+                setTimeout(forceTopIfFresh, 50);
+                setTimeout(forceTopIfFresh, 250);
+            });
+
+            window.addEventListener('load', () => {
+                forceTopIfFresh();
+                setTimeout(forceTopIfFresh, 100);
+                setTimeout(forceTopIfFresh, 400);
+                setTimeout(forceTopIfFresh, 1000);
+            });
+
             // Запоминаем позицию перед кликом по элементам Tourvisor и возвращаем её после закрытия попапа
             document.addEventListener('pointerdown', (e) => {
                 if (e.target.closest('#tourvisor-widget-container, .TVModalContainer, [class*="TV"]')) {
@@ -76,7 +107,7 @@
                 }
             }, true);
 
-            window.addEventListener('hashchange', (e) => {
+            window.addEventListener('hashchange', () => {
                 if (!window.location.hash || window.location.hash === '#' || window.location.hash.startsWith('#tv')) {
                     history.replaceState(null, '', window.location.pathname + window.location.search);
                 }
@@ -517,7 +548,6 @@
     <section id="travel-map" class="py-16 md:py-24 bg-gradient-to-b from-brand_sky/45 via-brand_sky/25 to-brand_bg border-y border-brand_dark/8 w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
             <div class="max-w-3xl mb-8 md:mb-12">
-                <span class="type-label text-brand_accent block mb-2">Личный опыт</span>
                 <h2 class="type-h2 text-brand_dark mb-4">Мир моими глазами</h2>
                 <div class="space-y-3 text-brand_dark/85 leading-relaxed mb-4">
                     <p class="type-lead text-brand_dark">
@@ -567,9 +597,6 @@
                                 <path d="M815,295 L876,290 L916,320 L905,365 L855,372 L815,345 Z"/>
                             </g>
 
-                            <path d="M254,192 Q360,120 484,146 T598,146 T658,183 T704,238 T788,246 T840,218 T874,146"
-                                  fill="none" stroke="#C5A059" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity="0.55"/>
-
                             <g id="map-pins-layer"></g>
                         </svg>
                     </div>
@@ -577,24 +604,25 @@
                     <div id="map-chips-container" class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-brand_dark/8"></div>
                 </div>
 
-                <!-- Карточка выбранного направления -->
+                <!-- Карточка выбранного направления: единая высокая рамка без перекрытия фото -->
                 <div class="lg:col-span-5 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm flex flex-col">
-                    <div class="relative h-64 sm:h-72 bg-brand_dark overflow-hidden flex items-center justify-center">
-                        <img id="exp-photo-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-50">
+                    <div class="relative h-80 sm:h-96 bg-brand_bg overflow-hidden flex items-center justify-center border-b border-brand_dark/8">
+                        <img id="exp-photo-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-35">
+                        <div class="absolute inset-0 bg-[#F6F2E9]/45 pointer-events-none"></div>
                         <img id="exp-photo" src="" alt="Направление" class="relative z-10 w-full h-full object-contain transition-all duration-500">
-                        <div class="absolute inset-x-0 bottom-0 h-28 z-20 bg-gradient-to-t from-[#19392E]/90 via-[#19392E]/45 to-transparent pointer-events-none"></div>
-                        <div class="absolute bottom-4 left-5 right-5 z-30 flex items-end justify-between gap-2 text-white">
-                            <div>
-                                <span id="exp-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest bg-brand_accent px-2.5 py-1 rounded-full mb-1.5">Личный маршрут</span>
-                                <h3 id="exp-title" class="type-h3 text-white">Сингапур</h3>
-                            </div>
-                            <span id="exp-counter" class="text-xs font-semibold text-white/85 tabular">1 / 28</span>
-                        </div>
                     </div>
 
-                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <div>
+                                    <span id="exp-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest bg-brand_sky/80 text-brand_dark px-2.5 py-1 rounded-full mb-2">Личный маршрут</span>
+                                    <h3 id="exp-title" class="type-h3 text-brand_dark">Сингапур</h3>
+                                </div>
+                                <span id="exp-counter" class="text-xs font-semibold text-brand_dark/50 tabular shrink-0 pt-1">1 / 28</span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 mb-2">
                                 <p class="type-label text-brand_dark/45">Впечатление эксперта</p>
                                 <span id="exp-cost-badge" style="display: none;" class="hidden inline-flex items-center px-3 py-1 rounded-full bg-brand_sky/80 text-brand_dark text-xs font-bold tabular"></span>
                             </div>
