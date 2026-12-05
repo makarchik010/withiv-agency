@@ -566,10 +566,10 @@
                 <p class="type-small text-brand_dark/60">Нажмите на любую отметку на карте или выберите направление ниже — откроются фотографии и детали поездок</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-                <!-- Интерактивная карта мира -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-brand_dark/8 shadow-sm flex flex-col justify-between">
+                <!-- Интерактивная карта мира (статичная высота, не зависит от текста справа) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-brand_dark/8 shadow-sm flex flex-col justify-between lg:min-h-[650px]">
                     <div class="relative w-full overflow-hidden rounded-2xl bg-[#EEF6F8] border border-brand_dark/5">
                         <svg id="world-map-svg" viewBox="0 0 1000 470" class="w-full h-auto block select-none" role="img" aria-label="Карта путешествий Анастасии Ивановой">
                             <g stroke="#19392E" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="4 4">
@@ -604,19 +604,19 @@
                     <div id="map-chips-container" class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-brand_dark/8"></div>
                 </div>
 
-                <!-- Карточка выбранного направления: единая высокая рамка без перекрытия фото -->
-                <div class="lg:col-span-5 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm flex flex-col">
-                    <div class="relative h-80 sm:h-96 bg-brand_bg overflow-hidden flex items-center justify-center border-b border-brand_dark/8">
+                <!-- Карточка выбранного направления (фиксированная высота, не меняет размер блока) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm flex flex-col lg:h-[650px]">
+                    <div class="relative h-72 sm:h-80 bg-brand_bg overflow-hidden flex items-center justify-center border-b border-brand_dark/8 shrink-0">
                         <img id="exp-photo-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-35">
                         <div class="absolute inset-0 bg-[#F6F2E9]/45 pointer-events-none"></div>
                         <img id="exp-photo" src="" alt="Направление" class="relative z-10 w-full h-full object-contain transition-all duration-500">
                     </div>
 
-                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between overflow-hidden">
+                        <div class="overflow-y-auto pr-1">
+                            <div class="flex items-start justify-between gap-3 mb-3">
                                 <div>
-                                    <span id="exp-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest bg-brand_sky/80 text-brand_dark px-2.5 py-1 rounded-full mb-2">Личный маршрут</span>
+                                    <span id="exp-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest bg-brand_sky/80 text-brand_dark px-2.5 py-1 rounded-full mb-1.5">Личный маршрут</span>
                                     <h3 id="exp-title" class="type-h3 text-brand_dark">Сингапур</h3>
                                 </div>
                                 <span id="exp-counter" class="text-xs font-semibold text-brand_dark/50 tabular shrink-0 pt-1">1 / 28</span>
@@ -626,12 +626,12 @@
                                 <p class="type-label text-brand_dark/45">Впечатление эксперта</p>
                                 <span id="exp-cost-badge" style="display: none;" class="hidden inline-flex items-center px-3 py-1 rounded-full bg-brand_sky/80 text-brand_dark text-xs font-bold tabular"></span>
                             </div>
-                            <blockquote id="exp-impression" class="text-base sm:text-lg font-medium text-brand_dark leading-relaxed">
+                            <blockquote id="exp-impression" class="text-sm sm:text-base font-medium text-brand_dark leading-relaxed">
                                 «Побывала на панорамной площадке с видом на Marina Bay Sands и в футуристическом саду светящихся деревьев»
                             </blockquote>
                         </div>
 
-                        <div class="pt-6 mt-6 border-t border-brand_dark/10 flex items-center justify-between gap-3">
+                        <div class="pt-4 mt-4 border-t border-brand_dark/10 flex items-center justify-between gap-3 shrink-0">
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="stepDestination(-1)" aria-label="Предыдущее направление" class="w-10 h-10 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
@@ -648,6 +648,7 @@
                     </div>
                 </div>
 
+            </div>
             </div>
         </div>
     </section>
