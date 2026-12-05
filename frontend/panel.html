@@ -111,16 +111,21 @@
                 </form>
             </div>
 
-            <!-- СПИСОК СТРАН НА КАРТЕ + ПОИСК + БЫСТРАЯ ЗАЛИВКА ФОТО -->
+            <!-- СПИСОК СТРАН НА КАРТЕ + ПОИСК + ОЧИСТКА ДУБЛЕЙ -->
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand_dark/10">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div>
                         <h3 class="text-base font-bold">Локации на вашей карте (<span id="countries-count">0</span>)</h3>
                         <p class="text-xs text-brand_dark/55 mt-0.5">Зелёная точка на превью — личное фото загружено. Жмите «📷 Фото» для быстрой замены.</p>
                     </div>
-                    <button type="button" id="sync-missing-btn" onclick="syncMissingCountries()" class="px-3.5 py-2 bg-brand_sky text-brand_dark text-xs font-bold rounded-xl hover:bg-brand_accent hover:text-white transition">
-                        + Добавить недостающие из 28 локаций
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="dedupe-countries-btn" onclick="dedupeCountries()" class="hidden px-3.5 py-2 bg-red-100 text-red-700 text-xs font-bold rounded-xl hover:bg-red-200 transition">
+                            🧹 Удалить дубли
+                        </button>
+                        <button type="button" id="sync-missing-btn" onclick="syncMissingCountries()" class="px-3.5 py-2 bg-brand_sky text-brand_dark text-xs font-bold rounded-xl hover:bg-brand_accent hover:text-white transition">
+                            + Добавить недостающие
+                        </button>
+                    </div>
                 </div>
                 <div class="mb-4">
                     <input type="text" id="admin-countries-search" placeholder="🔍 Поиск страны в списке..." class="w-full px-4 py-2.5 bg-brand_bg/50 border border-brand_dark/15 rounded-xl text-sm focus:outline-none focus:border-brand_dark">
@@ -244,133 +249,134 @@
         const CLOUDINARY_CLOUD_NAME = 'g9u4par5';
         const CLOUDINARY_UPLOAD_PRESET = 'withiv_preset';
 
+        // Координаты через точку с запятой (788;246), чтобы Google Таблица не превращала их в дробное число
         const WORLD_COUNTRIES = [
-            { name: 'Абхазия', flag: '🇬🇪', coords: '608,138' },
-            { name: 'Австралия', flag: '🇦🇺', coords: '868,332' },
-            { name: 'Австрия', flag: '🇦🇹', coords: '536,124' },
-            { name: 'Азербайджан', flag: '🇦🇿', coords: '626,138' },
-            { name: 'Албания', flag: '🇦🇱', coords: '554,138' },
-            { name: 'Алжир', flag: '🇩🇿', coords: '502,174' },
-            { name: 'Андорра', flag: '🇦🇩', coords: '496,136' },
-            { name: 'Аргентина', flag: '🇦🇷', coords: '322,358' },
-            { name: 'Армения', flag: '🇦🇲', coords: '618,140' },
-            { name: 'Бахрейн', flag: '🇧🇭', coords: '638,174' },
-            { name: 'Белоруссия', flag: '🇧🇾', coords: '562,104' },
-            { name: 'Бельгия', flag: '🇧🇪', coords: '506,114' },
-            { name: 'Болгария', flag: '🇧🇬', coords: '568,134' },
-            { name: 'Бразилия', flag: '🇧🇷', coords: '356,278' },
-            { name: 'Великобритания', flag: '🇬🇧', coords: '488,110' },
-            { name: 'Венгрия', flag: '🇭🇺', coords: '548,122' },
-            { name: 'Венесуэла', flag: '🇻🇪', coords: '312,222' },
-            { name: 'Вьетнам', flag: '🇻🇳', coords: '802,222' },
-            { name: 'Германия', flag: '🇩🇪', coords: '522,112' },
-            { name: 'Гонконг', flag: '🇭🇰', coords: '816,188' },
-            { name: 'Греция и Крит', flag: '🇬🇷', coords: '566,144' },
-            { name: 'Грузия', flag: '🇬🇪', coords: '614,136' },
-            { name: 'Дания', flag: '🇩🇰', coords: '520,98' },
-            { name: 'Доминикана', flag: '🇩🇴', coords: '298,192' },
-            { name: 'Египет', flag: '🇪🇬', coords: '584,184' },
-            { name: 'Израиль', flag: '🇮🇱', coords: '594,164' },
-            { name: 'Индия', flag: '🇮🇳', coords: '718,196' },
-            { name: 'Индонезия', flag: '🇮🇩', coords: '820,273' },
-            { name: 'Иордания', flag: '🇯🇴', coords: '598,168' },
-            { name: 'Иран', flag: '🇮🇷', coords: '646,160' },
-            { name: 'Ирландия', flag: '🇮🇪', coords: '474,108' },
-            { name: 'Исландия', flag: '🇮🇸', coords: '448,74' },
-            { name: 'Испания', flag: '🇪🇸', coords: '484,146' },
-            { name: 'Испания, Барселона', flag: '🇪🇸', coords: '496,140' },
-            { name: 'Испания, Тенерифе', flag: '🇪🇸', coords: '454,171' },
-            { name: 'Италия', flag: '🇮🇹', coords: '532,136' },
-            { name: 'Казахстан', flag: '🇰🇿', coords: '678,116' },
-            { name: 'Камбоджа', flag: '🇰🇭', coords: '792,216' },
-            { name: 'Канада', flag: '🇨🇦', coords: '195,98' },
-            { name: 'Катар', flag: '🇶🇦', coords: '644,178' },
-            { name: 'Кения', flag: '🇰🇪', coords: '602,242' },
-            { name: 'Кипр', flag: '🇨🇾', coords: '590,156' },
-            { name: 'Киргизия', flag: '🇰🇬', coords: '704,136' },
-            { name: 'Китай', flag: '🇨🇳', coords: '825,162' },
-            { name: 'Китай, Хайнань', flag: '🇨🇳', coords: '808,198' },
-            { name: 'Китай, Шанхай', flag: '🇨🇳', coords: '842,166' },
-            { name: 'Корея', flag: '🇰🇷', coords: '874,146' },
-            { name: 'Куба', flag: '🇨🇺', coords: '279,189' },
-            { name: 'Латвия', flag: '🇱🇻', coords: '558,98' },
-            { name: 'Литва', flag: '🇱🇹', coords: '556,104' },
-            { name: 'Маврикий', flag: '🇲🇺', coords: '656,296' },
-            { name: 'Малайзия', flag: '🇲🇾', coords: '788,238' },
-            { name: 'Мальдивы', flag: '🇲🇻', coords: '704,238' },
-            { name: 'Мальта', flag: '🇲🇹', coords: '538,152' },
-            { name: 'Марокко', flag: '🇲🇦', coords: '476,164' },
-            { name: 'Мексика', flag: '🇲🇽', coords: '254,192' },
-            { name: 'Нидерланды', flag: '🇳🇱', coords: '508,110' },
-            { name: 'Норвегия', flag: '🇳🇴', coords: '520,82' },
-            { name: 'ОАЭ', flag: '🇦🇪', coords: '658,183' },
-            { name: 'Оман', flag: '🇴🇲', coords: '656,192' },
-            { name: 'Перу', flag: '🇵🇪', coords: '292,268' },
-            { name: 'Польша', flag: '🇵🇱', coords: '546,110' },
-            { name: 'Португалия', flag: '🇵🇹', coords: '472,144' },
-            { name: 'Россия', flag: '🇷🇺', coords: '650,92' },
-            { name: 'Россия, Алтай', flag: '🇷🇺', coords: '736,108' },
-            { name: 'Россия, Байкал', flag: '🇷🇺', coords: '794,104' },
-            { name: 'Россия, Дагестан', flag: '🇷🇺', coords: '620,132' },
-            { name: 'Россия, Камчатка', flag: '🇷🇺', coords: '941,100' },
-            { name: 'Россия, Крым', flag: '🇷🇺', coords: '584,132' },
-            { name: 'Россия, Сахалин', flag: '🇷🇺', coords: '896,119' },
-            { name: 'Россия, Сочи', flag: '🇷🇺', coords: '604,134' },
-            { name: 'Россия, Эльбрус', flag: '🇷🇺', coords: '612,134' },
-            { name: 'Саудовская Аравия', flag: '🇸🇦', coords: '622,186' },
-            { name: 'Сейшелы', flag: '🇸🇨', coords: '654,254' },
-            { name: 'Сербия', flag: '🇷🇸', coords: '554,130' },
-            { name: 'Сингапур', flag: '🇸🇬', coords: '788,246' },
-            { name: 'США', flag: '🇺🇸', coords: '198,142' },
-            { name: 'Таиланд', flag: '🇹🇭', coords: '785,222' },
-            { name: 'Танзания', flag: '🇹🇿', coords: '596,262' },
-            { name: 'Тунис', flag: '🇹🇳', coords: '524,160' },
-            { name: 'Турция', flag: '🇹🇷', coords: '598,146' },
-            { name: 'Турция, Стамбул', flag: '🇹🇷', coords: '580,138' },
-            { name: 'Узбекистан', flag: '🇺🇿', coords: '674,136' },
-            { name: 'Филиппины', flag: '🇵🇭', coords: '840,218' },
-            { name: 'Финляндия', flag: '🇫🇮', coords: '556,78' },
-            { name: 'Франция', flag: '🇫🇷', coords: '502,126' },
-            { name: 'Хорватия', flag: '🇭🇷', coords: '542,128' },
-            { name: 'Черногория', flag: '🇲🇪', coords: '550,134' },
-            { name: 'Чехия', flag: '🇨🇿', coords: '534,118' },
-            { name: 'Швейцария', flag: '🇨🇭', coords: '518,124' },
-            { name: 'Швеция', flag: '🇸🇪', coords: '536,82' },
-            { name: 'Шри-Ланка', flag: '🇱🇰', coords: '728,230' },
-            { name: 'Эстония', flag: '🇪🇪', coords: '558,92' },
-            { name: 'ЮАР', flag: '🇿🇦', coords: '562,326' },
-            { name: 'Япония', flag: '🇯🇵', coords: '888,146' }
+            { name: 'Абхазия', flag: '🇬🇪', coords: '608;138' },
+            { name: 'Австралия', flag: '🇦🇺', coords: '868;332' },
+            { name: 'Австрия', flag: '🇦🇹', coords: '536;124' },
+            { name: 'Азербайджан', flag: '🇦🇿', coords: '626;138' },
+            { name: 'Албания', flag: '🇦🇱', coords: '554;138' },
+            { name: 'Алжир', flag: '🇩🇿', coords: '502;174' },
+            { name: 'Андорра', flag: '🇦🇩', coords: '496;136' },
+            { name: 'Аргентина', flag: '🇦🇷', coords: '322;358' },
+            { name: 'Армения', flag: '🇦🇲', coords: '618;140' },
+            { name: 'Бахрейн', flag: '🇧🇭', coords: '638;174' },
+            { name: 'Белоруссия', flag: '🇧🇾', coords: '562;104' },
+            { name: 'Бельгия', flag: '🇧🇪', coords: '506;114' },
+            { name: 'Болгария', flag: '🇧🇬', coords: '568;134' },
+            { name: 'Бразилия', flag: '🇧🇷', coords: '356;278' },
+            { name: 'Великобритания', flag: '🇬🇧', coords: '488;110' },
+            { name: 'Венгрия', flag: '🇭🇺', coords: '548;122' },
+            { name: 'Венесуэла', flag: '🇻🇪', coords: '312;222' },
+            { name: 'Вьетнам', flag: '🇻🇳', coords: '802;222' },
+            { name: 'Германия', flag: '🇩🇪', coords: '522;112' },
+            { name: 'Гонконг', flag: '🇭🇰', coords: '816;188' },
+            { name: 'Греция и Крит', flag: '🇬🇷', coords: '566;144' },
+            { name: 'Грузия', flag: '🇬🇪', coords: '614;136' },
+            { name: 'Дания', flag: '🇩🇰', coords: '520;98' },
+            { name: 'Доминикана', flag: '🇩🇴', coords: '298;192' },
+            { name: 'Египет', flag: '🇪🇬', coords: '584;184' },
+            { name: 'Израиль', flag: '🇮🇱', coords: '594;164' },
+            { name: 'Индия', flag: '🇮🇳', coords: '718;196' },
+            { name: 'Индонезия', flag: '🇮🇩', coords: '820;273' },
+            { name: 'Иордания', flag: '🇯🇴', coords: '598;168' },
+            { name: 'Иран', flag: '🇮🇷', coords: '646;160' },
+            { name: 'Ирландия', flag: '🇮🇪', coords: '474;108' },
+            { name: 'Исландия', flag: '🇮🇸', coords: '448;74' },
+            { name: 'Испания', flag: '🇪🇸', coords: '484;146' },
+            { name: 'Испания, Барселона', flag: '🇪🇸', coords: '496;140' },
+            { name: 'Испания, Тенерифе', flag: '🇪🇸', coords: '454;171' },
+            { name: 'Италия', flag: '🇮🇹', coords: '532;136' },
+            { name: 'Казахстан', flag: '🇰🇿', coords: '678;116' },
+            { name: 'Камбоджа', flag: '🇰🇭', coords: '792;216' },
+            { name: 'Канада', flag: '🇨🇦', coords: '195;98' },
+            { name: 'Катар', flag: '🇶🇦', coords: '644;178' },
+            { name: 'Кения', flag: '🇰🇪', coords: '602;242' },
+            { name: 'Кипр', flag: '🇨🇾', coords: '590;156' },
+            { name: 'Киргизия', flag: '🇰🇬', coords: '704;136' },
+            { name: 'Китай', flag: '🇨🇳', coords: '825;162' },
+            { name: 'Китай, Хайнань', flag: '🇨🇳', coords: '808;198' },
+            { name: 'Китай, Шанхай', flag: '🇨🇳', coords: '842;166' },
+            { name: 'Корея', flag: '🇰🇷', coords: '874;146' },
+            { name: 'Куба', flag: '🇨🇺', coords: '279;189' },
+            { name: 'Латвия', flag: '🇱🇻', coords: '558;98' },
+            { name: 'Литва', flag: '🇱🇹', coords: '556;104' },
+            { name: 'Маврикий', flag: '🇲🇺', coords: '656;296' },
+            { name: 'Малайзия', flag: '🇲🇾', coords: '788;238' },
+            { name: 'Мальдивы', flag: '🇲🇻', coords: '704;238' },
+            { name: 'Мальта', flag: '🇲🇹', coords: '538;152' },
+            { name: 'Марокко', flag: '🇲🇦', coords: '476;164' },
+            { name: 'Мексика', flag: '🇲🇽', coords: '254;192' },
+            { name: 'Нидерланды', flag: '🇳🇱', coords: '508;110' },
+            { name: 'Норвегия', flag: '🇳🇴', coords: '520;82' },
+            { name: 'ОАЭ', flag: '🇦🇪', coords: '658;183' },
+            { name: 'Оман', flag: '🇴🇲', coords: '656;192' },
+            { name: 'Перу', flag: '🇵🇪', coords: '292;268' },
+            { name: 'Польша', flag: '🇵🇱', coords: '546;110' },
+            { name: 'Португалия', flag: '🇵🇹', coords: '472;144' },
+            { name: 'Россия', flag: '🇷🇺', coords: '650;92' },
+            { name: 'Россия, Алтай', flag: '🇷🇺', coords: '736;108' },
+            { name: 'Россия, Байкал', flag: '🇷🇺', coords: '794;104' },
+            { name: 'Россия, Дагестан', flag: '🇷🇺', coords: '620;132' },
+            { name: 'Россия, Камчатка', flag: '🇷🇺', coords: '941;100' },
+            { name: 'Россия, Крым', flag: '🇷🇺', coords: '584;132' },
+            { name: 'Россия, Сахалин', flag: '🇷🇺', coords: '896;119' },
+            { name: 'Россия, Сочи', flag: '🇷🇺', coords: '604;134' },
+            { name: 'Россия, Эльбрус', flag: '🇷🇺', coords: '612;134' },
+            { name: 'Саудовская Аравия', flag: '🇸🇦', coords: '622;186' },
+            { name: 'Сейшелы', flag: '🇸🇨', coords: '654;254' },
+            { name: 'Сербия', flag: '🇷🇸', coords: '554;130' },
+            { name: 'Сингапур', flag: '🇸🇬', coords: '788;246' },
+            { name: 'США', flag: '🇺🇸', coords: '198;142' },
+            { name: 'Таиланд', flag: '🇹🇭', coords: '785;222' },
+            { name: 'Танзания', flag: '🇹🇿', coords: '596;262' },
+            { name: 'Тунис', flag: '🇹🇳', coords: '524;160' },
+            { name: 'Турция', flag: '🇹🇷', coords: '598;146' },
+            { name: 'Турция, Стамбул', flag: '🇹🇷', coords: '580;138' },
+            { name: 'Узбекистан', flag: '🇺🇿', coords: '674;136' },
+            { name: 'Филиппины', flag: '🇵🇭', coords: '840;218' },
+            { name: 'Финляндия', flag: '🇫🇮', coords: '556;78' },
+            { name: 'Франция', flag: '🇫🇷', coords: '502;126' },
+            { name: 'Хорватия', flag: '🇭🇷', coords: '542;128' },
+            { name: 'Черногория', flag: '🇲🇪', coords: '550;134' },
+            { name: 'Чехия', flag: '🇨🇿', coords: '534;118' },
+            { name: 'Швейцария', flag: '🇨🇭', coords: '518;124' },
+            { name: 'Швеция', flag: '🇸🇪', coords: '536;82' },
+            { name: 'Шри-Ланка', flag: '🇱🇰', coords: '728;230' },
+            { name: 'Эстония', flag: '🇪🇪', coords: '558;92' },
+            { name: 'ЮАР', flag: '🇿🇦', coords: '562;326' },
+            { name: 'Япония', flag: '🇯🇵', coords: '888;146' }
         ];
 
         const DEFAULT_COUNTRIES_SEED = [
-            ['Сингапур', '🇸🇬', 'Город будущего', 'Побывала на панорамной площадке с видом на Marina Bay Sands и в футуристическом саду светящихся деревьев', '', 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1000&auto=format&fit=crop', '788,246'],
-            ['Индонезия', '🇮🇩', 'Джунгли и водопады', 'Испытала адреналин на качелях над джунглями, побывала у водопадов Бали и сплавлялась по горной реке', '', 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop', '820,273'],
-            ['Корея', '🇰🇷', 'Традиции и мегаполисы', 'Открыла для себя Южную Корею — от древних буддийских храмов до динамичных современных кварталов', '', 'https://images.unsplash.com/photo-1538485399081-7191377e8241?q=80&w=1000&auto=format&fit=crop', '874,146'],
-            ['Китай, Шанхай', '🇨🇳', 'Огни мегаполиса', 'Вечерняя прогулка по набережной Вайтань с видом на футуристические небоскрёбы Пудуна и телебашню «Жемчужина Востока»', '', 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop', '842,166'],
-            ['Китай, Хайнань', '🇨🇳', 'Тропический остров', 'Прогулка по стеклянным мостам над тропическими джунглями и пляжный отдых на острове Хайнань', '', 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop', '808,198'],
-            ['Турция', '🇹🇷', 'Бухты и всё включено', 'Лично проверяла живописные бухты с яхтами и отели разных категорий — от семейных курортов до премиального отдыха', '', 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop', '598,146'],
-            ['Турция, Стамбул', '🇹🇷', 'Город двух континентов', 'Атмосферные улочки у Галатской башни, восточные базары и прогулки вдоль Босфора', '', 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop', '580,138'],
-            ['Мальдивы', '🇲🇻', 'Океан и релакс', 'Плавала с гигантскими скатами-мантами и отдыхала на уединённых виллах среди тропической зелени', '', 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1000&auto=format&fit=crop', '704,238'],
-            ['Филиппины', '🇵🇭', 'Дикая природа', 'Плавала с китовыми акулами и прошла каньонинг по бирюзовым горным рекам', '', 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1000&auto=format&fit=crop', '840,218'],
-            ['Белоруссия', '🇧🇾', 'Масштаб и природа', 'Увидела легендарные карьерные самосвалы БЕЛАЗ вживую, ухоженную природу и оздоровительные курорты', '', 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop', '562,104'],
-            ['Бахрейн', '🇧🇭', 'Островной Восток', 'Исследовала древнюю крепость Калат-аль-Бахрейн и уютные курорты Персидского залива', '', 'https://images.unsplash.com/photo-1548574505-5e239809ee19?q=80&w=1000&auto=format&fit=crop', '638,174'],
-            ['Катар', '🇶🇦', 'Восточный колорит', 'Знакомство с традициями соколиной охоты, стильными отелями Дохи и чистым заливом', '', 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop', '644,178'],
-            ['ОАЭ', '🇦🇪', 'Архитектура будущего', 'Поднялась на Бурдж-Халифу — самый высокий небоскрёб мира, и лично знаю городские и пляжные отели ОАЭ', '', 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1000&auto=format&fit=crop', '658,183'],
-            ['Таиланд', '🇹🇭', 'Тропики и джунгли', 'Сплав на бамбуковом плоту по лесной реке и подбор лучших пляжных островов Таиланда', '', 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1000&auto=format&fit=crop', '785,222'],
-            ['Куба', '🇨🇺', 'Ритмы Карибов', 'Прогулки по колониальной Гаване, живая музыка и танцы с местными жителями', '', 'https://images.unsplash.com/photo-1500759285222-a95626b934cb?q=80&w=1000&auto=format&fit=crop', '279,189'],
-            ['Мексика', '🇲🇽', 'История и океан', 'Прикоснулась к истории цивилизации майя в Чичен-Ице — одном из семи новых чудес света', '', 'https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1000&auto=format&fit=crop', '254,192'],
-            ['Россия, Камчатка', '🇷🇺', 'Край вулканов', 'Побывала у легендарной стелы «Здесь начинается Россия» и наблюдала за медведями в дикой природе', '', 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop', '941,100'],
-            ['Россия, Сахалин', '🇷🇺', 'Дальний Восток', 'Свежайшие морепродукты на берегу Тихого океана и старинные японские железнодорожные мосты', '', 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop', '896,119'],
-            ['Россия, Эльбрус', '🇷🇺', 'Высота и горы', 'Подъём на канатной дороге к заснеженным склонам Эльбруса и панорамы Главного Кавказского хребта', '', 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop', '612,134'],
-            ['Россия, Дагестан', '🇷🇺', 'Каспий и горы', 'Увидела легендарный экраноплан «Лунь» на берегу Каспийского моря, Сулакский каньон и древний Дербент', '', 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop', '620,132'],
-            ['Россия, Крым', '🇷🇺', 'Чёрное море', 'Набережная Севастополя, Памятник затопленным кораблям и живописные бухты крымского побережья', '', 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop', '584,132'],
-            ['Кипр', '🇨🇾', 'Пляжи и история', 'Живописное побережье, античные легенды и комфортные семейные курорты Средиземноморья', '', 'https://images.unsplash.com/photo-1580541631950-7282082b533a?q=80&w=1000&auto=format&fit=crop', '590,156'],
-            ['Египет', '🇪🇬', 'Пирамиды и Красное море', 'Величественные пирамиды Гизы и лучшие отели Красного моря с живыми коралловыми рифами', '', 'https://images.unsplash.com/photo-1539768942893-daf53e448371?q=80&w=1000&auto=format&fit=crop', '584,184'],
-            ['Чехия', '🇨🇿', 'Европейская классика', 'Атмосферные площади Праги, современное искусство и неспешные прогулки по историческому центру', '', 'https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=1000&auto=format&fit=crop', '534,118'],
-            ['Испания, Тенерифе', '🇪🇸', 'Вулканы и Атлантика', 'Хвойные леса на склонах вулкана Тейде, океанские пляжи и мягкий климат Канарских островов', '', 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000&auto=format&fit=crop', '454,171'],
-            ['Испания, Барселона', '🇪🇸', 'Архитектура Гауди', 'Величественный собор Саграда Фамилия, солнечные бульвары и средиземноморский ритм Барселоны', '', 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=1000&auto=format&fit=crop', '496,140'],
-            ['Азербайджан', '🇦🇿', 'Огни Баку', 'Футуристические Пламенные башни, колоритный Старый город Ичери-Шехер и кавказское гостеприимство', '', 'https://images.unsplash.com/photo-1565008576549-57569a49371d?q=80&w=1000&auto=format&fit=crop', '626,138'],
-            ['Греция и Крит', '🇬🇷', 'Гастрономия и острова', 'Открывала страну через её гастрономические традиции и островной отдых', '', 'https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1000&auto=format&fit=crop', '566,144']
+            ['Сингапур', '🇸🇬', 'Город будущего', 'Побывала на панорамной площадке с видом на Marina Bay Sands и в футуристическом саду светящихся деревьев', '', 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1000&auto=format&fit=crop', '788;246'],
+            ['Индонезия', '🇮🇩', 'Джунгли и водопады', 'Испытала адреналин на качелях над джунглями, побывала у водопадов Бали и сплавлялась по горной реке', '', 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop', '820;273'],
+            ['Корея', '🇰🇷', 'Традиции и мегаполисы', 'Открыла для себя Южную Корею — от древних буддийских храмов до динамичных современных кварталов', '', 'https://images.unsplash.com/photo-1538485399081-7191377e8241?q=80&w=1000&auto=format&fit=crop', '874;146'],
+            ['Китай, Шанхай', '🇨🇳', 'Огни мегаполиса', 'Вечерняя прогулка по набережной Вайтань с видом на футуристические небоскрёбы Пудуна и телебашню «Жемчужина Востока»', '', 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop', '842;166'],
+            ['Китай, Хайнань', '🇨🇳', 'Тропический остров', 'Прогулка по стеклянным мостам над тропическими джунглями и пляжный отдых на острове Хайнань', '', 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop', '808;198'],
+            ['Турция', '🇹🇷', 'Бухты и всё включено', 'Лично проверяла живописные бухты с яхтами и отели разных категорий — от семейных курортов до премиального отдыха', '', 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop', '598;146'],
+            ['Турция, Стамбул', '🇹🇷', 'Город двух континентов', 'Атмосферные улочки у Галатской башни, восточные базары и прогулки вдоль Босфора', '', 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop', '580;138'],
+            ['Мальдивы', '🇲🇻', 'Океан и релакс', 'Плавала с гигантскими скатами-мантами и отдыхала на уединённых виллах среди тропической зелени', '', 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1000&auto=format&fit=crop', '704;238'],
+            ['Филиппины', '🇵🇭', 'Дикая природа', 'Плавала с китовыми акулами и прошла каньонинг по бирюзовым горным рекам', '', 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1000&auto=format&fit=crop', '840;218'],
+            ['Белоруссия', '🇧🇾', 'Масштаб и природа', 'Увидела легендарные карьерные самосвалы БЕЛАЗ вживую, ухоженную природу и оздоровительные курорты', '', 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop', '562;104'],
+            ['Бахрейн', '🇧🇭', 'Островной Восток', 'Исследовала древнюю крепость Калат-аль-Бахрейн и уютные курорты Персидского залива', '', 'https://images.unsplash.com/photo-1548574505-5e239809ee19?q=80&w=1000&auto=format&fit=crop', '638;174'],
+            ['Катар', '🇶🇦', 'Восточный колорит', 'Знакомство с традициями соколиной охоты, стильными отелями Дохи и чистым заливом', '', 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop', '644;178'],
+            ['ОАЭ', '🇦🇪', 'Архитектура будущего', 'Поднялась на Бурдж-Халифу — самый высокий небоскрёб мира, и лично знаю городские и пляжные отели ОАЭ', '', 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1000&auto=format&fit=crop', '658;183'],
+            ['Таиланд', '🇹🇭', 'Тропики и джунгли', 'Сплав на бамбуковом плоту по лесной реке и подбор лучших пляжных островов Таиланда', '', 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1000&auto=format&fit=crop', '785;222'],
+            ['Куба', '🇨🇺', 'Ритмы Карибов', 'Прогулки по колониальной Гаване, живая музыка и танцы с местными жителями', '', 'https://images.unsplash.com/photo-1500759285222-a95626b934cb?q=80&w=1000&auto=format&fit=crop', '279;189'],
+            ['Мексика', '🇲🇽', 'История и океан', 'Прикоснулась к истории цивилизации майя в Чичен-Ице — одном из семи новых чудес света', '', 'https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1000&auto=format&fit=crop', '254;192'],
+            ['Россия, Камчатка', '🇷🇺', 'Край вулканов', 'Побывала у легендарной стелы «Здесь начинается Россия» и наблюдала за медведями в дикой природе', '', 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop', '941;100'],
+            ['Россия, Сахалин', '🇷🇺', 'Дальний Восток', 'Свежайшие морепродукты на берегу Тихого океана и старинные японские железнодорожные мосты', '', 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop', '896;119'],
+            ['Россия, Эльбрус', '🇷🇺', 'Высота и горы', 'Подъём на канатной дороге к заснеженным склонам Эльбруса и панорамы Главного Кавказского хребта', '', 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop', '612;134'],
+            ['Россия, Дагестан', '🇷🇺', 'Каспий и горы', 'Увидела легендарный экраноплан «Лунь» на берегу Каспийского моря, Сулакский каньон и древний Дербент', '', 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop', '620;132'],
+            ['Россия, Крым', '🇷🇺', 'Чёрное море', 'Набережная Севастополя, Памятник затопленным кораблям и живописные бухты крымского побережья', '', 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop', '584;132'],
+            ['Кипр', '🇨🇾', 'Пляжи и история', 'Живописное побережье, античные легенды и комфортные семейные курорты Средиземноморья', '', 'https://images.unsplash.com/photo-1580541631950-7282082b533a?q=80&w=1000&auto=format&fit=crop', '590;156'],
+            ['Египет', '🇪🇬', 'Пирамиды и Красное море', 'Величественные пирамиды Гизы и лучшие отели Красного моря с живыми коралловыми рифами', '', 'https://images.unsplash.com/photo-1539768942893-daf53e448371?q=80&w=1000&auto=format&fit=crop', '584;184'],
+            ['Чехия', '🇨🇿', 'Европейская классика', 'Атмосферные площади Праги, современное искусство и неспешные прогулки по историческому центру', '', 'https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=1000&auto=format&fit=crop', '534;118'],
+            ['Испания, Тенерифе', '🇪🇸', 'Вулканы и Атлантика', 'Хвойные леса на склонах вулкана Тейде, океанские пляжи и мягкий климат Канарских островов', '', 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000&auto=format&fit=crop', '454;171'],
+            ['Испания, Барселона', '🇪🇸', 'Архитектура Гауди', 'Величественный собор Саграда Фамилия, солнечные бульвары и средиземноморский ритм Барселоны', '', 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=1000&auto=format&fit=crop', '496;140'],
+            ['Азербайджан', '🇦🇿', 'Огни Баку', 'Футуристические Пламенные башни, колоритный Старый город Ичери-Шехер и кавказское гостеприимство', '', 'https://images.unsplash.com/photo-1565008576549-57569a49371d?q=80&w=1000&auto=format&fit=crop', '626;138'],
+            ['Греция и Крит', '🇬🇷', 'Гастрономия и острова', 'Открывала страну через её гастрономические традиции и островной отдых', '', 'https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1000&auto=format&fit=crop', '566;144']
         ];
 
         function findWorldCountry(rawInput) {
@@ -649,6 +655,8 @@
 
             try {
                 const photoUrl = await uploadToCloudinary(file);
+                const matched = findWorldCountry(c['Страна']);
+                const coords = matched ? matched.coords : String(c['Координаты'] || '560;140').replace(',', ';');
                 const row = [
                     c['Страна'] || '',
                     c['Флаг'] || '🌍',
@@ -656,7 +664,7 @@
                     c['Впечатление'] || '',
                     c['Стоимость'] || '',
                     photoUrl,
-                    c['Координаты'] || '560,140'
+                    coords
                 ];
                 await postToGAS({ action: 'country_update', row_index: Number(c.row_index), row });
                 loadAdminData();
@@ -670,6 +678,50 @@
                 quickUploadCountryIdx = null;
             }
         });
+
+        // Удаление случайных дублей (приоритет отдаётся строкам, где уже загружено фото из Cloudinary)
+        window.dedupeCountries = async function() {
+            const btn = document.getElementById('dedupe-countries-btn');
+            const byName = new Map();
+            cachedCountriesList.forEach(c => {
+                const key = String(c['Страна'] || '').trim().toLowerCase();
+                if (!byName.has(key)) byName.set(key, []);
+                byName.get(key).push(c);
+            });
+
+            const rowsToDelete = [];
+            byName.forEach(items => {
+                if (items.length <= 1) return;
+                items.sort((a, b) => {
+                    const aCl = String(a['Фото'] || '').includes('cloudinary.com') ? 1 : 0;
+                    const bCl = String(b['Фото'] || '').includes('cloudinary.com') ? 1 : 0;
+                    return bCl - aCl;
+                });
+                items.slice(1).forEach(dup => rowsToDelete.push(Number(dup.row_index)));
+            });
+
+            if (rowsToDelete.length === 0) {
+                alert('Дублей не найдено!');
+                return;
+            }
+
+            // Удаляем снизу вверх, чтобы не сбивались индексы строк в Google Таблице
+            rowsToDelete.sort((a, b) => b - a);
+            btn.disabled = true;
+            btn.innerText = `Удаляем (${rowsToDelete.length})...`;
+
+            try {
+                for (const rowIdx of rowsToDelete) {
+                    await postToGAS({ action: 'country_delete', row_index: rowIdx });
+                }
+                alert(`Готово! Удалено дублей: ${rowsToDelete.length}`);
+                loadAdminData();
+            } catch (err) {
+                if (err.message !== 'Unauthorized') alert('Ошибка при удалении дублей: ' + err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        };
 
         window.syncMissingCountries = async function() {
             const btn = document.getElementById('sync-missing-btn');
@@ -1020,6 +1072,18 @@
                 cachedCountriesList = Array.isArray(countries) ? countries : [];
                 cachedToursList = Array.isArray(tours) ? tours : [];
                 cachedReviewsList = Array.isArray(reviews) ? reviews : [];
+
+                const uniqueNames = new Set(cachedCountriesList.map(c => String(c['Страна'] || '').trim().toLowerCase()));
+                const dupsCount = cachedCountriesList.length - uniqueNames.size;
+                const dedupeBtn = document.getElementById('dedupe-countries-btn');
+                if (dedupeBtn) {
+                    if (dupsCount > 0) {
+                        dedupeBtn.innerText = `🧹 Удалить дубли (${dupsCount})`;
+                        dedupeBtn.classList.remove('hidden');
+                    } else {
+                        dedupeBtn.classList.add('hidden');
+                    }
+                }
 
                 document.getElementById('countries-count').innerText = cachedCountriesList.length;
                 document.getElementById('tours-count').innerText = cachedToursList.length;
