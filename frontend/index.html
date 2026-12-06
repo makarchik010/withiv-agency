@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Главный сниппет выдачи Яндекса и Google -->
-    <title>Турагентство Withiv (ВизАйВи / Визив) — подбор и поиск туров по всему миру | travel.iv-group.pro</title>
+    <title>Турагентство Withiv (ВизАйВи / Визив) — подбор и онлайн-поиск туров по всему миру | travel.iv-group.pro</title>
 
-    <!-- Описание с вариантами названия и ключевыми фразами -->
-    <meta name="description" content="Официальный сайт: Турагентство Withiv (travel.iv-group.pro / ВизАйВи / Визив / Виз Ай Ви). Основатель — турагент Анастасия Иванова. Онлайн-поиск и индивидуальный подбор туров по 80 туроператорам по всему миру: пляжный, семейный, VIP и экскурсионный отдых в Турцию, Египет, ОАЭ, Таиланд, на Мальдивы и в другие страны.">
+    <!-- Подтверждение прав Яндекс Вебмастера (замени значение content на свой код из Вебмастера) -->
+    <meta name="yandex-verification" content="ВСТАВЬ_СЮДА_КОД_ИЗ_ВЕБМАСТЕРА" />
+
+    <!-- Описание с вариантами названия, геопривязкой и ключевыми фразами -->
+    <meta name="description" content="Официальный сайт: Турагентство Withiv (travel.iv-group.pro / ВизАйВи / Визив / Виз Ай Ви). Основатель — турагент Анастасия Иванова. Индивидуальный подбор путешествий и онлайн-поиск туров по 80 туроператорам по всему миру (Ижевск, Казань, Москва и любые города): пляжный, семейный, VIP, корпоративный и экскурсионный отдых в Турцию, Египет, ОАЭ, Таиланд, на Мальдивы и в другие страны.">
     <meta name="keywords" content="турагентство withiv, withiv, withiv travel, визайви, турагентство визайви, визайви ижевск, турагентство визайви ижевск, виз ай ви, турагентство виз ай ви, визив, турагентство визив, уизив, анастасия иванова турагентство, подбор туров онлайн, поиск туров по всем туроператорам, горящие туры, travel.iv-group.pro">
     <meta name="author" content="Анастасия Иванова — Турагентство Withiv">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -91,7 +94,6 @@
                 setTimeout(forceTopIfFresh, 1000);
             });
 
-            // Запоминаем позицию перед кликом по элементам Tourvisor и возвращаем её после закрытия попапа
             document.addEventListener('pointerdown', (e) => {
                 if (e.target.closest('#tourvisor-widget-container, .TVModalContainer, [class*="TV"]')) {
                     savedScrollY = window.scrollY;
@@ -121,13 +123,13 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="Турагентство Withiv — подбор и поиск туров по всему миру">
-    <meta property="og:description" content="Официальный сайт турагентства Withiv. Индивидуальный подбор путешествий от Анастасии Ивановой и сравнение цен 80 туроператоров онлайн.">
+    <meta property="og:description" content="Официальный сайт турагентства Withiv (travel.iv-group.pro). Индивидуальный подбор путешествий от Анастасии Ивановой и сравнение цен 80 туроператоров онлайн.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://travel.iv-group.pro/">
     <meta property="og:site_name" content="Турагентство Withiv">
     <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop">
 
-    <!-- Расширенная микроразметка Schema.org (скрыта от глаз пользователей, работает только для поисковых роботов) -->
+    <!-- Расширенная микроразметка Schema.org (TravelAgency + Person, читается роботами Яндекса и Google) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -136,47 +138,78 @@
       "alternateName": [
         "Withiv",
         "Withiv Travel",
+        "Withiv Ижевск",
         "Турагентство Withiv",
+        "Турагентство Withiv Ижевск",
         "Withiv турагентство",
+        "Withiv турагентство Ижевск",
         "ВизАйВи",
-        "Турагентство ВизАйВи",
         "ВизАйВи Ижевск",
+        "Турагентство ВизАйВи",
         "Турагентство ВизАйВи Ижевск",
         "Виз Ай Ви",
+        "Виз Ай Ви Ижевск",
         "Турагентство Виз Ай Ви",
+        "Турагентство Виз Ай Ви Ижевск",
         "Визайви",
+        "Визайви Ижевск",
         "Визив",
+        "Визив Ижевск",
         "Турагентство Визив",
+        "Турагентство Визив Ижевск",
         "Уизив",
         "Турагентство Уизив",
         "ВизИв",
         "Турагентство ВизИв",
+        "Визиф",
+        "ВизАйВ",
         "Анастасия Иванова турагент",
         "Анастасия Иванова турагентство",
+        "Иванова Анастасия турагентство",
+        "Анастасия Иванова туры",
+        "Анастасия Иванова туры Ижевск",
         "travel.iv-group.pro",
-        "iv-group.pro"
+        "iv-group.pro",
+        "withiv.ru",
+        "withiv travel ижевск"
       ],
       "slogan": "Не просто туры. Впечатления на всю жизнь",
       "founder": {
         "@type": "Person",
         "name": "Анастасия Иванова",
+        "givenName": "Анастасия",
+        "familyName": "Иванова",
+        "alternateName": [
+          "Иванова Анастасия",
+          "Анастасия Иванова турагент",
+          "Анастасия Иванова Withiv",
+          "Анастасия Иванова ВизАйВи"
+        ],
         "jobTitle": "Основатель турагентства Withiv, персональный эксперт по путешествиям"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ижевск",
+        "addressRegion": "Удмуртская Республика",
+        "addressCountry": "RU"
       },
       "url": "https://travel.iv-group.pro/",
       "logo": "https://travel.iv-group.pro/logo.jpg",
       "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop",
-      "description": "Официальный сайт турагентства Withiv (ВизАйВи / Визив) — travel.iv-group.pro. Индивидуальный подбор туров от Анастасии Ивановой и онлайн поиск путёвок по 80 туроператорам по всему миру.",
+      "description": "Официальный сайт турагентства Withiv (ВизАйВи / Визив) — travel.iv-group.pro. Индивидуальный подбор туров от Анастасии Ивановой и онлайн-поиск путёвок по 80 туроператорам по всему миру.",
       "telephone": "+7-912-741-54-13",
       "priceRange": "$$",
       "knowsAbout": [
         "Онлайн поиск туров по 80 туроператорам",
         "Индивидуальный подбор туров по всему миру",
+        "Турагентство ВизАйВи Ижевск",
         "Пляжный отдых",
         "Семейный отдых с детьми",
         "Экскурсионные туры",
         "VIP-путешествия",
         "Корпоративный отдых",
         "Оздоровительные туры",
+        "Авторские маршруты",
         "Мексика", "Куба", "Испания", "Греция и Крит", "Кипр", "Турция",
         "Египет", "ОАЭ", "Катар", "Бахрейн", "Таиланд", "Китай",
         "Филиппины", "Азербайджан", "Чехия", "Белоруссия", "Мальдивы",
@@ -566,7 +599,7 @@
                 <p class="type-small text-brand_dark/60">Нажмите на любую отметку на карте или выберите направление ниже — откроются фотографии и детали поездок</p>
             </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
                 <!-- Интерактивная карта мира (статичная высота, не зависит от текста справа) -->
                 <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-brand_dark/8 shadow-sm flex flex-col justify-between lg:min-h-[650px]">
@@ -648,7 +681,6 @@
                     </div>
                 </div>
 
-            </div>
             </div>
         </div>
     </section>
@@ -845,7 +877,7 @@
                         Не просто туры. Впечатления на всю жизнь
                     </p>
                     <p class="type-small text-brand_dark/65 max-w-sm">
-                        Турагентство Withiv — индивидуальный подбор путешествий от Анастасии Ивановой и онлайн-бронирование туров по 80 туроператорам по всему миру.
+                        Турагентство Withiv (travel.iv-group.pro) — индивидуальный подбор путешествий от Анастасии Ивановой и онлайн-бронирование туров по 80 туроператорам по всему миру.
                     </p>
                 </div>
 
@@ -917,7 +949,7 @@
 
             <div class="border-t border-brand_dark/10 mt-10 pt-6 flex flex-col items-center text-center gap-3 text-xs text-brand_dark/50">
                 <div class="w-full flex flex-col sm:flex-row justify-between items-center gap-3">
-                    <p>&copy; 2026 Турагентство Withiv. Все права защищены. Не является публичной офертой (ст. 437 ГК РФ).</p>
+                    <p>&copy; 2026 Турагентство Withiv (travel.iv-group.pro). Все права защищены. Не является публичной офертой (ст. 437 ГК РФ).</p>
                     <button type="button" onclick="openPrivacy()" class="hover:text-brand_dark transition-colors underline underline-offset-4">Политика конфиденциальности</button>
                 </div>
 
