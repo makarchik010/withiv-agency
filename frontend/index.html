@@ -519,14 +519,14 @@
         </div>
     </section>
 
-    <!-- Блок знакомства: Ваш личный эксперт по путешествиям -->
+<!-- Блок знакомства: Ваш личный эксперт по путешествиям -->
     <section id="about-expert" class="py-16 md:py-24 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
         <div class="bg-white rounded-[28px] p-6 sm:p-8 md:p-12 lg:p-14 border border-brand_dark/8 shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-                <!-- Портрет Анастасии -->
-                <div class="lg:col-span-5">
-                    <div class="relative aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden bg-gradient-to-b from-brand_sky to-brand_bg border border-brand_dark/10 shadow-md">
+                <!-- Левая колонка: Портрет Анастасии + плашка статистики строго под фото -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="relative aspect-[3/4] w-full max-w-md mx-auto rounded-2xl overflow-hidden bg-gradient-to-b from-brand_sky to-brand_bg border border-brand_dark/10 shadow-md">
                         <img
                             id="anastasia-photo"
                             src="anastasia.jpg"
@@ -550,9 +550,31 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="На связи"></span>
                         </div>
                     </div>
+
+                    <!-- Плашка с 4 цифрами под фото -->
+                    <div class="w-full max-w-md mx-auto bg-brand_bg/75 rounded-2xl p-4 sm:p-5 border border-brand_dark/8">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                            <div>
+                                <p class="text-xl sm:text-2xl font-bold text-brand_dark tabular">4+</p>
+                                <p class="text-[11px] text-brand_dark/65 leading-snug mt-1">года в туризме</p>
+                            </div>
+                            <div>
+                                <p class="text-xl sm:text-2xl font-bold text-brand_dark tabular">21</p>
+                                <p class="text-[11px] text-brand_dark/65 leading-snug mt-1">страна в личной копилке</p>
+                            </div>
+                            <div>
+                                <p class="text-xl sm:text-2xl font-bold text-brand_dark tabular">2</p>
+                                <p class="text-[11px] text-brand_dark/65 leading-snug mt-1">морских круиза</p>
+                            </div>
+                            <div>
+                                <p class="text-xl sm:text-2xl font-bold text-brand_dark tabular">2–3</p>
+                                <p class="text-[11px] text-brand_dark/65 leading-snug mt-1">экспертных поездки ежегодно</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Описание, специализация и реальные цифры -->
+                <!-- Правая колонка: Описание, цитата с подписью и направления -->
                 <div class="lg:col-span-7 flex flex-col justify-center">
                     <span class="type-label text-brand_accent block mb-2.5">Давайте знакомиться</span>
                     <h2 class="type-h2 text-brand_dark mb-4">Ваш личный эксперт по путешествиям</h2>
@@ -563,35 +585,29 @@
                         Я не просто выбираю отели по картинкам в каталоге — я сама много путешествую и 2–3 раза в год езжу в профессиональные рекламные туры, чтобы лично проверять пляжи, номера, питание и сервис. Подбираю и бронирую туры онлайн для туристов из любых городов и стран по прямым ценам туроператоров.
                     </p>
 
-                        <div class="mb-7">
+                    <!-- Плашка с цитатой и подписью -->
+                    <div class="bg-brand_bg/75 rounded-2xl p-5 sm:p-6 border border-brand_dark/8 mb-7">
+                        <blockquote class="text-sm sm:text-base font-bold italic text-brand_dark leading-relaxed mb-3">
+                            «Я отношусь к организации вашего путешествия так, словно планирую его для себя.»
+                        </blockquote>
+                        <p class="text-xs sm:text-sm font-semibold italic text-brand_accent mb-1">
+                            С теплом, Анастасия
+                        </p>
+                        <p class="text-xs text-brand_dark/65">
+                            Основатель турагентства Withiv
+                        </p>
+                    </div>
+
+                    <div>
                         <p class="type-label text-brand_dark/45 mb-2.5">Направления и форматы отдыха</p>
                         <div class="flex flex-wrap gap-2">
                             <span class="px-3.5 py-1.5 rounded-full bg-brand_sky/65 text-brand_dark text-xs font-semibold">Пляжный отдых</span>
-                            <span class="px-3.5 py-1.5 rounded-full bg-brand_bg text-brand_dark text-xs font-semibold border border-brand_dark/10">Морские круизы</span>
-                            <span class="px-3.5 py-1.5 rounded-full bg-brand_sky/65 text-brand_dark text-xs font-semibold">Экскурсионные туры</span>
-                            <span class="px-3.5 py-1.5 rounded-full bg-brand_bg text-brand_dark text-xs font-semibold border border-brand_dark/10">VIP-путешествия</span>
-                            <span class="px-3.5 py-1.5 rounded-full bg-brand_sky/65 text-brand_dark text-xs font-semibold">Корпоративный отдых</span>
-                            <span class="px-3.5 py-1.5 rounded-full bg-brand_bg text-brand_dark text-xs font-semibold border border-brand_dark/10">Авторские маршруты</span>
-                            <span class="px-3.5 py-1.5 rounded-full bg-brand_sky/65 text-brand_dark text-xs font-semibold">Оздоровительные туры</span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-brand_dark/10">
-                        <div>
-                            <p class="text-2xl sm:text-3xl font-bold text-brand_dark tabular">4 года</p>
-                            <p class="text-xs text-brand_dark/60 mt-1">опыта в туризме</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl sm:text-3xl font-bold text-brand_dark tabular">21 страна</p>
-                            <p class="text-xs text-brand_dark/60 mt-1">посещена лично</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl sm:text-3xl font-bold text-brand_dark tabular">2 круиза</p>
-                            <p class="text-xs text-brand_dark/60 mt-1">прошла на лайнерах лично</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl sm:text-3xl font-bold text-brand_dark tabular">2–3 в год</p>
-                            <p class="text-xs text-brand_dark/60 mt-1">рекламных тура по отелям</p>
+                            <span class="px-3.5 py-1.5 rounded-full bg-brand_dark text-white text-xs font-semibold shadow-2xs">Морские круизы</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-brand_bg text-brand_dark text-xs font-semibold border border-brand_dark/10">Экскурсионные туры</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-brand_sky/65 text-brand_dark text-xs font-semibold">VIP-путешествия</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-brand_bg text-brand_dark text-xs font-semibold border border-brand_dark/10">Корпоративный отдых</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-brand_sky/65 text-brand_dark text-xs font-semibold">Авторские маршруты</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-brand_bg text-brand_dark text-xs font-semibold border border-brand_dark/10">Оздоровительные туры</span>
                         </div>
                     </div>
                 </div>
@@ -599,7 +615,6 @@
             </div>
         </div>
     </section>
-
     <!-- Интерактивная карта путешествий: «Мир моими глазами» -->
     <section id="travel-map" class="py-16 md:py-24 bg-gradient-to-b from-brand_sky/45 via-brand_sky/25 to-brand_bg border-y border-brand_dark/8 w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
