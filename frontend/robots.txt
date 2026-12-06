@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /panel.html
-Disallow: /analytics.html
+Disallow: /admin
 
 Sitemap: https://travel.iv-group.pro/sitemap.xml
-Host: https://travel.iv-group.pro
+Host: travel.iv-group.pro
