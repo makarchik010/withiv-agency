@@ -7,8 +7,8 @@
     <!-- Главный сниппет выдачи Яндекса и Google -->
     <title>Турагентство Withiv (ВизАйВи / Визив) — подбор и онлайн-поиск туров по всему миру | travel.iv-group.pro</title>
 
-    <!-- Подтверждение прав Яндекс Вебмастера (замени значение content на свой код из Вебмастера) -->
-<meta name="yandex-verification" content="5236d40df74bd165" />
+    <!-- Подтверждение прав Яндекс Вебмастера и Google Search Console -->
+    <meta name="yandex-verification" content="5236d40df74bd165" />
     <meta name="google-site-verification" content="9ldLD77TBXp2IB9LcP_qesdvdetXQeELBxsY3yTo1Us" />
 
     <!-- Описание с вариантами названия, геопривязкой и ключевыми фразами -->
@@ -75,11 +75,30 @@
             function forceTopIfFresh() {
                 if (!window.location.hash && !userInteracted) {
                     origScrollTo(0, 0);
+                    if (document.documentElement) document.documentElement.scrollTop = 0;
+                    if (document.body) document.body.scrollTop = 0;
                 }
             }
 
+            const startTs = Date.now();
+            const topGuard = setInterval(() => {
+                if (userInteracted || Date.now() - startTs > 5000) {
+                    clearInterval(topGuard);
+                    return;
+                }
+                const docTop = document.documentElement ? document.documentElement.scrollTop : 0;
+                const bodyTop = document.body ? document.body.scrollTop : 0;
+                if (window.scrollY > 0 || docTop > 0 || bodyTop > 0) {
+                    forceTopIfFresh();
+                }
+            }, 30);
+
             window.addEventListener('beforeunload', () => {
-                if (!window.location.hash) origScrollTo(0, 0);
+                if (!window.location.hash) {
+                    origScrollTo(0, 0);
+                    if (document.documentElement) document.documentElement.scrollTop = 0;
+                    if (document.body) document.body.scrollTop = 0;
+                }
             });
 
             window.addEventListener('pageshow', () => {
@@ -289,7 +308,7 @@
             --fs-label: 0.6875rem;
         }
 
-html {
+        html {
             font-size: 16px;
             scroll-padding-top: 84px;
             text-size-adjust: 100%;
@@ -603,7 +622,7 @@ html {
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
                 <!-- Интерактивная карта мира (статичная высота, не зависит от текста справа) -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-brand_dark/8 shadow-sm flex flex-col justify-between lg:min-h-[650px]">
+                <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-brand_dark/8 shadow-sm flex flex-col justify-between lg:min-h-[720px]">
                     <div class="relative w-full overflow-hidden rounded-2xl bg-[#EEF6F8] border border-brand_dark/5">
                         <svg id="world-map-svg" viewBox="0 0 1000 470" class="w-full h-auto block select-none" role="img" aria-label="Карта путешествий Анастасии Ивановой">
                             <g stroke="#19392E" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="4 4">
@@ -638,15 +657,15 @@ html {
                     <div id="map-chips-container" class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-brand_dark/8"></div>
                 </div>
 
-                <!-- Карточка выбранного направления (фиксированная высота, не меняет размер блока) -->
-                <div class="lg:col-span-5 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm flex flex-col lg:h-[650px]">
+                <!-- Карточка выбранного направления (фиксированная высота, вмещает длинные цитаты без скролла) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm flex flex-col lg:h-[720px]">
                     <div class="relative h-72 sm:h-80 bg-brand_bg overflow-hidden flex items-center justify-center border-b border-brand_dark/8 shrink-0">
                         <img id="exp-photo-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-35">
                         <div class="absolute inset-0 bg-[#F6F2E9]/45 pointer-events-none"></div>
                         <img id="exp-photo" src="" alt="Направление" class="relative z-10 w-full h-full object-contain transition-all duration-500">
                     </div>
 
-                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between overflow-hidden">
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between overflow-hidden">
                         <div class="overflow-y-auto pr-1">
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <div>
