@@ -519,13 +519,13 @@
         </div>
     </section>
 
-<!-- Блок знакомства: Ваш личный эксперт по путешествиям -->
+    <!-- Блок знакомства: Ваш личный эксперт по путешествиям -->
     <section id="about-expert" class="py-16 md:py-24 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
         <div class="bg-white rounded-[28px] p-6 sm:p-8 md:p-12 lg:p-14 border border-brand_dark/8 shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-                <!-- Левая колонка: Портрет Анастасии + плашка с цитатой строго под фото -->
-                <div class="lg:col-span-5 flex flex-col gap-4">
+                <!-- Левая колонка: Портрет Анастасии с единой плашкой (имя + цитата) внутри фото -->
+                <div class="lg:col-span-5">
                     <div class="relative aspect-[3/4] w-full max-w-md mx-auto rounded-2xl overflow-hidden bg-gradient-to-b from-brand_sky to-brand_bg border border-brand_dark/10 shadow-md">
                         <img
                             id="anastasia-photo"
@@ -542,30 +542,26 @@
                             <p class="type-small text-brand_dark/65">Основатель турагентства Withiv</p>
                         </div>
 
-                        <div class="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-xl border border-brand_dark/8 flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-bold text-brand_dark">Анастасия Иванова</p>
-                                <p class="text-[11px] text-brand_dark/60">Основатель турагентства Withiv</p>
+                        <!-- Единая полупрозрачная плашка поверх нижней части фото -->
+                        <div class="absolute bottom-3 left-3 right-3 bg-white/92 backdrop-blur-md p-4 rounded-xl border border-brand_dark/8 shadow-sm">
+                            <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-brand_dark/10">
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-brand_dark">Анастасия Иванова</p>
+                                    <p class="text-[11px] text-brand_dark/60">Основатель турагентства Withiv</p>
+                                </div>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="На связи"></span>
                             </div>
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="На связи"></span>
+                            <blockquote class="text-xs sm:text-[13px] font-semibold italic text-brand_dark leading-snug mb-1.5">
+                                «Я отношусь к организации вашего путешествия так, словно планирую его для себя.»
+                            </blockquote>
+                            <p class="text-[11px] font-semibold italic text-brand_accent">
+                                С теплом, Анастасия
+                            </p>
                         </div>
-                    </div>
-
-                    <!-- Плашка с цитатой и подписью под фото -->
-                    <div class="w-full max-w-md mx-auto bg-brand_bg/75 rounded-2xl p-5 sm:p-6 border border-brand_dark/8">
-                        <blockquote class="text-sm sm:text-base font-bold italic text-brand_dark leading-relaxed mb-3">
-                            «Я отношусь к организации вашего путешествия так, словно планирую его для себя.»
-                        </blockquote>
-                        <p class="text-xs sm:text-sm font-semibold italic text-brand_accent mb-1">
-                            С теплом, Анастасия
-                        </p>
-                        <p class="text-xs text-brand_dark/65">
-                            Основатель турагентства Withiv
-                        </p>
                     </div>
                 </div>
 
-                <!-- Правая колонка: Описание, направления и статистика внизу -->
+                <!-- Правая колонка: Описание, направления и статистика -->
                 <div class="lg:col-span-7 flex flex-col justify-center">
                     <span class="type-label text-brand_accent block mb-2.5">Давайте знакомиться</span>
                     <h2 class="type-h2 text-brand_dark mb-4">Ваш личный эксперт по путешествиям</h2>
