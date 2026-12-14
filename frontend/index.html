@@ -239,7 +239,7 @@
       "sameAs": [
         "https://t.me/withivtravel13",
         "https://t.me/nast_ivn",
-        "https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8"
+        "https://max.ru/u/f9LHodD0cOIgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8"
       ]
     }
     </script>
@@ -481,7 +481,7 @@
                     <span>·</span>
                     <a href="https://t.me/nast_ivn" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4">Личный Telegram</a>
                     <span>·</span>
-                    <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4">MAX</a>
+                    <a href="https://max.ru/u/f9LHodD0cOIgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4">MAX</a>
                 </div>
             </div>
         </nav>
@@ -941,7 +941,7 @@
                             info@iv-group.pro
                         </a>
                         <span class="text-brand_dark/25">·</span>
-                        <a href="https://max.ru/u/f9LHodD0cOlgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4 decoration-brand_dark/25 transition-colors">
+                        <a href="https://max.ru/u/f9LHodD0cOIgvmmr_5U1zrrrK6SS4GrjfAs4tECl-mgy6XpBaTQ1mJJbcY8" target="_blank" rel="noopener noreferrer" class="hover:text-brand_accent underline underline-offset-4 decoration-brand_dark/25 transition-colors">
                             Менеджер в MAX
                         </a>
                         <span class="text-brand_dark/25">·</span>
@@ -1584,9 +1584,18 @@
             }
         }
 
+    window.toggleReviewText = function(btn) {
+            const p = btn.previousElementSibling;
+            if (!p) return;
+            const expanded = p.classList.toggle('line-clamp-5');
+            btn.innerText = expanded ? 'Читать полностью' : 'Свернуть';
+        };
+
         function renderReviewsHtml(reviews) {
             const container = document.getElementById('reviews-container');
             if (!container) return;
+
+            container.classList.add('items-start');
 
             if (!Array.isArray(reviews) || reviews.length === 0) {
                 container.innerHTML = '<div class="w-full text-center py-12 text-brand_dark/50 type-small">Отзывы скоро появятся...</div>';
@@ -1606,7 +1615,6 @@
                 return '';
             };
 
-            // Свежие отзывы (добавленные последними в таблицу) показываем первыми
             const orderedReviews = [...reviews].reverse();
 
             container.innerHTML = orderedReviews.map(r => {
@@ -1615,17 +1623,19 @@
                 const countryRaw = getVal(r, ['Страна', 'Локация', 'Куда летали', 'Направление', 'Тур', 'country', 'location']).replace(/</g, "&lt;");
                 const country = countryRaw ? countryRaw.charAt(0).toUpperCase() + countryRaw.slice(1) : '';
                 const reviewDate = getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']).replace(/</g, "&lt;");
+                const isLong = text.length > 210;
 
                 return `
-                <div class="w-80 md:w-96 shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-6 md:p-8 rounded-2xl snap-center flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-80 md:w-96 shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-6 rounded-2xl snap-center flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
                         <div class="flex items-center gap-1 text-brand_accent">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="text-brand_dark/85 type-small leading-relaxed mb-6 italic flex-1">«${text}»</p>
-                    <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
+                    <p class="text-brand_dark/85 type-small leading-relaxed italic ${isLong ? 'line-clamp-5 mb-2' : 'mb-5'}">«${text}»</p>
+                    ${isLong ? `<button type="button" onclick="toggleReviewText(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>` : ''}
+                    <div class="mt-auto border-t border-brand_dark/10 pt-3.5 flex items-center justify-between gap-3">
                         <p class="font-bold type-small text-brand_dark">${name}</p>
                         ${country ? `
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-brand_dark/10 text-xs font-semibold text-brand_dark shrink-0">
@@ -1636,7 +1646,6 @@
                 </div>`;
             }).join('');
         }
-
         async function loadTours() {
             const grid = document.getElementById('tours-grid');
             if (!grid) return;
