@@ -618,7 +618,7 @@
         </div>
     </section>
 
-<!-- Интерактивная карта путешествий: «Мир моими глазами» -->
+    <!-- Интерактивная карта путешествий: «Мир моими глазами» -->
     <section id="travel-map" class="py-12 md:py-16 bg-gradient-to-b from-brand_sky/45 via-brand_sky/25 to-brand_bg border-y border-brand_dark/8 w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
             <div class="max-w-3xl mb-6 md:mb-8">
@@ -719,6 +719,7 @@
             </div>
         </div>
     </section>
+
     <!-- Interesting Offers -->
     <section id="tours" class="py-16 md:py-24 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-8 md:mb-12 gap-5">
@@ -1258,7 +1259,8 @@
             });
             return groupAndDedupeCountries(mapped);
         }
-function formatFlag(flagStr, sizeClass = 'w-4 h-3') {
+
+        function formatFlag(flagStr, sizeClass = 'w-4 h-3') {
             const str = String(flagStr || '').trim();
             const cps = Array.from(str).map(ch => ch.codePointAt(0));
             if (cps.length === 2 && cps.every(cp => cp >= 0x1F1E6 && cp <= 0x1F1FF)) {
@@ -1267,6 +1269,7 @@ function formatFlag(flagStr, sizeClass = 'w-4 h-3') {
             }
             return str;
         }
+
         function renderTravelMap() {
             const pinsLayer = document.getElementById('map-pins-layer');
             const chipsContainer = document.getElementById('map-chips-container');
@@ -1287,7 +1290,7 @@ function formatFlag(flagStr, sizeClass = 'w-4 h-3') {
                 `;
             }).join('');
 
-chipsContainer.innerHTML = expertDestinations.map((d, idx) => {
+            chipsContainer.innerHTML = expertDestinations.map((d, idx) => {
                 const isActive = idx === activeDestIndex;
                 return `
                     <button type="button" onclick="selectDestination(${idx})"
@@ -1315,7 +1318,7 @@ chipsContainer.innerHTML = expertDestinations.map((d, idx) => {
             }
 
             document.getElementById('exp-tag').innerText = current.tag;
-const titleEl = document.getElementById('exp-title');
+            const titleEl = document.getElementById('exp-title');
             titleEl.className = 'type-h3 text-brand_dark flex items-center gap-2';
             titleEl.innerHTML = `${formatFlag(current.flag, 'w-6 h-4')}<span>${String(current.name).replace(/</g, '&lt;')}</span>`;
             document.getElementById('exp-counter').innerText = `${activeDestIndex + 1} / ${expertDestinations.length}`;
@@ -1771,7 +1774,7 @@ const titleEl = document.getElementById('exp-title');
             return (Date.now() - last) > 45000;
         }
 
-// 1. Заявка из карточки «Интересные предложения» («Хочу сюда») — мгновенный отклик
+        // 1. Заявка из карточки «Интересные предложения» («Хочу сюда») — мгновенный отклик
         const modalForm = document.getElementById('modal-form');
         if (modalForm) {
             modalForm.addEventListener('submit', (e) => {
@@ -1880,68 +1883,6 @@ const titleEl = document.getElementById('exp-title');
             });
         }
 
-        // 2. Заявка с формы консультации («Доверить подбор эксперту»)
-        const simpleForm = document.getElementById('simple-request-form');
-        if (simpleForm) {
-            simpleForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const hp = e.target.querySelector('input[name="website_hp"]');
-                if (hp && hp.value) return;
-
-                const btn = document.getElementById('req-submit-btn');
-                if (!btn || btn.disabled) return;
-
-                if (!canSubmitLead()) {
-                    btn.innerText = 'Заявка уже отправлена (подождите 45 сек)';
-                    return;
-                }
-
-                const origText = btn.innerText;
-                btn.innerText = 'Отправка запроса...';
-                btn.disabled = true;
-
-                try {
-                    const name = document.getElementById('req-name').value.trim();
-                    const contact = document.getElementById('req-contact').value.trim();
-                    const notes = document.getElementById('req-notes').value.trim();
-
-                    const commentLines = [
-                        'Тип: Запрос на консультацию / подбор тура',
-                        notes ? `Пожелания туриста:\n${notes}` : 'Пожелания туриста: не указаны'
-                    ].join('\n');
-
-                    const response = await fetch(GAS_API_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: 'lead',
-                            name: name,
-                            contact: contact,
-                            comment: commentLines
-                        })
-                    });
-
-                    const resData = await response.json();
-                    if (!resData.ok) throw new Error("Server rejected request");
-
-                    localStorage.setItem('withiv_last_submit', String(Date.now()));
-                    simpleForm.style.display = 'none';
-                    simpleForm.classList.add('hidden');
-                    const successEl = document.getElementById('req-success');
-                    successEl.style.display = 'block';
-                    successEl.classList.remove('hidden');
-                } catch (err) {
-                    btn.innerText = 'Ошибка сети. Попробуйте ещё раз';
-                    btn.classList.add('bg-red-600');
-                    setTimeout(() => {
-                        btn.innerText = origText;
-                        btn.classList.remove('bg-red-600');
-                        btn.disabled = false;
-                    }, 3000);
-                }
-            });
-        }
-
         // 3. Чистый перехват реальных заявок из виджета Tourvisor
         (function() {
             let lastLeadHash = '';
@@ -1993,6 +1934,7 @@ const titleEl = document.getElementById('exp-title');
                 origFetch(GAS_API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    keepalive: true,
                     body: JSON.stringify({
                         action: 'lead',
                         name: String(clientName || '').trim() || 'Клиент из поиска туров',
