@@ -1771,10 +1771,10 @@ const titleEl = document.getElementById('exp-title');
             return (Date.now() - last) > 45000;
         }
 
-        // 1. Заявка из карточки «Интересные предложения» («Хочу сюда»)
+// 1. Заявка из карточки «Интересные предложения» («Хочу сюда») — мгновенный отклик
         const modalForm = document.getElementById('modal-form');
         if (modalForm) {
-            modalForm.addEventListener('submit', async (e) => {
+            modalForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const hp = e.target.querySelector('input[name="website_hp"]');
                 if (hp && hp.value) return;
@@ -1788,53 +1788,95 @@ const titleEl = document.getElementById('exp-title');
                 }
 
                 const origText = btn.innerText;
-                btn.innerText = 'Отправка...';
+                const clientName = document.getElementById('modal-client-name').value.trim();
+                const clientContact = document.getElementById('modal-contact').value.trim();
+                const tourTitle = document.getElementById('modal-tour-name').value;
+                const tourLoc = document.getElementById('modal-tour-loc').value;
+                const tourPrice = document.getElementById('modal-price').innerText;
+
+                const commentLines = [
+                    'Тип: Заявка по подборке сайта («Хочу сюда»)',
+                    `Тур: ${tourTitle}`,
+                    tourLoc ? `Направление: ${tourLoc}` : '',
+                    `Стоимость: ${tourPrice}`
+                ].filter(Boolean).join('\n');
+
+                localStorage.setItem('withiv_last_submit', String(Date.now()));
                 btn.disabled = true;
+                btn.innerText = 'Отправлено!';
+                btn.classList.remove('bg-brand_dark', 'bg-red-600');
+                btn.classList.add('bg-emerald-600');
 
-                try {
-                    const clientName = document.getElementById('modal-client-name').value.trim();
-                    const clientContact = document.getElementById('modal-contact').value.trim();
-                    const tourTitle = document.getElementById('modal-tour-name').value;
-                    const tourLoc = document.getElementById('modal-tour-loc').value;
-                    const tourPrice = document.getElementById('modal-price').innerText;
+                fetch(GAS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    keepalive: true,
+                    body: JSON.stringify({
+                        action: 'lead',
+                        name: clientName,
+                        contact: clientContact,
+                        comment: commentLines
+                    })
+                }).catch(() => {});
 
-                    const commentLines = [
-                        'Тип: Заявка по подборке сайта («Хочу сюда»)',
-                        `Тур: ${tourTitle}`,
-                        tourLoc ? `Направление: ${tourLoc}` : '',
-                        `Стоимость: ${tourPrice}`
-                    ].filter(Boolean).join('\n');
-
-                    const response = await fetch(GAS_API_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: 'lead',
-                            name: clientName,
-                            contact: clientContact,
-                            comment: commentLines
-                        })
-                    });
-
-                    const resData = await response.json();
-                    if (!resData.ok) throw new Error("Server rejected lead");
-
-                    localStorage.setItem('withiv_last_submit', String(Date.now()));
-                    btn.innerText = 'Успешно отправлено!';
-                    btn.classList.replace('bg-brand_dark', 'bg-emerald-600');
-                    setTimeout(window.closeModal, 1500);
-                } catch(err) {
-                    btn.innerText = 'Ошибка. Попробуйте позже';
-                    btn.classList.replace('bg-brand_dark', 'bg-red-600');
-                } finally {
+                setTimeout(() => {
+                    window.closeModal();
                     setTimeout(() => {
                         btn.innerText = origText;
-                        btn.classList.remove('bg-emerald-600', 'bg-red-600');
+                        btn.classList.remove('bg-emerald-600');
                         btn.classList.add('bg-brand_dark');
                         btn.disabled = false;
                         e.target.reset();
-                    }, 3000);
+                    }, 400);
+                }, 900);
+            });
+        }
+
+        // 2. Заявка с формы консультации («Доверить подбор эксперту») — мгновенный отклик
+        const simpleForm = document.getElementById('simple-request-form');
+        if (simpleForm) {
+            simpleForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const hp = e.target.querySelector('input[name="website_hp"]');
+                if (hp && hp.value) return;
+
+                const btn = document.getElementById('req-submit-btn');
+                if (!btn || btn.disabled) return;
+
+                if (!canSubmitLead()) {
+                    btn.innerText = 'Заявка уже отправлена (подождите 45 сек)';
+                    return;
                 }
+
+                const name = document.getElementById('req-name').value.trim();
+                const contact = document.getElementById('req-contact').value.trim();
+                const notes = document.getElementById('req-notes').value.trim();
+
+                const commentLines = [
+                    'Тип: Запрос на консультацию / подбор тура',
+                    notes ? `Пожелания туриста:\n${notes}` : 'Пожелания туриста: не указаны'
+                ].join('\n');
+
+                localStorage.setItem('withiv_last_submit', String(Date.now()));
+                btn.disabled = true;
+
+                fetch(GAS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    keepalive: true,
+                    body: JSON.stringify({
+                        action: 'lead',
+                        name: name,
+                        contact: contact,
+                        comment: commentLines
+                    })
+                }).catch(() => {});
+
+                simpleForm.style.display = 'none';
+                simpleForm.classList.add('hidden');
+                const successEl = document.getElementById('req-success');
+                successEl.style.display = 'block';
+                successEl.classList.remove('hidden');
             });
         }
 
