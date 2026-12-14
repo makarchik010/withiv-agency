@@ -1259,7 +1259,15 @@
             });
             return groupAndDedupeCountries(mapped);
         }
-
+function formatFlag(flagStr, sizeClass = 'w-4 h-3') {
+            const str = String(flagStr || '').trim();
+            const cps = Array.from(str).map(ch => ch.codePointAt(0));
+            if (cps.length === 2 && cps.every(cp => cp >= 0x1F1E6 && cp <= 0x1F1FF)) {
+                const code = cps.map(cp => String.fromCharCode(cp - 0x1F1E6 + 97)).join('');
+                return `<img src="https://flagcdn.com/${code}.svg" alt="${str}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${str}'))" class="inline-block ${sizeClass} object-cover rounded-[2px] shadow-2xs shrink-0">`;
+            }
+            return str;
+        }
         function renderTravelMap() {
             const pinsLayer = document.getElementById('map-pins-layer');
             const chipsContainer = document.getElementById('map-chips-container');
@@ -1280,16 +1288,16 @@
                 `;
             }).join('');
 
-            chipsContainer.innerHTML = expertDestinations.map((d, idx) => {
+chipsContainer.innerHTML = expertDestinations.map((d, idx) => {
                 const isActive = idx === activeDestIndex;
                 return `
                     <button type="button" onclick="selectDestination(${idx})"
-                        class="px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
                             isActive
                                 ? 'bg-brand_dark text-white shadow-sm'
                                 : 'bg-brand_bg/75 text-brand_dark/80 hover:bg-brand_sky/60'
                         }">
-                        ${d.flag} ${d.name}
+                        ${formatFlag(d.flag, 'w-4 h-3')}<span>${String(d.name).replace(/</g, '&lt;')}</span>
                     </button>
                 `;
             }).join('');
@@ -1308,7 +1316,9 @@
             }
 
             document.getElementById('exp-tag').innerText = current.tag;
-            document.getElementById('exp-title').innerText = `${current.flag} ${current.name}`;
+const titleEl = document.getElementById('exp-title');
+            titleEl.className = 'type-h3 text-brand_dark flex items-center gap-2';
+            titleEl.innerHTML = `${formatFlag(current.flag, 'w-6 h-4')}<span>${String(current.name).replace(/</g, '&lt;')}</span>`;
             document.getElementById('exp-counter').innerText = `${activeDestIndex + 1} / ${expertDestinations.length}`;
             document.getElementById('exp-impression').innerText = `«${current.impression}»`;
 
