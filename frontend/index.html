@@ -1005,7 +1005,7 @@
         <button type="button" onclick="acceptCookies()" class="bg-brand_dark text-white px-4 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-brand_accent transition-colors">Понятно</button>
     </div>
 
-     <!-- Плавный загрузчик Tourvisor без мигания -->
+    <!-- Плавный загрузчик Tourvisor без мигания -->
     <script>
         (function() {
             const container = document.getElementById('tourvisor-widget-container');
@@ -1040,7 +1040,6 @@
 
             injectScript(false);
 
-            // Повторная попытка только если за 6 сек вообще ничего не пришло
             setTimeout(() => {
                 if (rendered || retried) return;
                 retried = true;
