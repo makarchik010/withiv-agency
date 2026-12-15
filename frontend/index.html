@@ -527,8 +527,8 @@
     </section>
 
     <!-- Блок знакомства: Ваш личный эксперт по путешествиям -->
-    <section id="about-expert" class="py-10 md:py-14 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
-        <div class="bg-white rounded-[28px] p-6 sm:p-8 md:p-12 lg:p-14 border border-brand_dark/8 shadow-sm">
+    <section id="about-expert" class="pt-4 md:pt-6 pb-10 md:pb-14 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
+        <div class="bg-white rounded-[28px] p-6 sm:p-8 lg:p-9 border border-brand_dark/8 shadow-sm">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
                 <!-- Левая колонка: Портрет Анастасии с единой плашкой (имя + цитата) внутри фото -->
@@ -620,27 +620,23 @@
     </section>
 
     <!-- Интерактивная карта путешествий: «Мир моими глазами» -->
-    <section id="travel-map" class="py-10 md:py-14 bg-gradient-to-b from-brand_sky/45 via-brand_sky/25 to-brand_bg border-y border-brand_dark/8 w-full">
+    <section id="travel-map" class="py-7 md:py-9 bg-gradient-to-b from-brand_sky/45 via-brand_sky/25 to-brand_bg border-y border-brand_dark/8 w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-            <div class="max-w-3xl mb-6 md:mb-8">
-                <h2 class="type-h2 text-brand_dark mb-3">Мир моими глазами</h2>
-                <div class="space-y-2 text-sm sm:text-base text-brand_dark/85 leading-relaxed mb-3">
-                    <p class="font-semibold text-brand_dark">
-                        За каждой отметкой на этой карте — моя личная история, настоящие эмоции и бесценный опыт.
-                    </p>
-                    <p>
-                        Я плавала с китовыми акулами, поднималась на вулкан, наблюдала за медведями в дикой природе, исследовала древние цивилизации и прошла два больших морских круиза. Рекомендую не только то, что знаю, но и то, что испытала лично.
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-4 md:mb-5">
+                <div class="max-w-4xl">
+                    <h2 class="type-h2 text-brand_dark mb-1.5">Мир моими глазами</h2>
+                    <p class="text-sm text-brand_dark/80 leading-relaxed">
+                        <strong class="text-brand_dark">За каждой отметкой на этой карте — моя личная история и опыт.</strong> Плавала с китовыми акулами, поднималась на вулкан, наблюдала за медведями в дикой природе и прошла два морских круиза. Нажмите на точку или страну, чтобы открыть фото и детали.
                     </p>
                 </div>
-                <p class="type-small text-brand_dark/60">Нажмите на любую отметку на карте или выберите направление ниже — откроются фотографии и детали поездок</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
 
                 <!-- Интерактивная карта мира (компактная высота для одного экрана) -->
-                <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-5 border border-brand_dark/8 shadow-sm flex flex-col justify-between lg:h-[550px]">
+                <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-5 border border-brand_dark/8 shadow-sm flex flex-col justify-between lg:h-[490px]">
                     <div class="relative w-full overflow-hidden rounded-2xl bg-[#EEF6F8] border border-brand_dark/5 shrink-0">
-                        <svg id="world-map-svg" viewBox="0 0 1000 470" class="w-full max-h-[275px] h-auto block select-none" role="img" aria-label="Карта путешествий Анастасии Ивановой">
+                        <svg id="world-map-svg" viewBox="0 0 1000 470" class="w-full max-h-[235px] h-auto block select-none" role="img" aria-label="Карта путешествий Анастасии Ивановой">
                             <g stroke="#19392E" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="4 4">
                                 <line x1="0" y1="115" x2="1000" y2="115"/>
                                 <line x1="0" y1="235" x2="1000" y2="235"/>
@@ -674,8 +670,8 @@
                 </div>
 
                 <!-- Карточка выбранного направления (компактная высота для одного экрана) -->
-                <div class="lg:col-span-5 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm flex flex-col lg:h-[550px]">
-                    <div class="relative h-56 sm:h-60 bg-brand_bg overflow-hidden flex items-center justify-center border-b border-brand_dark/8 shrink-0">
+                <div class="lg:col-span-5 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm flex flex-col lg:h-[490px]">
+                    <div class="relative h-52 sm:h-56 bg-brand_bg overflow-hidden flex items-center justify-center border-b border-brand_dark/8 shrink-0">
                         <img id="exp-photo-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-35">
                         <div class="absolute inset-0 bg-[#F6F2E9]/45 pointer-events-none"></div>
                         <img id="exp-photo" src="" alt="Направление" class="relative z-10 w-full h-full object-contain transition-all duration-500">
@@ -741,23 +737,23 @@
     </section>
 
     <!-- Reviews Section -->
-    <section id="reviews" class="py-10 md:py-14 bg-white border-t border-brand_dark/8 overflow-hidden w-full">
+    <section id="reviews" class="py-14 md:py-20 bg-white border-t border-brand_dark/8 overflow-hidden w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 mb-8 md:mb-10 flex items-end justify-between gap-4">
             <div>
                 <span class="type-label text-brand_accent block mb-2">Доверие</span>
                 <h2 class="type-h2">Отзывы наших туристов</h2>
             </div>
             <div class="hidden md:flex items-center gap-2 shrink-0">
-                <button type="button" onclick="scrollReviews(-380)" aria-label="Предыдущие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
+                <button type="button" onclick="scrollReviews(-440)" aria-label="Предыдущие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <button type="button" onclick="scrollReviews(380)" aria-label="Следующие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
+                <button type="button" onclick="scrollReviews(440)" aria-label="Следующие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                 </button>
             </div>
         </div>
 
-        <div id="reviews-container" class="flex overflow-x-auto gap-4 md:gap-6 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto pb-6 snap-x snap-mandatory reviews-scroll min-h-[240px]">
+        <div id="reviews-container" class="flex overflow-x-auto gap-4 md:gap-6 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto pb-6 snap-x snap-mandatory reviews-scroll min-h-[340px]">
             <div class="w-full text-center py-10 text-brand_dark/50 type-small">Проверяем отзывы...</div>
         </div>
     </section>
@@ -929,7 +925,7 @@
                     </ul>
                 </div>
 
-                <!-- Контакты и аккураттные QR-карточки Telegram -->
+                <!-- Контакты и аккуратные QR-карточки Telegram -->
                 <div class="lg:col-span-5">
                     <h4 class="type-label text-brand_dark/45 mb-3.5">Контакты и Telegram</h4>
                     <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 mb-4 type-small text-brand_dark/80">
@@ -1562,9 +1558,9 @@
 
                     return `
                         <article onclick="openModal(${realIdx})" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand_dark/8 overflow-hidden flex flex-col">
-<div class="w-full aspect-[4/3] overflow-hidden relative bg-brand_bg/50">
-    <img src="${imgUrl}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
-</div>
+                            <div class="w-full aspect-[4/3] overflow-hidden relative bg-brand_bg/50">
+                                <img src="${imgUrl}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                            </div>
                             <div class="p-6 flex-1 flex flex-col justify-between bg-white border-t border-brand_dark/5">
                                 <div>
                                     <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-brand_accent mb-1.5">${location}</span>
@@ -1584,10 +1580,10 @@
             }
         }
 
-    window.toggleReviewText = function(btn) {
+        window.toggleReviewText = function(btn) {
             const p = btn.previousElementSibling;
             if (!p) return;
-            const expanded = p.classList.toggle('line-clamp-5');
+            const expanded = p.classList.toggle('line-clamp-6');
             btn.innerText = expanded ? 'Читать полностью' : 'Свернуть';
         };
 
@@ -1623,20 +1619,20 @@
                 const countryRaw = getVal(r, ['Страна', 'Локация', 'Куда летали', 'Направление', 'Тур', 'country', 'location']).replace(/</g, "&lt;");
                 const country = countryRaw ? countryRaw.charAt(0).toUpperCase() + countryRaw.slice(1) : '';
                 const reviewDate = getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']).replace(/</g, "&lt;");
-                const isLong = text.length > 210;
+                const isLong = text.length > 280;
 
                 return `
-                <div class="w-80 md:w-96 shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-6 rounded-2xl snap-center flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-80 md:w-[420px] min-h-[340px] shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-7 md:p-8 rounded-2xl snap-center flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-1 text-brand_accent">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="text-brand_dark/85 type-small leading-relaxed italic ${isLong ? 'line-clamp-5 mb-2' : 'mb-5'}">«${text}»</p>
+                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic ${isLong ? 'line-clamp-6 mb-3' : 'mb-6'}">«${text}»</p>
                     ${isLong ? `<button type="button" onclick="toggleReviewText(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>` : ''}
-                    <div class="mt-auto border-t border-brand_dark/10 pt-3.5 flex items-center justify-between gap-3">
-                        <p class="font-bold type-small text-brand_dark">${name}</p>
+                    <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
+                        <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
                         ${country ? `
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-brand_dark/10 text-xs font-semibold text-brand_dark shrink-0">
                             <svg class="w-3.5 h-3.5 text-brand_accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -1646,6 +1642,7 @@
                 </div>`;
             }).join('');
         }
+
         async function loadTours() {
             const grid = document.getElementById('tours-grid');
             if (!grid) return;
