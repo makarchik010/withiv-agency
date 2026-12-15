@@ -513,15 +513,15 @@
             </div>
         </div>
 
-        <!-- ВИДЖЕТ TOURVISOR -->
+        <!-- ВИДЖЕТ TOURVISOR (плавное кроссфейд-появление без скачка высоты) -->
         <div class="relative z-10 w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mt-2">
-            <div class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-5 shadow-2xl border border-white/40">
-                <div id="tourvisor-widget-container" class="w-full min-h-[100px] flex flex-col items-center justify-center text-brand_dark relative">
-                    <div id="tv-loader" class="py-6 flex items-center gap-2.5 text-xs font-medium text-brand_dark/60">
+            <div class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-5 shadow-2xl border border-white/40 transition-all duration-500">
+                <div id="tourvisor-widget-container" class="w-full min-h-[340px] sm:min-h-[156px] flex flex-col items-center justify-center text-brand_dark relative transition-all duration-500">
+                    <div id="tv-loader" class="absolute inset-0 flex items-center justify-center gap-2.5 text-xs font-medium text-brand_dark/60 transition-opacity duration-300 pointer-events-auto">
                         <span class="inline-block w-4 h-4 border-2 border-brand_accent border-t-transparent rounded-full animate-spin"></span>
                         <span>Загружаем поиск туров...</span>
                     </div>
-                    <div class="tv-search-form tv-moduleid-9982416 w-full"></div>
+                    <div class="tv-search-form tv-moduleid-9982416 w-full opacity-0 transition-opacity duration-500"></div>
                 </div>
             </div>
             <p class="text-center text-white/85 text-xs mt-3 drop-shadow">
@@ -1005,7 +1005,7 @@
         <button type="button" onclick="acceptCookies()" class="bg-brand_dark text-white px-4 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-brand_accent transition-colors">Понятно</button>
     </div>
 
-    <!-- Плавный загрузчик Tourvisor без мигания -->
+    <!-- Плавный кроссфейд-загрузчик Tourvisor (проявляет форму только после полной отрисовки кнопки поиска) -->
     <script>
         (function() {
             const container = document.getElementById('tourvisor-widget-container');
@@ -1013,19 +1013,33 @@
             const loader = document.getElementById('tv-loader');
             if (!mod) return;
 
-            let rendered = false;
+            let revealed = false;
             let retried = false;
 
-            function hideLoader() {
-                if (rendered) return;
-                rendered = true;
-                if (loader) loader.style.display = 'none';
+            function isFormTrulyReady() {
+                const actionEl = mod.querySelector('[class*="SearchButton"], [class*="TVButton"], button, input[type="submit"]');
+                return Boolean(actionEl && mod.offsetHeight > 80);
+            }
+
+            function revealWidget() {
+                if (revealed) return;
+                revealed = true;
                 observer.disconnect();
+                if (container) {
+                    container.classList.remove('min-h-[340px]', 'sm:min-h-[156px]');
+                    container.classList.add('min-h-[96px]');
+                }
+                mod.classList.remove('opacity-0');
+                mod.classList.add('opacity-100');
+                if (loader) {
+                    loader.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => { loader.style.display = 'none'; }, 320);
+                }
             }
 
             const observer = new MutationObserver(() => {
-                if (mod.children.length > 0 || mod.innerHTML.trim().length > 0) {
-                    hideLoader();
+                if (isFormTrulyReady()) {
+                    requestAnimationFrame(() => setTimeout(revealWidget, 140));
                 }
             });
             observer.observe(mod, { childList: true, subtree: true });
@@ -1041,13 +1055,25 @@
             injectScript(false);
 
             setTimeout(() => {
-                if (rendered || retried) return;
+                if (revealed || retried) return;
+                if (mod.children.length > 0) {
+                    revealWidget();
+                    return;
+                }
                 retried = true;
                 injectScript(true);
 
                 setTimeout(() => {
-                    if (rendered) return;
+                    if (revealed) return;
+                    if (mod.children.length > 0) {
+                        revealWidget();
+                        return;
+                    }
                     observer.disconnect();
+                    if (container) {
+                        container.classList.remove('min-h-[340px]', 'sm:min-h-[156px]');
+                        container.classList.add('min-h-[120px]');
+                    }
                     if (loader) {
                         loader.innerHTML = `
                             <div class="text-center py-2 px-3">
