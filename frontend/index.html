@@ -1005,44 +1005,50 @@
         <button type="button" onclick="acceptCookies()" class="bg-brand_dark text-white px-4 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-brand_accent transition-colors">Понятно</button>
     </div>
 
-    <!-- Надёжный загрузчик Tourvisor с автоповтором -->
+     <!-- Плавный загрузчик Tourvisor без мигания -->
     <script>
         (function() {
             const container = document.getElementById('tourvisor-widget-container');
+            const mod = container && container.querySelector('.tv-moduleid-9982416');
             const loader = document.getElementById('tv-loader');
-            let attempts = 0;
+            if (!mod) return;
 
-            function isWidgetRendered() {
-                const mod = container && container.querySelector('.tv-moduleid-9982416');
-                return mod && mod.children.length > 0;
+            let rendered = false;
+            let retried = false;
+
+            function hideLoader() {
+                if (rendered) return;
+                rendered = true;
+                if (loader) loader.style.display = 'none';
+                observer.disconnect();
             }
 
-            function injectTourvisorScript() {
-                attempts++;
+            const observer = new MutationObserver(() => {
+                if (mod.children.length > 0 || mod.innerHTML.trim().length > 0) {
+                    hideLoader();
+                }
+            });
+            observer.observe(mod, { childList: true, subtree: true });
+
+            function injectScript(bustCache) {
                 const s = document.createElement('script');
                 s.type = 'text/javascript';
                 s.async = true;
-                s.src = 'https://tourvisor.ru/module/init.js' + (attempts > 1 ? '?r=' + Date.now() : '');
-                s.onload = () => {
-                    setTimeout(() => {
-                        if (isWidgetRendered() && loader) loader.style.display = 'none';
-                    }, 300);
-                };
+                s.src = 'https://tourvisor.ru/module/init.js' + (bustCache ? '?r=' + Date.now() : '');
                 document.body.appendChild(s);
             }
 
-            injectTourvisorScript();
+            injectScript(false);
 
-            const checkTimer = setInterval(() => {
-                if (isWidgetRendered()) {
-                    if (loader) loader.style.display = 'none';
-                    clearInterval(checkTimer);
-                    return;
-                }
-                if (attempts === 1) {
-                    injectTourvisorScript();
-                } else {
-                    clearInterval(checkTimer);
+            // Повторная попытка только если за 6 сек вообще ничего не пришло
+            setTimeout(() => {
+                if (rendered || retried) return;
+                retried = true;
+                injectScript(true);
+
+                setTimeout(() => {
+                    if (rendered) return;
+                    observer.disconnect();
                     if (loader) {
                         loader.innerHTML = `
                             <div class="text-center py-2 px-3">
@@ -1054,8 +1060,8 @@
                             </div>
                         `;
                     }
-                }
-            }, 3500);
+                }, 5000);
+            }, 6000);
         })();
     </script>
 
