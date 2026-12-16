@@ -197,12 +197,14 @@
             const card = btn.closest('[data-review-card]');
             if (!p || !card) return;
 
-            const expanded = p.classList.toggle('line-clamp-6');
-            card.classList.toggle('h-[380px]', expanded);
-            card.classList.toggle('h-auto', !expanded);
-            card.classList.toggle('overflow-hidden', expanded);
-            btn.innerText = expanded ? 'Читать полностью' : 'Свернуть';
-            btn.setAttribute('aria-expanded', String(!expanded));
+            const expanded = btn.getAttribute('aria-expanded') !== 'true';
+            p.classList.toggle('line-clamp-6', !expanded);
+            card.classList.toggle('h-[380px]', !expanded);
+            card.classList.toggle('h-auto', expanded);
+            card.classList.toggle('min-h-[380px]', expanded);
+            card.classList.toggle('overflow-hidden', !expanded);
+            btn.innerText = expanded ? 'Свернуть' : 'Читать полностью';
+            btn.setAttribute('aria-expanded', String(expanded));
         };
 
         function renderReviewsHtml(reviews) {
@@ -246,8 +248,6 @@
                 const countryRaw = escapeHtml(getVal(r, ['Страна', 'Локация', 'Куда летали', 'Направление', 'Тур', 'country', 'location']));
                 const country = countryRaw ? countryRaw.charAt(0).toUpperCase() + countryRaw.slice(1) : '';
                 const reviewDate = escapeHtml(getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']));
-                const isLong = stripOuterQuotes(getVal(r, ['Текст', 'Отзыв', 'Комментарий', 'text'])).length > 220;
-
                 return `
                 <div data-review-card class="w-80 md:w-[420px] h-[380px] shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-7 md:p-8 rounded-2xl snap-center flex flex-col overflow-hidden">
                     <div class="flex items-center justify-between gap-2 mb-4">
@@ -256,8 +256,8 @@
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-3 whitespace-normal break-words ${isLong ? 'line-clamp-6' : ''}">«${text}»</p>
-                    ${isLong ? `<button type="button" aria-expanded="false" onclick="toggleReviewText(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>` : ''}
+                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-3 whitespace-normal break-words line-clamp-6">«${text}»</p>
+                    `<button type="button" aria-expanded="false" onclick="toggleReviewText(this)" class="hidden self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>`
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
                         <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
                         ${country ? `
@@ -268,4 +268,15 @@
                     </div>
                 </div>`;
             }).join('');
+
+            // Показываем раскрытие только если текст действительно обрезан визуально.
+            requestAnimationFrame(() => {
+                container.querySelectorAll('[data-review-card]').forEach(card => {
+                    const paragraph = card.querySelector('p.line-clamp-6');
+                    const button = paragraph && paragraph.nextElementSibling;
+                    if (!paragraph || !button) return;
+                    const isClipped = paragraph.scrollHeight > paragraph.clientHeight + 1;
+                    button.classList.toggle('hidden', !isClipped);
+                });
+            });
         }
