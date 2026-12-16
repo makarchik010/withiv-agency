@@ -197,11 +197,14 @@
             const card = btn.closest('[data-review-card]');
             if (!p || !card) return;
 
+            const footer = btn.nextElementSibling;
             const expanded = btn.getAttribute('aria-expanded') !== 'true';
-            p.style.maxHeight = expanded ? 'none' : '9em';
+            const lineHeight = parseFloat(getComputedStyle(p).lineHeight) || 24;
+            p.style.maxHeight = expanded ? 'none' : String(lineHeight * 10) + 'px';
             p.style.overflow = expanded ? 'visible' : 'hidden';
             card.style.height = expanded ? 'auto' : '380px';
             card.style.overflow = expanded ? 'visible' : 'hidden';
+            if (footer) footer.style.marginTop = expanded ? '24px' : '0';
             btn.innerText = expanded ? 'Свернуть' : 'Читать полностью';
             btn.setAttribute('aria-expanded', String(expanded));
         };
@@ -255,8 +258,8 @@
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-3 whitespace-normal break-words" style="max-height:9em;overflow:hidden">«${text}»</p>
-                    <button type="button" aria-expanded="false" onclick="toggleReviewText(this)" class="hidden self-start mt-3 text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>
+                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-3 whitespace-normal break-words" style="overflow:hidden">«${text}»</p>
+                    <button type="button" aria-expanded="false" onclick="toggleReviewText(this)" class="hidden self-start mt-auto mb-4 text-xs font-bold text-brand_accent hover:text-brand_dark transition-colors">Читать полностью</button>
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
                         <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
                         ${country ? `
@@ -271,11 +274,18 @@
             // Показываем раскрытие только если текст действительно обрезан визуально.
             requestAnimationFrame(() => {
                 container.querySelectorAll('[data-review-card]').forEach(card => {
-                    const paragraph = card.querySelector('p[style*="max-height"]');
+                    const paragraph = card.querySelector('p');
                     const button = paragraph && paragraph.nextElementSibling;
-                    if (!paragraph || !button) return;
+                    const footer = button && button.nextElementSibling;
+                    if (!paragraph || !button || !footer) return;
+
+                    const lineHeight = parseFloat(getComputedStyle(paragraph).lineHeight) || 24;
+                    paragraph.style.maxHeight = String(lineHeight * 10) + 'px';
+                    paragraph.style.overflow = 'hidden';
                     const isClipped = paragraph.scrollHeight > paragraph.clientHeight + 1;
                     button.classList.toggle('hidden', !isClipped);
+                    button.style.marginTop = isClipped ? 'auto' : '0';
+                    footer.style.marginTop = isClipped ? '0' : 'auto';
                 });
             });
         }
