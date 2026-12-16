@@ -200,6 +200,7 @@
             const expanded = p.classList.toggle('line-clamp-6');
             card.classList.toggle('h-[380px]', expanded);
             card.classList.toggle('h-auto', !expanded);
+            card.classList.toggle('overflow-hidden', expanded);
             btn.innerText = expanded ? 'Читать полностью' : 'Свернуть';
             btn.setAttribute('aria-expanded', String(!expanded));
         };
