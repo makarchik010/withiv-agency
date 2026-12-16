@@ -198,11 +198,10 @@
             if (!p || !card) return;
 
             const expanded = btn.getAttribute('aria-expanded') !== 'true';
-            p.classList.toggle('line-clamp-6', !expanded);
-            card.classList.toggle('h-[380px]', !expanded);
-            card.classList.toggle('h-auto', expanded);
-            card.classList.toggle('min-h-[380px]', expanded);
-            card.classList.toggle('overflow-hidden', !expanded);
+            p.style.maxHeight = expanded ? 'none' : '9em';
+            p.style.overflow = expanded ? 'visible' : 'hidden';
+            card.style.height = expanded ? 'auto' : '380px';
+            card.style.overflow = expanded ? 'visible' : 'hidden';
             btn.innerText = expanded ? 'Свернуть' : 'Читать полностью';
             btn.setAttribute('aria-expanded', String(expanded));
         };
@@ -249,14 +248,14 @@
                 const country = countryRaw ? countryRaw.charAt(0).toUpperCase() + countryRaw.slice(1) : '';
                 const reviewDate = escapeHtml(getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']));
                 return `
-                <div data-review-card class="w-80 md:w-[420px] h-[380px] shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-7 md:p-8 rounded-2xl snap-center flex flex-col overflow-hidden">
+                <div data-review-card class="w-80 md:w-[420px] shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-7 md:p-8 rounded-2xl snap-center flex flex-col" style="height:380px;overflow:hidden">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-1 text-brand_accent">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-3 whitespace-normal break-words line-clamp-6">«${text}»</p>
+                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-3 whitespace-normal break-words" style="max-height:9em;overflow:hidden">«${text}»</p>
                     <button type="button" aria-expanded="false" onclick="toggleReviewText(this)" class="hidden self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
                         <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
@@ -272,7 +271,7 @@
             // Показываем раскрытие только если текст действительно обрезан визуально.
             requestAnimationFrame(() => {
                 container.querySelectorAll('[data-review-card]').forEach(card => {
-                    const paragraph = card.querySelector('p.line-clamp-6');
+                    const paragraph = card.querySelector('p[style*="max-height"]');
                     const button = paragraph && paragraph.nextElementSibling;
                     if (!paragraph || !button) return;
                     const isClipped = paragraph.scrollHeight > paragraph.clientHeight + 1;
