@@ -256,7 +256,7 @@
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
                     <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-3 whitespace-normal break-words" style="max-height:9em;overflow:hidden">«${text}»</p>
-                    <button type="button" aria-expanded="false" onclick="toggleReviewText(this)" class="hidden self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>
+                    <button type="button" aria-expanded="false" onclick="toggleReviewText(this)" class="hidden self-start mt-3 text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
                         <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
                         ${country ? `
