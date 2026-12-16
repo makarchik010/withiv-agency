@@ -1377,19 +1377,28 @@
                 `;
             }).join('');
 
-            chipsContainer.innerHTML = expertDestinations.map((d, idx) => {
-                const isActive = idx === activeDestIndex;
-                return `
-                    <button type="button" onclick="selectDestination(${idx})"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
-                            isActive
-                                ? 'bg-brand_dark text-white shadow-sm'
-                                : 'bg-brand_bg/75 text-brand_dark/80 hover:bg-brand_sky/60'
-                        }">
+            // Build destination chips only when the data changes. Replacing innerHTML
+            // on every selection recreates all flag images and can make the wrapped
+            // chip rows visibly flicker/reflow on mobile.
+            if (chipsContainer.children.length !== expertDestinations.length) {
+                chipsContainer.innerHTML = expertDestinations.map((d, idx) => `
+                    <button type="button" data-destination-index="${idx}"
+                        onclick="selectDestination(${idx})"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
                         ${formatFlag(d.flag, 'w-4 h-3')}<span>${String(d.name).replace(/</g, '&lt;')}</span>
                     </button>
-                `;
-            }).join('');
+                `).join('');
+            }
+
+            Array.from(chipsContainer.children).forEach((button, idx) => {
+                const isActive = idx === activeDestIndex;
+                button.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                    isActive
+                        ? 'bg-brand_dark text-white shadow-sm'
+                        : 'bg-brand_bg/75 text-brand_dark/80 hover:bg-brand_sky/60'
+                }`;
+                button.setAttribute('aria-pressed', String(isActive));
+            });
 
             const current = expertDestinations[activeDestIndex];
             const smartImg = optimizeCloudinaryUrl(current.image, 900);
