@@ -194,9 +194,14 @@
 
         window.toggleReviewText = function(btn) {
             const p = btn.previousElementSibling;
-            if (!p) return;
+            const card = btn.closest('[data-review-card]');
+            if (!p || !card) return;
+
             const expanded = p.classList.toggle('line-clamp-6');
+            card.classList.toggle('h-[380px]', expanded);
+            card.classList.toggle('h-auto', !expanded);
             btn.innerText = expanded ? 'Читать полностью' : 'Свернуть';
+            btn.setAttribute('aria-expanded', String(!expanded));
         };
 
         function renderReviewsHtml(reviews) {
@@ -240,16 +245,18 @@
                 const countryRaw = escapeHtml(getVal(r, ['Страна', 'Локация', 'Куда летали', 'Направление', 'Тур', 'country', 'location']));
                 const country = countryRaw ? countryRaw.charAt(0).toUpperCase() + countryRaw.slice(1) : '';
                 const reviewDate = escapeHtml(getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']));
+                const isLong = stripOuterQuotes(getVal(r, ['Текст', 'Отзыв', 'Комментарий', 'text'])).length > 220;
 
                 return `
-                <div class="w-80 md:w-[420px] min-h-[340px] h-auto shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-7 md:p-8 rounded-2xl snap-center flex flex-col">
+                <div data-review-card class="w-80 md:w-[420px] h-[380px] shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-7 md:p-8 rounded-2xl snap-center flex flex-col overflow-hidden">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-1 text-brand_accent">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-6 whitespace-normal break-words">«${text}»</p>
+                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-3 whitespace-normal break-words ${isLong ? 'line-clamp-6' : ''}">«${text}»</p>
+                    ${isLong ? `<button type="button" aria-expanded="false" onclick="toggleReviewText(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>` : ''}
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
                         <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
                         ${country ? `
