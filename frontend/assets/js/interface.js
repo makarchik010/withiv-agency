@@ -192,28 +192,11 @@
             }
         }
 
-        window.toggleReviewText = function(btn) {
-            const p = btn.previousElementSibling;
-            const card = btn.closest('[data-review-card]');
-            if (!p || !card) return;
-
-            const footer = btn.nextElementSibling;
-            const expanded = btn.getAttribute('aria-expanded') !== 'true';
-            const lineHeight = parseFloat(getComputedStyle(p).lineHeight) || 24;
-            p.style.maxHeight = expanded ? 'none' : String(lineHeight * 10) + 'px';
-            p.style.overflow = expanded ? 'visible' : 'hidden';
-            card.style.height = expanded ? 'auto' : '380px';
-            card.style.overflow = expanded ? 'visible' : 'hidden';
-            if (footer) footer.style.marginTop = expanded ? '24px' : '0';
-            btn.innerText = expanded ? 'Свернуть' : 'Читать полностью';
-            btn.setAttribute('aria-expanded', String(expanded));
-        };
-
         function renderReviewsHtml(reviews) {
             const container = document.getElementById('reviews-container');
             if (!container) return;
 
-            container.classList.add('items-start');
+            container.classList.remove('items-start');
 
             if (!Array.isArray(reviews) || reviews.length === 0) {
                 container.innerHTML = '<div class="w-full text-center py-12 text-brand_dark/50 type-small">Отзывы скоро появятся...</div>';
@@ -251,15 +234,14 @@
                 const country = countryRaw ? countryRaw.charAt(0).toUpperCase() + countryRaw.slice(1) : '';
                 const reviewDate = escapeHtml(getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']));
                 return `
-                <div data-review-card class="w-80 md:w-[420px] shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-7 md:p-8 rounded-2xl snap-center flex flex-col" style="height:380px;overflow:hidden">
+                <div class="w-80 md:w-[420px] min-h-[340px] h-auto shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-7 md:p-8 rounded-2xl snap-center flex flex-col">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-1 text-brand_accent">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic mb-3 whitespace-normal break-words" style="overflow:hidden">«${text}»</p>
-                    <button type="button" aria-expanded="false" onclick="toggleReviewText(this)" class="hidden self-start mt-auto mb-4 text-xs font-bold text-brand_accent hover:text-brand_dark transition-colors">Читать полностью</button>
+                    <p class="text-brand_dark/85 text-sm md:text-[15px] leading-relaxed italic mb-6 whitespace-normal break-words">«${text}»</p>
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
                         <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
                         ${country ? `
@@ -270,22 +252,4 @@
                     </div>
                 </div>`;
             }).join('');
-
-            // Показываем раскрытие только если текст действительно обрезан визуально.
-            requestAnimationFrame(() => {
-                container.querySelectorAll('[data-review-card]').forEach(card => {
-                    const paragraph = card.querySelector('p');
-                    const button = paragraph && paragraph.nextElementSibling;
-                    const footer = button && button.nextElementSibling;
-                    if (!paragraph || !button || !footer) return;
-
-                    const lineHeight = parseFloat(getComputedStyle(paragraph).lineHeight) || 24;
-                    paragraph.style.maxHeight = String(lineHeight * 10) + 'px';
-                    paragraph.style.overflow = 'hidden';
-                    const isClipped = paragraph.scrollHeight > paragraph.clientHeight + 1;
-                    button.classList.toggle('hidden', !isClipped);
-                    button.style.marginTop = isClipped ? 'auto' : '0';
-                    footer.style.marginTop = isClipped ? '0' : 'auto';
-                });
-            });
         }
