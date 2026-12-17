@@ -553,6 +553,22 @@
         </div>
     </div>
 
+    <!-- Полный отзыв -->
+    <div id="review-modal" style="display:none;" class="fixed inset-0 z-[1080] hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="review-modal-name">
+        <div class="absolute inset-0 bg-brand_dark/75 backdrop-blur-md" onclick="closeReviewModal()"></div>
+        <div class="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-brand_bg shadow-2xl">
+            <button type="button" onclick="closeReviewModal()" aria-label="Закрыть отзыв" class="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-brand_dark/10 bg-white/90 text-brand_dark transition-colors hover:bg-brand_dark hover:text-white">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="overflow-y-auto p-6 pt-16 sm:p-9 sm:pt-16">
+                <div class="mb-5 flex items-center justify-between gap-4"><div class="flex items-center gap-1 text-brand_accent" aria-label="5 из 5 звёзд"><svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span id="review-modal-date" class="text-sm text-brand_dark/50"></span></div>
+                <p id="review-modal-country" class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand_accent"></p>
+                <h3 id="review-modal-name" class="mb-6 pr-10 text-2xl font-semibold text-brand_dark sm:text-3xl">Отзыв туриста</h3>
+                <div class="mb-7 h-px bg-brand_dark/10"></div>
+                <p id="review-modal-text" class="whitespace-pre-wrap break-words text-base leading-[1.8] text-brand_dark/85 sm:text-lg"></p>
+            </div>
+        </div>
+    </div>
     <!-- Политика конфиденциальности (152-ФЗ) -->
     <div id="privacy-modal" style="display: none;" class="fixed inset-0 z-[1100] hidden items-center justify-center p-4">
         <div class="absolute inset-0 bg-brand_dark/75 backdrop-blur-sm" onclick="closePrivacy()"></div>
