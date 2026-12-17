@@ -121,3 +121,23 @@
         .modal-closed #modal-content { transform: translateY(50px) scale(0.97); opacity: 0; }
         .modal-open #modal-content { transform: translateY(0) scale(1); opacity: 1; }
     
+
+/* Reviews carousel: show exactly four complete cards at every viewport. */
+#reviews-container > article {
+    flex: 0 0 calc((100% - 60px) / 4) !important;
+    width: calc((100% - 60px) / 4) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+@media (min-width: 768px) {
+    #reviews-container > article {
+        flex-basis: calc((100% - 72px) / 4) !important;
+        width: calc((100% - 72px) / 4) !important;
+    }
+}
+@media (min-width: 1280px) {
+    #reviews-container > article {
+        flex-basis: calc((100% - 48px) / 4) !important;
+        width: calc((100% - 48px) / 4) !important;
+    }
+}
