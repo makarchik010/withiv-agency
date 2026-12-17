@@ -122,22 +122,29 @@
         .modal-open #modal-content { transform: translateY(0) scale(1); opacity: 1; }
     
 
-/* Reviews carousel: show exactly four complete cards at every viewport. */
-#reviews-container > article {
-    flex: 0 0 calc((100% - 60px) / 4) !important;
-    width: calc((100% - 60px) / 4) !important;
+/* Reviews: static responsive grid, no horizontal carousel or clipped cards. */
+#reviews-container.reviews-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    overflow: visible !important;
+    align-items: stretch;
+}
+#reviews-container.reviews-grid > article {
+    width: 100% !important;
     min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100%;
+    flex: initial !important;
     box-sizing: border-box !important;
 }
-@media (min-width: 768px) {
-    #reviews-container > article {
-        flex-basis: calc((100% - 72px) / 4) !important;
-        width: calc((100% - 72px) / 4) !important;
-    }
+@media (min-width: 640px) {
+    #reviews-container.reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+@media (min-width: 1024px) {
+    #reviews-container.reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 }
 @media (min-width: 1280px) {
-    #reviews-container > article {
-        flex-basis: calc((100% - 48px) / 4) !important;
-        width: calc((100% - 48px) / 4) !important;
-    }
+    #reviews-container.reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
