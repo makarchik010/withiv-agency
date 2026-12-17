@@ -556,10 +556,10 @@
     <!-- Полное отображение отзыва -->
     <div id="review-modal" class="fixed inset-0 z-[1080] hidden items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="review-modal-name">
         <button type="button" class="absolute inset-0 bg-brand_dark/75 backdrop-blur-sm" onclick="closeReviewModal()" aria-label="Закрыть окно"></button>
-        <section class="relative z-10 flex h-[100dvh] max-h-[100dvh] w-full max-w-5xl flex-col overflow-hidden rounded-none border-0 bg-brand_bg shadow-2xl sm:h-[92vh] sm:max-h-[92vh] sm:rounded-2xl sm:border">
+        <section class="relative z-10 flex h-[90dvh] max-h-[90dvh] w-[210mm] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border bg-brand_bg shadow-2xl">
             <button type="button" onclick="closeReviewModal()" aria-label="Закрыть отзыв" class="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-brand_dark/10 bg-white text-brand_dark hover:bg-brand_dark hover:text-white">✕</button>
             <div class="overflow-y-auto p-6 pt-16 sm:p-10">
-                <div class="mb-5 flex items-center justify-between gap-4"><span class="text-brand_accent text-lg tracking-widest">★★★★★</span><span id="review-modal-date" class="text-sm text-brand_dark/50"></span></div>
+                <div class="mb-5 flex items-center justify-between gap-4 pr-14"><span class="text-brand_accent text-lg tracking-widest">★★★★★</span><span id="review-modal-date" class="shrink-0 text-sm text-brand_dark/50"></span></div>
                 <p id="review-modal-country" class="mb-2 text-xs font-semibold uppercase tracking-widest text-brand_accent"></p>
                 <h3 id="review-modal-name" class="mb-6 text-2xl font-semibold text-brand_dark sm:text-3xl">Отзыв туриста</h3>
                 <div class="mb-6 h-px bg-brand_dark/10"></div>
