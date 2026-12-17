@@ -226,7 +226,13 @@
             const orderedReviews = [...reviews].reverse();
 
             container.innerHTML = orderedReviews.map(r => {
-                const text = getVal(r, ['Текст', 'Отзыв', 'Комментарий', 'text']).replace(/</g, "&lt;");
+                const rawReviewText = getVal(r, ['Текст', 'Отзыв', 'Комментарий', 'text']).trim();
+                // Google Sheets may already contain opening/closing quotation marks.
+                // Remove only surrounding quote pairs; the template adds one typographic pair below.
+                const text = rawReviewText
+                    .replace(/^[\\s«»„“”"'‘’]+|[\\s«»„“”"'‘’]+$/g, '')
+                    .trim()
+                    .replace(/</g, "&lt;");
                 const name = (getVal(r, ['Имя', 'Клиент', 'Автор', 'name']) || 'Гость').replace(/</g, "&lt;");
                 const countryRaw = getVal(r, ['Страна', 'Локация', 'Куда летали', 'Направление', 'Тур', 'country', 'location']).replace(/</g, "&lt;");
                 const country = countryRaw ? countryRaw.charAt(0).toUpperCase() + countryRaw.slice(1) : '';

@@ -237,13 +237,18 @@
             const mapped = rows.map(r => {
                 const name = String(r['Страна'] || 'Направление').trim();
                 const [x, y] = resolveCoords(r['Координаты'], name);
+                const key = name.toLowerCase();
+                const baseKey = name.split(',')[0].trim().toLowerCase();
+                const previous = expertDestinations.find(d => String(d.name || '').trim().toLowerCase() === key)
+                    || expertDestinations.find(d => String(d.name || '').split(',')[0].trim().toLowerCase() === baseKey);
                 return {
-                    flag: String(r['Флаг'] || '🌍').trim(),
+                    flag: String(r['Флаг'] || previous?.flag || '🌍').trim(),
                     name,
-                    tag: String(r['Тег'] || 'Личный маршрут').trim(),
-                    impression: String(r['Впечатление'] || '').trim(),
-                    cost: String(r['Стоимость'] || '').trim(),
-                    image: String(r['Фото'] || FALLBACK_IMAGE).trim(),
+                    tag: String(r['Тег'] || previous?.tag || 'Личный маршрут').trim(),
+                    // Empty spreadsheet cells must not erase Anastasia's existing descriptions/photos.
+                    impression: String(r['Впечатление'] || previous?.impression || '').trim(),
+                    cost: String(r['Стоимость'] || previous?.cost || '').trim(),
+                    image: String(r['Фото'] || previous?.image || FALLBACK_IMAGE).trim(),
                     x,
                     y
                 };
