@@ -53,7 +53,7 @@
                 const card = container.querySelector('article');
                 const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
                 const cardStep = card ? card.getBoundingClientRect().width + gap : Math.abs(offset);
-                const cardsPerPage = window.matchMedia('(min-width: 1280px)').matches ? 4 : 1;
+                const cardsPerPage = 4;
                 container.scrollBy({ left: Math.sign(offset) * cardStep * cardsPerPage, behavior: 'smooth' });
             }
         };
