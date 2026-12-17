@@ -195,8 +195,9 @@
         window.toggleReviewText = function(btn) {
             const p = btn.previousElementSibling;
             if (!p) return;
-            const expanded = p.classList.toggle('line-clamp-6');
-            btn.innerText = expanded ? 'Читать полностью' : 'Свернуть';
+            const collapsed = p.classList.toggle('line-clamp-6');
+            btn.innerText = collapsed ? 'Читать полностью' : 'Свернуть';
+            btn.setAttribute('aria-expanded', String(!collapsed));
         };
 
         function renderReviewsHtml(reviews) {
@@ -234,15 +235,15 @@
                 const isLong = text.length > 280;
 
                 return `
-                <div class="w-80 md:w-[420px] min-h-[340px] shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-7 md:p-8 rounded-2xl snap-center flex flex-col">
+                <article class="basis-[88%] sm:basis-[calc((100%-1.5rem)/2)] xl:basis-[calc((100%-3rem)/3)] min-w-0 min-h-[340px] h-auto shrink-0 bg-brand_bg/65 border border-brand_dark/8 p-5 sm:p-6 lg:p-7 rounded-2xl snap-start flex flex-col box-border">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-1 text-brand_accent">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="text-brand_dark/85 text-[15px] md:text-base leading-relaxed italic ${isLong ? 'line-clamp-6 mb-3' : 'mb-6'}">«${text}»</p>
-                    ${isLong ? `<button type="button" onclick="toggleReviewText(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью</button>` : ''}
+                    <p class="min-w-0 break-words [overflow-wrap:anywhere] text-brand_dark/85 text-sm sm:text-[15px] lg:text-base leading-relaxed italic ${isLong ? 'line-clamp-6 mb-3' : 'mb-6'}">«${text}»</p>
+                    ${isLong ? `<button type="button" onclick="toggleReviewText(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors" aria-expanded="false">Читать полностью</button>` : ''}
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
                         <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
                         ${country ? `
@@ -251,6 +252,6 @@
                             ${country}
                         </span>` : ''}
                     </div>
-                </div>`;
+                </article>`;
             }).join('');
         }
