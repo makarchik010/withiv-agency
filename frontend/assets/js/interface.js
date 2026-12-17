@@ -53,7 +53,7 @@
                 const card = container.querySelector('article');
                 const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
                 const cardStep = card ? card.getBoundingClientRect().width + gap : Math.abs(offset);
-                const cardsPerPage = window.matchMedia('(min-width: 1280px)').matches ? 4 : 1;
+                const cardsPerPage = 4;
                 container.scrollBy({ left: Math.sign(offset) * cardStep * cardsPerPage, behavior: 'smooth' });
             }
         };
@@ -252,7 +252,7 @@
                 const isLong = text.length > 280;
 
                 return `
-                <article data-review-text="${text.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-name="${name.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-country="${country.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-date="${reviewDate.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" class="w-full max-w-none min-w-0 min-h-[430px] h-full flex-[0_0_100%] sm:flex-[0_0_48%] xl:w-auto xl:flex-[0_0_calc((100%-48px)/4)] snap-start bg-brand_bg/65 border border-brand_dark/8 p-5 sm:p-6 lg:p-7 rounded-2xl flex flex-col box-border">
+                <article data-review-text="${text.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-name="${name.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-country="${country.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-date="${reviewDate.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" class="w-full max-w-none min-w-0 min-h-[430px] h-full flex-[0_0_calc((100%_-_60px)_/_4)] md:flex-[0_0_calc((100%_-_72px)_/_4)] xl:flex-[0_0_calc((100%_-_48px)_/_4)] snap-start bg-brand_bg/65 border border-brand_dark/8 p-2 sm:p-3 lg:p-5 rounded-2xl flex flex-col box-border">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-1 text-brand_accent">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
