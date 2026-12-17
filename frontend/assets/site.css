@@ -141,3 +141,17 @@
         width: calc((100% - 48px) / 4) !important;
     }
 }
+
+
+/* Travel map: balance the photo area without cropping portrait or landscape uploads. */
+#travel-map .travel-map-main-photo {
+    box-sizing: border-box;
+    padding: clamp(16px, 2.4vw, 28px);
+    object-fit: contain;
+    object-position: center;
+}
+@media (max-width: 1023px) {
+    #travel-map .travel-map-main-photo {
+        padding: 18px;
+    }
+}
