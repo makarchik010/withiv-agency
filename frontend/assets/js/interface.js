@@ -192,13 +192,33 @@
             }
         }
 
-        window.toggleReviewText = function(btn) {
-            const p = btn.previousElementSibling;
-            if (!p) return;
-            const collapsed = p.classList.toggle('line-clamp-6');
-            btn.innerText = collapsed ? 'Читать полностью' : 'Свернуть';
-            btn.setAttribute('aria-expanded', String(!collapsed));
+        window.openReviewModal = function(index) {
+            const review = window.withivReviews?.[index];
+            if (!review) return;
+            const modal = document.getElementById('review-modal');
+            if (!modal) return;
+            document.getElementById('review-modal-name').textContent = review.name || 'Отзыв туриста';
+            document.getElementById('review-modal-date').textContent = review.date || '';
+            document.getElementById('review-modal-country').textContent = review.country || '';
+            document.getElementById('review-modal-text').textContent = review.text || '';
+            modal.style.display = 'flex';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
         };
+
+        window.closeReviewModal = function() {
+            const modal = document.getElementById('review-modal');
+            if (!modal) return;
+            modal.style.display = 'none';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            const tourModal = document.getElementById('tour-modal');
+            const privacyModal = document.getElementById('privacy-modal');
+            if ((!tourModal || tourModal.style.display === 'none') && (!privacyModal || privacyModal.style.display === 'none')) document.body.style.overflow = '';
+        };
+
+        document.addEventListener('keydown', function(event) { if (event.key === 'Escape') window.closeReviewModal(); });
 
         function renderReviewsHtml(reviews) {
             const container = document.getElementById('reviews-container');
@@ -225,6 +245,12 @@
             };
 
             const orderedReviews = [...reviews].reverse();
+            window.withivReviews = orderedReviews.map(r => ({
+                text: getVal(r, ['Текст', 'Отзыв', 'Комментарий', 'text']),
+                name: getVal(r, ['Имя', 'Клиент', 'Автор', 'name']) || 'Гость',
+                country: getVal(r, ['Страна', 'Локация', 'Куда летали', 'Направление', 'Тур', 'country', 'location']),
+                date: getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date'])
+            }));
 
             container.innerHTML = orderedReviews.map(r => {
                 const text = getVal(r, ['Текст', 'Отзыв', 'Комментарий', 'text']).replace(/</g, "&lt;");
@@ -243,7 +269,7 @@
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
                     </div>
                     <p class="min-w-0 break-words [overflow-wrap:anywhere] text-brand_dark/85 text-sm sm:text-[15px] lg:text-base leading-relaxed italic ${isLong ? 'line-clamp-6 mb-3' : 'mb-6'}">«${text}»</p>
-                    ${isLong ? `<button type="button" onclick="toggleReviewText(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors" aria-expanded="false">Читать полностью</button>` : ''}
+                    ${isLong ? `<button type="button" onclick="openReviewModal(${orderedReviews.indexOf(r)})" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью →</button>` : ''}
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
                         <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
                         ${country ? `
