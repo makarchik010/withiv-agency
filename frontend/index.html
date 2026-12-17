@@ -43,7 +43,127 @@
     <link rel="apple-touch-icon" href="/logo.jpg">
 
     <!-- Полная защита от прыжков страницы при обновлении (Cmd+R / F5), загрузке и закрытии окон Tourvisor -->
-    <script src="/assets/js/page-init.js"></script>
+    <script>
+
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        (function() {
+            let allowProgramScroll = false;
+            let userInteracted = false;
+            let savedScrollY = 0;
+
+            window.__withivAllowScroll = function(ms = 1200) {
+                allowProgramScroll = true;
+                setTimeout(() => { allowProgramScroll = false; }, ms);
+            };
+
+            const origScrollTo = window.scrollTo.bind(window);
+            const origScroll = window.scroll.bind(window);
+
+            const markInteracted = () => { userInteracted = true; };
+            window.addEventListener('wheel', markInteracted, { passive: true, once: true });
+            window.addEventListener('touchstart', markInteracted, { passive: true, once: true });
+            window.addEventListener('keydown', (e) => {
+                if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space'].includes(e.code)) markInteracted();
+            }, { passive: true });
+
+            window.scrollTo = function(xOrOpts, y) {
+                const targetY = (typeof xOrOpts === 'object' && xOrOpts !== null) ? xOrOpts.top : y;
+                if (!allowProgramScroll && typeof targetY === 'number' && Math.abs(targetY - window.scrollY) > 120) {
+                    return;
+                }
+                return origScrollTo.apply(window, arguments);
+            };
+
+            window.scroll = function(xOrOpts, y) {
+                const targetY = (typeof xOrOpts === 'object' && xOrOpts !== null) ? xOrOpts.top : y;
+                if (!allowProgramScroll && typeof targetY === 'number' && Math.abs(targetY - window.scrollY) > 120) {
+                    return;
+                }
+                return origScroll.apply(window, arguments);
+            };
+
+            const origFocus = HTMLElement.prototype.focus;
+            HTMLElement.prototype.focus = function(options) {
+                return origFocus.call(this, Object.assign({}, options, { preventScroll: true }));
+            };
+
+            const origScrollIntoView = Element.prototype.scrollIntoView;
+            Element.prototype.scrollIntoView = function() {
+                if (!allowProgramScroll) return;
+                return origScrollIntoView.apply(this, arguments);
+            };
+
+            function forceTopIfFresh() {
+                if (!window.location.hash && !userInteracted) {
+                    origScrollTo(0, 0);
+                    if (document.documentElement) document.documentElement.scrollTop = 0;
+                    if (document.body) document.body.scrollTop = 0;
+                }
+            }
+
+            const startTs = Date.now();
+            const topGuard = setInterval(() => {
+                if (userInteracted || Date.now() - startTs > 5000) {
+                    clearInterval(topGuard);
+                    return;
+                }
+                const docTop = document.documentElement ? document.documentElement.scrollTop : 0;
+                const bodyTop = document.body ? document.body.scrollTop : 0;
+                if (window.scrollY > 0 || docTop > 0 || bodyTop > 0) {
+                    forceTopIfFresh();
+                }
+            }, 30);
+
+            window.addEventListener('beforeunload', () => {
+                if (!window.location.hash) {
+                    origScrollTo(0, 0);
+                    if (document.documentElement) document.documentElement.scrollTop = 0;
+                    if (document.body) document.body.scrollTop = 0;
+                }
+            });
+
+            window.addEventListener('pageshow', () => {
+                forceTopIfFresh();
+                setTimeout(forceTopIfFresh, 50);
+                setTimeout(forceTopIfFresh, 250);
+            });
+
+            window.addEventListener('load', () => {
+                forceTopIfFresh();
+                setTimeout(forceTopIfFresh, 100);
+                setTimeout(forceTopIfFresh, 400);
+                setTimeout(forceTopIfFresh, 1000);
+            });
+
+            document.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('#tourvisor-widget-container, .TVModalContainer, [class*="TV"]')) {
+                    savedScrollY = window.scrollY;
+                }
+            }, true);
+
+            document.addEventListener('click', (e) => {
+                const closeBtn = e.target.closest('[class*="TVClose"], [class*="tv-close"], .TVModalClose, [class*="close"]');
+                if (closeBtn && e.target.closest('.TVModalContainer, [class*="TVPopup"], [class*="TVModal"], #tourvisor-widget-container')) {
+                    const restoreY = savedScrollY || window.scrollY;
+                    setTimeout(() => { origScrollTo(0, restoreY); }, 10);
+                    setTimeout(() => { origScrollTo(0, restoreY); }, 120);
+                }
+            }, true);
+
+            window.addEventListener('hashchange', () => {
+                if (!window.location.hash || window.location.hash === '#' || window.location.hash.startsWith('#tv')) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+            });
+
+            if (!window.location.hash) {
+                origScrollTo(0, 0);
+            }
+        })();
+    
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:title" content="Турагентство Withiv в Ижевске — подбор туров онлайн">
@@ -151,8 +271,185 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="/assets/js/tailwind-runtime-config.js"></script>
-    <link rel="stylesheet" href="/assets/site.css">
+    <script>
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand_bg: '#F6F2E9',
+                        brand_dark: '#19392E',
+                        brand_accent: '#C5A059',
+                        brand_sky: '#DCECEF',
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    
+    </script>
+    <style>
+
+        :root {
+            --fs-h1: clamp(1.9rem, 3.6vw + 0.75rem, 3.65rem);
+            --fs-h2: clamp(1.5rem, 2.2vw + 0.65rem, 2.45rem);
+            --fs-h3: clamp(1.125rem, 1vw + 0.7rem, 1.45rem);
+            --fs-lead: clamp(0.95rem, 0.7vw + 0.7rem, 1.2rem);
+            --fs-body: clamp(0.9375rem, 0.25vw + 0.85rem, 1.0625rem);
+            --fs-small: 0.8125rem;
+            --fs-label: 0.6875rem;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-padding-top: 66px;
+            text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%;
+            overflow-x: clip;
+            width: 100%;
+        }
+
+        body {
+            background-color: #F6F2E9;
+            color: #19392E;
+            font-family: 'Manrope', sans-serif;
+            font-size: var(--fs-body);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: clip;
+            width: 100%;
+            overflow-anchor: none;
+        }
+
+        h1, h2, h3, h4 {
+            text-wrap: balance;
+            letter-spacing: -0.02em;
+        }
+
+        .type-h1 { font-size: var(--fs-h1); line-height: 1.08; font-weight: 700; }
+        .type-h2 { font-size: var(--fs-h2); line-height: 1.15; font-weight: 700; }
+        .type-h3 { font-size: var(--fs-h3); line-height: 1.25; font-weight: 700; }
+        .type-lead { font-size: var(--fs-lead); line-height: 1.45; font-weight: 500; }
+        .type-small { font-size: var(--fs-small); line-height: 1.45; }
+        .type-label { font-size: var(--fs-label); line-height: 1.2; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
+        .tabular { font-variant-numeric: tabular-nums; }
+
+        .glass-header {
+            background: rgba(246, 242, 233, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .logo-clean {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .logo-ready {
+            opacity: 1 !important;
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #19392E; border-radius: 3px; }
+        input, select, textarea { font-size: 16px !important; }
+
+        .reviews-scroll, .hide-scrollbar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .reviews-scroll::-webkit-scrollbar, .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+        #tourvisor-widget-container {
+            width: 100%;
+            max-width: 100%;
+            overflow: visible;
+        }
+
+        #tourvisor-widget-container .tv-search-form,
+        #tourvisor-widget-container [class*="tv-moduleid-"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+            font-family: 'Manrope', sans-serif !important;
+        }
+
+        #tourvisor-widget-container .TVSearchResults,
+        #tourvisor-widget-container .TVResultsWrap,
+        #tourvisor-widget-container .TVMainResult {
+            background: #FFFFFF !important;
+            border-radius: 16px !important;
+            padding: 16px !important;
+            margin-top: 16px !important;
+            box-shadow: 0 20px 50px rgba(25, 57, 46, 0.16) !important;
+            overflow-x: auto !important;
+        }
+
+        .hp-trap {
+            position: absolute !important;
+            left: -9999px !important;
+            width: 1px !important;
+            height: 1px !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        @keyframes pulsePin {
+            0%, 100% { transform: scale(1); opacity: 0.45; }
+            50% { transform: scale(1.9); opacity: 0; }
+        }
+        .pin-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pulsePin 2.2s infinite ease-out;
+        }
+
+        #tour-modal, #privacy-modal { transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+        #modal-backdrop { transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 0.35s ease; }
+        #modal-content { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+        .modal-closed #modal-content { transform: translateY(50px) scale(0.97); opacity: 0; }
+        .modal-open #modal-content { transform: translateY(0) scale(1); opacity: 1; }
+    
+
+/* Reviews carousel: show exactly four complete cards at every viewport. */
+#reviews-container > article {
+    flex: 0 0 calc((100% - 60px) / 4) !important;
+    width: calc((100% - 60px) / 4) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+@media (min-width: 768px) {
+    #reviews-container > article {
+        flex-basis: calc((100% - 72px) / 4) !important;
+        width: calc((100% - 72px) / 4) !important;
+    }
+}
+@media (min-width: 1280px) {
+    #reviews-container > article {
+        flex-basis: calc((100% - 48px) / 4) !important;
+        width: calc((100% - 48px) / 4) !important;
+    }
+}
+
+
+/* Travel map: balance the photo area without cropping portrait or landscape uploads. */
+#travel-map .travel-map-main-photo {
+    box-sizing: border-box;
+    padding: clamp(16px, 2.4vw, 28px);
+    object-fit: contain;
+    object-position: center;
+}
+@media (max-width: 1023px) {
+    #travel-map .travel-map-main-photo {
+        padding: 18px;
+    }
+}
+
+    </style>
 </head>
 <body class="font-sans selection:bg-brand_dark selection:text-white flex flex-col min-h-screen">
     <noscript><div><img src="https://mc.yandex.ru/watch/115144360" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -755,13 +1052,1268 @@
     </div>
 
     <!-- Плавный кроссфейд-загрузчик Tourvisor (проявляет форму только после полной отрисовки кнопки поиска) -->
-    <script src="/assets/js/tourvisor-widget.js"></script>
+    <script>
 
-        <script src="/assets/js/core.js"></script>
-    <script src="/assets/js/interface.js"></script>
-    <script src="/assets/js/content.js"></script>
-    <script src="/assets/js/forms.js"></script>
-    <script src="/assets/js/tourvisor-leads.js"></script>
+        (function() {
+            const container = document.getElementById('tourvisor-widget-container');
+            const mod = container && container.querySelector('.tv-moduleid-9982416');
+            const loader = document.getElementById('tv-loader');
+            if (!mod) return;
+
+            let revealed = false;
+            let retried = false;
+
+            function isFormTrulyReady() {
+                const actionEl = mod.querySelector('[class*="SearchButton"], [class*="TVButton"], button, input[type="submit"]');
+                return Boolean(actionEl && mod.offsetHeight > 80);
+            }
+
+            function revealWidget() {
+                if (revealed) return;
+                revealed = true;
+                observer.disconnect();
+                if (container) {
+                    container.classList.remove('min-h-[340px]', 'sm:min-h-[156px]');
+                    container.classList.add('min-h-[96px]');
+                }
+                mod.classList.remove('opacity-0');
+                mod.classList.add('opacity-100');
+                if (loader) {
+                    loader.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => { loader.style.display = 'none'; }, 320);
+                }
+            }
+
+            const observer = new MutationObserver(() => {
+                if (isFormTrulyReady()) {
+                    requestAnimationFrame(() => setTimeout(revealWidget, 140));
+                }
+            });
+            observer.observe(mod, { childList: true, subtree: true });
+
+            function injectScript(bustCache) {
+                const s = document.createElement('script');
+                s.type = 'text/javascript';
+                s.async = true;
+                s.src = 'https://tourvisor.ru/module/init.js' + (bustCache ? '?r=' + Date.now() : '');
+                document.body.appendChild(s);
+            }
+
+            injectScript(false);
+
+            setTimeout(() => {
+                if (revealed || retried) return;
+                if (mod.children.length > 0) {
+                    revealWidget();
+                    return;
+                }
+                retried = true;
+                injectScript(true);
+
+                setTimeout(() => {
+                    if (revealed) return;
+                    if (mod.children.length > 0) {
+                        revealWidget();
+                        return;
+                    }
+                    observer.disconnect();
+                    if (container) {
+                        container.classList.remove('min-h-[340px]', 'sm:min-h-[156px]');
+                        container.classList.add('min-h-[120px]');
+                    }
+                    if (loader) {
+                        loader.innerHTML = `
+                            <div class="text-center py-2 px-3">
+                                <p class="text-xs text-brand_dark/75 mb-2.5">Модуль онлайн-поиска временно не ответил (возможно, мешает VPN или блокировщик рекламы).</p>
+                                <div class="flex flex-wrap justify-center gap-2">
+                                    <button type="button" onclick="location.reload()" class="px-4 py-2 rounded-xl border border-brand_dark/20 text-xs font-bold text-brand_dark hover:bg-brand_bg transition-colors">Обновить страницу</button>
+                                    <a href="#request-section" class="nav-scroll px-4 py-2 rounded-xl bg-brand_accent text-white text-xs font-bold hover:bg-brand_dark transition-colors">Подобрать тур через эксперта →</a>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }, 5000);
+            }, 6000);
+        })();
+    
+    </script>
+
+    <script>
+
+        const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec';
+        const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop';
+        let globalTours = [];
+
+        // Плавная навигация по якорным ссылкам с разрешением скролла
+        document.querySelectorAll('a.nav-scroll').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#') && href.length > 1) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        window.__withivAllowScroll(1200);
+                        const top = target.getBoundingClientRect().top + window.scrollY - 64;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Перевод logo.jpg в чистый прозрачный PNG без белого фона (изумруд визитки #19392E)
+        (function() {
+            function keyOutLogoBackground(img) {
+                if (!img || !img.naturalWidth || img.dataset.keyed === '1') return;
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.naturalWidth;
+                    canvas.height = img.naturalHeight;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const d = imgData.data;
+
+                    for (let i = 0; i < d.length; i += 4) {
+                        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        if (lum >= 242) {
+                            d[i + 3] = 0;
+                        } else {
+                            const alpha = Math.min(255, Math.round(((242 - lum) / 185) * 255));
+                            d[i] = 25;
+                            d[i + 1] = 57;
+                            d[i + 2] = 46;
+                            d[i + 3] = alpha;
+                        }
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+                    const cleanUrl = canvas.toDataURL('image/png');
+                    document.querySelectorAll('.withiv-logo').forEach(el => {
+                        el.dataset.keyed = '1';
+                        el.src = cleanUrl;
+                        el.classList.add('logo-ready');
+                    });
+                } catch (e) {
+                    document.querySelectorAll('.withiv-logo').forEach(el => el.classList.add('logo-ready'));
+                }
+            }
+
+            const firstLogo = document.querySelector('.withiv-logo');
+            if (firstLogo) {
+                if (firstLogo.complete && firstLogo.naturalWidth > 0) {
+                    keyOutLogoBackground(firstLogo);
+                } else {
+                    firstLogo.addEventListener('load', () => keyOutLogoBackground(firstLogo));
+                }
+            }
+        })();
+
+        // Сохранение исходных пропорций без обрезки текста и лиц
+        function optimizeCloudinaryUrl(url, width = 900) {
+            if (!url || !String(url).startsWith('http')) return FALLBACK_IMAGE;
+            if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
+                return url.replace(/\/upload\/(?:[^/]+\/)?/, `/upload/c_limit,f_auto,q_auto,w_${width}/`);
+            }
+            return url;
+        }
+
+        const COUNTRY_COORDS_FALLBACK = {
+            'абхазия': [608, 138],
+            'австралия': [868, 332],
+            'австрия': [536, 124],
+            'азербайджан': [626, 138],
+            'албания': [554, 138],
+            'армения': [618, 140],
+            'бахрейн': [638, 174],
+            'белоруссия': [562, 104],
+            'болгария': [568, 134],
+            'бразилия': [356, 278],
+            'великобритания': [488, 110],
+            'венгрия': [548, 122],
+            'вьетнам': [802, 222],
+            'германия': [522, 112],
+            'греция и крит': [566, 144],
+            'греция': [566, 144],
+            'грузия': [614, 136],
+            'доминикана': [298, 192],
+            'египет': [584, 184],
+            'израиль': [594, 164],
+            'индия': [718, 196],
+            'индонезия': [820, 273],
+            'испания': [484, 146],
+            'испания, барселона': [496, 140],
+            'испания, тенерифе': [454, 171],
+            'италия': [532, 136],
+            'казахстан': [678, 116],
+            'катар': [644, 178],
+            'кипр': [590, 156],
+            'китай': [825, 162],
+            'китай, хайнань': [808, 198],
+            'китай, шанхай': [842, 166],
+            'корея': [874, 146],
+            'куба': [279, 189],
+            'маврикий': [656, 296],
+            'малайзия': [788, 238],
+            'мальдивы': [704, 238],
+            'марокко': [476, 164],
+            'мексика': [254, 192],
+            'оаэ': [658, 183],
+            'оман': [656, 192],
+            'португалия': [472, 144],
+            'россия': [650, 92],
+            'россия, алтай': [736, 108],
+            'россия, байкал': [794, 104],
+            'россия, дагестан': [620, 132],
+            'россия, камчатка': [941, 100],
+            'россия, крым': [584, 132],
+            'россия, сахалин': [896, 119],
+            'россия, сочи': [604, 134],
+            'россия, эльбрус': [612, 134],
+            'сейшелы': [654, 254],
+            'сербия': [554, 130],
+            'сингапур': [788, 246],
+            'сша': [198, 142],
+            'таиланд': [785, 222],
+            'танзания': [596, 262],
+            'тунис': [524, 160],
+            'турция': [598, 146],
+            'турция, анталия': [585, 138],
+            'турция, стамбул': [580, 138],
+            'узбекистан': [674, 136],
+            'филиппины': [840, 218],
+            'франция': [502, 126],
+            'хорватия': [542, 128],
+            'черногория': [550, 134],
+            'чехия': [534, 118],
+            'швейцария': [518, 124],
+            'шри-ланка': [728, 230],
+            'япония': [888, 146]
+        };
+
+        function resolveCoords(rawCoords, countryName) {
+            const str = String(rawCoords || '').trim();
+            if (str.includes(';')) {
+                const parts = str.split(';').map(Number).filter(n => !isNaN(n) && n > 0);
+                if (parts.length >= 2 && parts[0] <= 1000 && parts[1] <= 470) {
+                    return [parts[0], parts[1]];
+                }
+            }
+            const nameKey = String(countryName || '').trim().toLowerCase();
+            if (COUNTRY_COORDS_FALLBACK[nameKey]) {
+                return COUNTRY_COORDS_FALLBACK[nameKey];
+            }
+            const partsFallback = str.split(/[,\s]+/).map(Number).filter(n => !isNaN(n) && n > 0);
+            if (partsFallback.length >= 2 && partsFallback[0] <= 1000 && partsFallback[1] <= 470) {
+                return [partsFallback[0], partsFallback[1]];
+            }
+            const baseKey = nameKey.split(',')[0].trim();
+            if (COUNTRY_COORDS_FALLBACK[baseKey]) {
+                return COUNTRY_COORDS_FALLBACK[baseKey];
+            }
+            return [560, 140];
+        }
+
+        let expertDestinations = [
+            { flag: '🇸🇬', name: 'Сингапур', tag: 'Город будущего', x: 788, y: 246, cost: '', impression: 'Побывала на панорамной площадке с видом на Marina Bay Sands и в футуристическом саду светящихся деревьев', image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇮🇩', name: 'Индонезия', tag: 'Джунгли и водопады', x: 820, y: 273, cost: '', impression: 'Испытала адреналин на качелях над джунглями, побывала у водопадов Бали и сплавлялась по горной реке', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇰🇷', name: 'Корея', tag: 'Традиции и мегаполисы', x: 874, y: 146, cost: '', impression: 'Открыла для себя Южную Корею — от древних буддийских храмов до динамичных современных кварталов', image: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇳', name: 'Китай, Шанхай', tag: 'Огни мегаполиса', x: 842, y: 166, cost: '', impression: 'Вечерняя прогулка по набережной Вайтань с видом на футуристические небоскрёбы Пудуна и телебашню «Жемчужина Востока»', image: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇳', name: 'Китай, Хайнань', tag: 'Тропический остров', x: 808, y: 198, cost: '', impression: 'Прогулка по стеклянным мостам над тропическими джунглями и пляжный отдых на острове Хайнань', image: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇹🇷', name: 'Турция', tag: 'Бухты и всё включено', x: 598, y: 146, cost: '', impression: 'Лично проверяла живописные бухты с яхтами и отели разных категорий — от семейных курортов до премиального отдыха', image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇹🇷', name: 'Турция, Стамбул', tag: 'Город двух континентов', x: 580, y: 138, cost: '', impression: 'Атмосферные улочки у Галатской башни, восточные базары и прогулки вдоль Босфора', image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇲🇻', name: 'Мальдивы', tag: 'Океан и релакс', x: 704, y: 238, cost: '', impression: 'Плавала с гигантскими скатами-мантами и отдыхала на уединённых виллах среди тропической зелени', image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇵🇭', name: 'Филиппины', tag: 'Дикая природа', x: 840, y: 218, cost: '', impression: 'Плавала с китовыми акулами и прошла каньонинг по бирюзовым горным рекам', image: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇧🇾', name: 'Белоруссия', tag: 'Масштаб и природа', x: 562, y: 104, cost: '', impression: 'Увидела легендарные карьерные самосвалы БЕЛАЗ вживую, ухоженную природу и оздоровительные курорты', image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇧🇭', name: 'Бахрейн', tag: 'Островной Восток', x: 638, y: 174, cost: '', impression: 'Исследовала древнюю крепость Калат-аль-Бахрейн и уютные курорты Персидского залива', image: 'https://images.unsplash.com/photo-1548574505-5e239809ee19?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇶🇦', name: 'Катар', tag: 'Восточный колорит', x: 644, y: 178, cost: '', impression: 'Знакомство с традициями соколиной охоты, стильными отелями Дохи и чистым заливом', image: 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇦🇪', name: 'ОАЭ', tag: 'Архитектура будущего', x: 658, y: 183, cost: '', impression: 'Поднялась на Бурдж-Халифу — самый высокий небоскрёб мира, и лично знаю городские и пляжные отели ОАЭ', image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇹🇭', name: 'Таиланд', tag: 'Тропики и джунгли', x: 785, y: 222, cost: '', impression: 'Сплав на бамбуковом плоту по лесной реке и подбор лучших пляжных островов Таиланда', image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇺', name: 'Куба', tag: 'Ритмы Карибов', x: 279, y: 189, cost: '', impression: 'Прогулки по колониальной Гаване, живая музыка и танцы с местными жителями', image: 'https://images.unsplash.com/photo-1500759285222-a95626b934cb?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇲🇽', name: 'Мексика', tag: 'История и океан', x: 254, y: 192, cost: '', impression: 'Прикоснулась к истории цивилизации майя в Чичен-Ице — одном из семи новых чудес света', image: 'https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇷🇺', name: 'Россия, Камчатка', tag: 'Край вулканов', x: 941, y: 100, cost: '', impression: 'Побывала у легендарной стелы «Здесь начинается Россия» и наблюдала за медведями в дикой природе', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇷🇺', name: 'Россия, Сахалин', tag: 'Дальний Восток', x: 896, y: 119, cost: '', impression: 'Свежайшие морепродукты на берегу Тихого океана и старинные японские железнодорожные мосты', image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇷🇺', name: 'Россия, Эльбрус', tag: 'Высота и горы', x: 612, y: 134, cost: '', impression: 'Подъём на канатной дороге к заснеженным склонам Эльбруса и панорамы Главного Кавказского хребта', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇷🇺', name: 'Россия, Дагестан', tag: 'Каспий и горы', x: 620, y: 132, cost: '', impression: 'Увидела легендарный экраноплан «Лунь» на берегу Каспийского моря, Сулакский каньон и древний Дербент', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇷🇺', name: 'Россия, Крым', tag: 'Чёрное море', x: 584, y: 132, cost: '', impression: 'Набережная Севастополя, Памятник затопленным кораблям и живописные бухты крымского побережья', image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇾', name: 'Кипр', tag: 'Пляжи и история', x: 590, y: 156, cost: '', impression: 'Живописное побережье, античные легенды и комфортные семейные курорты Средиземноморья', image: 'https://images.unsplash.com/photo-1580541631950-7282082b533a?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇪🇬', name: 'Египет', tag: 'Пирамиды и Красное море', x: 584, y: 184, cost: '', impression: 'Величественные пирамиды Гизы и лучшие отели Красного моря с живыми коралловыми рифами', image: 'https://images.unsplash.com/photo-1539768942893-daf53e448371?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇨🇿', name: 'Чехия', tag: 'Европейская классика', x: 534, y: 118, cost: '', impression: 'Атмосферные площади Праги, современное искусство и неспешные прогулки по историческому центру', image: 'https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇪🇸', name: 'Испания, Тенерифе', tag: 'Вулканы и Атлантика', x: 454, y: 171, cost: '', impression: 'Хвойные леса на склонах вулкана Тейде, океанские пляжи и мягкий климат Канарских островов', image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇪🇸', name: 'Испания, Барселона', tag: 'Архитектура Гауди', x: 496, y: 140, cost: '', impression: 'Величественный собор Саграда Фамилия, солнечные бульвары и средиземноморский ритм Барселоны', image: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇦🇿', name: 'Азербайджан', tag: 'Огни Баку', x: 626, y: 138, cost: '', impression: 'Футуристические Пламенные башни, колоритный Старый город Ичери-Шехер и кавказское гостеприимство', image: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?q=80&w=1000&auto=format&fit=crop' },
+            { flag: '🇬🇷', name: 'Греция и Крит', tag: 'Гастрономия и острова', x: 566, y: 144, cost: '', impression: 'Открывала страну через её гастрономические традиции и островной отдых', image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1000&auto=format&fit=crop' }
+        ];
+
+        let activeDestIndex = 0;
+
+        function groupAndDedupeCountries(list) {
+            const uniqueByName = new Map();
+            list.forEach(item => {
+                const key = String(item.name || '').trim().toLowerCase();
+                if (!key) return;
+                const existing = uniqueByName.get(key);
+                if (!existing) {
+                    uniqueByName.set(key, item);
+                } else {
+                    const existingPersonal = String(existing.image || '').includes('cloudinary.com');
+                    const currentPersonal = String(item.image || '').includes('cloudinary.com');
+                    if (currentPersonal && !existingPersonal) {
+                        uniqueByName.set(key, item);
+                    }
+                }
+            });
+
+            const groups = new Map();
+            Array.from(uniqueByName.values()).forEach(item => {
+                const base = String(item.name || '').split(',')[0].trim().toLowerCase();
+                if (!groups.has(base)) groups.set(base, []);
+                groups.get(base).push(item);
+            });
+            return Array.from(groups.values()).flat();
+        }
+
+        function mapSheetCountriesToState(rows) {
+            if (!Array.isArray(rows) || rows.length === 0) return null;
+            const mapped = rows.map(r => {
+                const name = String(r['Страна'] || 'Направление').trim();
+                const [x, y] = resolveCoords(r['Координаты'], name);
+                return {
+                    flag: String(r['Флаг'] || '🌍').trim(),
+                    name,
+                    tag: String(r['Тег'] || 'Личный маршрут').trim(),
+                    impression: String(r['Впечатление'] || '').trim(),
+                    cost: String(r['Стоимость'] || '').trim(),
+                    image: String(r['Фото'] || FALLBACK_IMAGE).trim(),
+                    x,
+                    y
+                };
+            });
+            return groupAndDedupeCountries(mapped);
+        }
+
+        function formatFlag(flagStr, sizeClass = 'w-4 h-3') {
+            const str = String(flagStr || '').trim();
+            const cps = Array.from(str).map(ch => ch.codePointAt(0));
+            if (cps.length === 2 && cps.every(cp => cp >= 0x1F1E6 && cp <= 0x1F1FF)) {
+                const code = cps.map(cp => String.fromCharCode(cp - 0x1F1E6 + 97)).join('');
+                return `<img src="https://flagcdn.com/${code}.svg" alt="${str}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${str}'))" class="inline-block ${sizeClass} object-cover rounded-[2px] shadow-2xs shrink-0">`;
+            }
+            return str;
+        }
+
+        function renderTravelMap() {
+            const pinsLayer = document.getElementById('map-pins-layer');
+            const chipsContainer = document.getElementById('map-chips-container');
+            if (!pinsLayer || !chipsContainer || !expertDestinations.length) return;
+
+            if (activeDestIndex >= expertDestinations.length) activeDestIndex = 0;
+
+            pinsLayer.innerHTML = expertDestinations.map((d, idx) => {
+                const isActive = idx === activeDestIndex;
+                return `
+                    <g class="cursor-pointer" onclick="selectDestination(${idx})">
+                        <circle cx="${d.x}" cy="${d.y}" r="16" fill="transparent"></circle>
+                        ${isActive ? `<circle cx="${d.x}" cy="${d.y}" r="13" fill="#C5A059" class="pin-pulse"></circle>` : ''}
+                        <circle cx="${d.x}" cy="${d.y}" r="${isActive ? 7.5 : 5}"
+                                fill="${isActive ? '#19392E' : '#C5A059'}"
+                                stroke="#FFFFFF" stroke-width="2"></circle>
+                    </g>
+                `;
+            }).join('');
+
+            // Build destination chips only when the data changes. Replacing innerHTML
+            // on every selection recreates all flag images and can make the wrapped
+            // chip rows visibly flicker/reflow on mobile.
+            if (chipsContainer.children.length !== expertDestinations.length) {
+                chipsContainer.innerHTML = expertDestinations.map((d, idx) => `
+                    <button type="button" data-destination-index="${idx}"
+                        onclick="selectDestination(${idx})"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
+                        ${formatFlag(d.flag, 'w-4 h-3')}<span>${String(d.name).replace(/</g, '&lt;')}</span>
+                    </button>
+                `).join('');
+            }
+
+            Array.from(chipsContainer.children).forEach((button, idx) => {
+                const isActive = idx === activeDestIndex;
+                button.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                    isActive
+                        ? 'bg-brand_dark text-white shadow-sm'
+                        : 'bg-brand_bg/75 text-brand_dark/80 hover:bg-brand_sky/60'
+                }`;
+                button.setAttribute('aria-pressed', String(isActive));
+            });
+
+            const current = expertDestinations[activeDestIndex];
+            const smartImg = optimizeCloudinaryUrl(current.image, 900);
+            const photoEl = document.getElementById('exp-photo');
+            const bgEl = document.getElementById('exp-photo-bg');
+            if (photoEl) {
+                photoEl.src = smartImg;
+                photoEl.onerror = function() { this.onerror = null; this.src = FALLBACK_IMAGE; };
+            }
+            if (bgEl) {
+                bgEl.src = smartImg;
+                bgEl.onerror = function() { this.onerror = null; this.src = FALLBACK_IMAGE; };
+            }
+
+            document.getElementById('exp-tag').innerText = current.tag;
+            const titleEl = document.getElementById('exp-title');
+            titleEl.className = 'type-h3 text-brand_dark flex items-center gap-2';
+            titleEl.innerHTML = `${formatFlag(current.flag, 'w-6 h-4')}<span>${String(current.name).replace(/</g, '&lt;')}</span>`;
+            document.getElementById('exp-counter').innerText = `${activeDestIndex + 1} / ${expertDestinations.length}`;
+            document.getElementById('exp-impression').innerText = `«${current.impression}»`;
+
+            const costBadge = document.getElementById('exp-cost-badge');
+            if (costBadge) {
+                if (current.cost) {
+                    costBadge.innerText = `Бюджет: ${current.cost}`;
+                    costBadge.style.display = 'inline-flex';
+                    costBadge.classList.remove('hidden');
+                } else {
+                    costBadge.style.display = 'none';
+                    costBadge.classList.add('hidden');
+                }
+            }
+        }
+
+        async function loadCountries() {
+            const cached = localStorage.getItem('withiv_cache_countries');
+            if (cached) {
+                try {
+                    const parsed = mapSheetCountriesToState(JSON.parse(cached));
+                    if (parsed) {
+                        expertDestinations = parsed;
+                        renderTravelMap();
+                    }
+                } catch (e) {}
+            }
+
+            try {
+                const data = await fetchWithRetry(`${GAS_API_URL}?action=countries`, 2, 2000);
+                if (Array.isArray(data) && data.length > 0) {
+                    const freshStr = JSON.stringify(data);
+                    if (freshStr !== cached) {
+                        localStorage.setItem('withiv_cache_countries', freshStr);
+                        const mapped = mapSheetCountriesToState(data);
+                        if (mapped) {
+                            expertDestinations = mapped;
+                            renderTravelMap();
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+
+        window.selectDestination = function(idx) {
+            activeDestIndex = idx;
+            renderTravelMap();
+        };
+
+        window.stepDestination = function(delta) {
+            activeDestIndex = (activeDestIndex + delta + expertDestinations.length) % expertDestinations.length;
+            renderTravelMap();
+        };
+
+        window.requestSelectedDestination = function() {
+            const current = expertDestinations[activeDestIndex];
+            const notesEl = document.getElementById('req-notes');
+            const sectionEl = document.getElementById('request-section');
+            if (notesEl) {
+                notesEl.value = `Интересует направление: ${current.name}. Подскажите, пожалуйста, актуальные варианты.`;
+            }
+            if (sectionEl) {
+                window.__withivAllowScroll(1200);
+                const top = sectionEl.getBoundingClientRect().top + window.scrollY - 64;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        };
+
+    </script>
+
+    <script>
+        // Cookie banner
+        (function() {
+            if (!localStorage.getItem('withiv_cookies_ok')) {
+                const cb = document.getElementById('cookie-banner');
+                if (cb) {
+                    cb.style.display = 'flex';
+                    cb.classList.remove('hidden');
+                    cb.classList.add('flex');
+                }
+            }
+        })();
+        window.acceptCookies = function() {
+            localStorage.setItem('withiv_cookies_ok', '1');
+            const cb = document.getElementById('cookie-banner');
+            if (cb) {
+                cb.style.display = 'none';
+                cb.classList.add('hidden');
+                cb.classList.remove('flex');
+            }
+        };
+
+        try {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.style.display === 'none' || mobileMenu.classList.contains('hidden');
+                mobileMenu.style.display = isHidden ? 'flex' : 'none';
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                mobileMenu.classList.toggle('flex', isHidden);
+                menuIcon.style.display = isHidden ? 'none' : 'block';
+                closeIcon.style.display = isHidden ? 'block' : 'none';
+                menuIcon.classList.toggle('hidden', isHidden);
+                closeIcon.classList.toggle('hidden', !isHidden);
+                document.body.style.overflow = isHidden ? 'hidden' : '';
+            }
+
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', toggleMenu);
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (mobileMenu.style.display !== 'none') toggleMenu();
+                    });
+                });
+            }
+        } catch (e) {}
+
+        window.scrollReviews = function(offset) {
+            const container = document.getElementById('reviews-container');
+            if (container) {
+                const card = container.querySelector('article');
+                const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
+                const cardStep = card ? card.getBoundingClientRect().width + gap : Math.abs(offset);
+                const cardsPerPage = 4;
+                container.scrollBy({ left: Math.sign(offset) * cardStep * cardsPerPage, behavior: 'smooth' });
+            }
+        };
+
+        window.openPrivacy = function() {
+            const el = document.getElementById('privacy-modal');
+            if (!el) return;
+            el.style.display = 'flex';
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closePrivacy = function() {
+            const el = document.getElementById('privacy-modal');
+            if (!el) return;
+            el.style.display = 'none';
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            const tourModal = document.getElementById('tour-modal');
+            if (!tourModal || tourModal.style.display === 'none') {
+                document.body.style.overflow = '';
+            }
+        };
+
+        async function fetchWithRetry(url, maxRetries = 3, delay = 3000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+                    const cacheBusterUrl = new URL(url);
+                    cacheBusterUrl.searchParams.append('_t', new Date().getTime());
+
+                    const response = await fetch(cacheBusterUrl.toString(), {
+                        signal: controller.signal
+                    });
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    return await response.json();
+                } catch (e) {
+                    if (i === maxRetries - 1) throw e;
+                    const loadingText = document.getElementById('loading-text');
+                    if (loadingText) {
+                        loadingText.innerText = `Подключение к базе предложений (${i + 1}/${maxRetries})...`;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        function renderFilters(tours) {
+            try {
+                const tabsContainer = document.getElementById('filter-tabs');
+                if (!tabsContainer) return;
+
+                if (!Array.isArray(tours) || tours.length === 0) {
+                    tabsContainer.innerHTML = '';
+                    return;
+                }
+
+                const locationsRaw = tours
+                    .filter(t => t && typeof t === 'object' && t['Локация'])
+                    .map(t => String(t['Локация']).split(',')[0].trim())
+                    .filter(Boolean);
+
+                const uniqueLocations = [...new Set(locationsRaw)];
+                if (uniqueLocations.length < 2) {
+                    tabsContainer.innerHTML = '';
+                    return;
+                }
+
+                let html = `<button data-filter="all" class="filter-btn px-4 py-2 bg-brand_dark text-white type-small font-semibold rounded-full whitespace-nowrap transition-colors">Все направления</button>`;
+                uniqueLocations.forEach(loc => {
+                    html += `<button data-filter="${loc}" class="filter-btn px-4 py-2 border border-brand_dark/20 text-brand_dark type-small font-semibold rounded-full hover:border-brand_dark transition-colors whitespace-nowrap">${loc}</button>`;
+                });
+                tabsContainer.innerHTML = html;
+
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.filter-btn').forEach(b => {
+                            b.classList.remove('bg-brand_dark', 'text-white');
+                            b.classList.add('border', 'border-brand_dark/20', 'text-brand_dark');
+                        });
+                        e.target.classList.add('bg-brand_dark', 'text-white');
+                        e.target.classList.remove('border', 'border-brand_dark/20', 'text-brand_dark');
+
+                        const filter = e.target.dataset.filter;
+                        if (filter === 'all') {
+                            renderTours(globalTours);
+                        } else {
+                            const filtered = globalTours.filter(t => t && String(t['Локация'] || '').includes(filter));
+                            renderTours(filtered);
+                        }
+                    });
+                });
+            } catch (e) {}
+        }
+
+        function renderTours(list) {
+            const grid = document.getElementById('tours-grid');
+            if (!grid) return;
+
+            if (!Array.isArray(list) || list.length === 0) {
+                grid.innerHTML = '<div class="col-span-full py-12 text-center font-medium text-brand_dark/60 type-small">В данный момент по этому направлению нет предложений.</div>';
+                return;
+            }
+
+            try {
+                grid.innerHTML = list.map((tour) => {
+                    if (!tour || typeof tour !== 'object') return '';
+
+                    const realIdx = globalTours.indexOf(tour);
+                    const title = tour['Название'] ? String(tour['Название']).replace(/</g, "&lt;") : 'Предложение под запрос';
+                    const location = tour['Локация'] ? String(tour['Локация']).replace(/</g, "&lt;") : 'Направление';
+                    const price = tour['Цена'] ? String(tour['Цена']).replace(/</g, "&lt;") : 'По запросу';
+                    const details = tour['Детали'] ? String(tour['Детали']).replace(/</g, "&lt;") : '';
+                    const imgUrl = optimizeCloudinaryUrl(tour['Фото'], 800);
+
+                    return `
+                        <article onclick="openModal(${realIdx})" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand_dark/8 overflow-hidden flex flex-col">
+                            <div class="w-full aspect-[4/3] overflow-hidden relative bg-brand_bg/50">
+                                <img src="${imgUrl}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between bg-white border-t border-brand_dark/5">
+                                <div>
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-brand_accent mb-1.5">${location}</span>
+                                    <h3 class="type-h3 mb-2 group-hover:text-brand_accent transition-colors line-clamp-2">${title}</h3>
+                                    <p class="type-small text-brand_dark/60 mb-4 line-clamp-1 min-h-[1.25rem]">${details || '&nbsp;'}</p>
+                                </div>
+                                <div class="flex justify-between items-center border-t border-brand_dark/10 pt-4 mt-auto">
+                                    <span class="font-bold text-brand_dark tabular">${price}</span>
+                                    <span class="type-small font-bold text-brand_accent flex items-center gap-1">Подробнее <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            } catch (e) {
+                grid.innerHTML = '<div class="col-span-full py-12 text-center text-red-600 type-small">Произошла ошибка при отображении предложений.</div>';
+            }
+        }
+
+        window.openReviewModal = function(button) {
+            const card = button.closest("article");
+            if (!card) return;
+            const modal = document.getElementById("review-modal");
+            if (!modal) return;
+            document.getElementById("review-modal-name").textContent = card.dataset.reviewName || "Отзыв туриста";
+            document.getElementById("review-modal-date").textContent = card.dataset.reviewDate || "";
+            document.getElementById("review-modal-country").textContent = card.dataset.reviewCountry || "";
+            document.getElementById("review-modal-text").textContent = card.dataset.reviewText || "";
+            modal.classList.remove("hidden"); modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        };
+        window.closeReviewModal = function() {
+            const modal = document.getElementById("review-modal");
+            if (!modal) return;
+            modal.classList.add("hidden"); modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        };
+        document.addEventListener("keydown", event => { if (event.key === "Escape") window.closeReviewModal(); });
+        function renderReviewsHtml(reviews) {
+            const container = document.getElementById('reviews-container');
+            if (!container) return;
+
+            container.classList.remove('items-start');
+
+            if (!Array.isArray(reviews) || reviews.length === 0) {
+                container.innerHTML = '<div class="w-full text-center py-12 text-brand_dark/50 type-small">Отзывы скоро появятся...</div>';
+                return;
+            }
+
+            const getVal = (obj, keys) => {
+                for (const k of keys) {
+                    if (obj[k] !== undefined && String(obj[k]).trim() !== '') return String(obj[k]).trim();
+                }
+                const normMap = {};
+                Object.keys(obj).forEach(ok => { normMap[ok.trim().toLowerCase()] = obj[ok]; });
+                for (const k of keys) {
+                    const v = normMap[k.toLowerCase()];
+                    if (v !== undefined && String(v).trim() !== '') return String(v).trim();
+                }
+                return '';
+            };
+
+            const orderedReviews = [...reviews].reverse();
+
+            container.innerHTML = orderedReviews.map(r => {
+                const text = getVal(r, ['Текст', 'Отзыв', 'Комментарий', 'text']).replace(/</g, "&lt;");
+                const name = (getVal(r, ['Имя', 'Клиент', 'Автор', 'name']) || 'Гость').replace(/</g, "&lt;");
+                const countryRaw = getVal(r, ['Страна', 'Локация', 'Куда летали', 'Направление', 'Тур', 'country', 'location']).replace(/</g, "&lt;");
+                const country = countryRaw ? countryRaw.charAt(0).toUpperCase() + countryRaw.slice(1) : '';
+                const reviewDate = getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']).replace(/</g, "&lt;");
+                const isLong = text.length > 280;
+
+                return `
+                <article data-review-text="${text.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-name="${name.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-country="${country.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-date="${reviewDate.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" class="w-full max-w-none min-w-0 min-h-[430px] h-full flex-[0_0_calc((100%_-_60px)_/_4)] md:flex-[0_0_calc((100%_-_72px)_/_4)] xl:flex-[0_0_calc((100%_-_48px)_/_4)] snap-start bg-brand_bg/65 border border-brand_dark/8 p-2 sm:p-3 lg:p-5 rounded-2xl flex flex-col box-border">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-1 text-brand_accent">
+                            ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
+                        </div>
+                        ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
+                    </div>
+                    <p class="min-w-0 break-words [overflow-wrap:anywhere] text-brand_dark/85 text-sm sm:text-[15px] leading-relaxed italic ${isLong ? 'line-clamp-6 mb-3' : 'mb-6'}">«${text}»</p>
+                    ${isLong ? `<button type="button" onclick="openReviewModal(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью →</button>` : ''}
+                    <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
+                        <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
+                        ${country ? `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-brand_dark/10 text-xs font-semibold text-brand_dark shrink-0">
+                            <svg class="w-3.5 h-3.5 text-brand_accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            ${country}
+                        </span>` : ''}
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+    </script>
+
+    <script>
+        async function loadTours() {
+            const grid = document.getElementById('tours-grid');
+            if (!grid) return;
+
+            const cached = localStorage.getItem('withiv_cache_tours');
+            if (cached) {
+                try {
+                    globalTours = JSON.parse(cached);
+                    renderFilters(globalTours);
+                    renderTours(globalTours);
+                } catch (e) {}
+            }
+
+            try {
+                const data = await fetchWithRetry(`${GAS_API_URL}?action=tours&site=1`);
+                const fresh = Array.isArray(data) ? data : [];
+                const freshStr = JSON.stringify(fresh);
+                if (freshStr !== cached) {
+                    localStorage.setItem('withiv_cache_tours', freshStr);
+                    globalTours = fresh;
+                    renderFilters(globalTours);
+                    renderTours(globalTours);
+                }
+            } catch (err) {
+                if (!cached) {
+                    grid.innerHTML = '<div class="col-span-full py-12 text-center font-medium text-brand_dark/60 bg-white border border-brand_dark/10 rounded-2xl p-6 type-small">Временно не удалось загрузить предложения.</div>';
+                }
+            }
+        }
+
+        async function loadReviews() {
+            const container = document.getElementById('reviews-container');
+            if (!container) return;
+
+            const cached = localStorage.getItem('withiv_cache_reviews');
+            if (cached) {
+                try { renderReviewsHtml(JSON.parse(cached)); } catch (e) {}
+            }
+
+            try {
+                const reviews = await fetchWithRetry(`${GAS_API_URL}?action=reviews`, 2, 2000);
+                const fresh = Array.isArray(reviews) ? reviews : [];
+                const freshStr = JSON.stringify(fresh);
+                if (freshStr !== cached) {
+                    localStorage.setItem('withiv_cache_reviews', freshStr);
+                    renderReviewsHtml(fresh);
+                }
+            } catch (err) {
+                if (!cached) {
+                    container.innerHTML = '<div class="w-full text-center py-10 text-brand_dark/50 type-small">Временно не удалось загрузить отзывы</div>';
+                }
+            }
+        }
+
+        const modal = document.getElementById('tour-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        let modalSavedScrollY = 0;
+
+        window.openModal = function(idx) {
+            try {
+                const t = globalTours[idx];
+                if (!t || !modal || !modalBackdrop) return;
+                modalSavedScrollY = window.scrollY;
+
+                const fullImg = optimizeCloudinaryUrl(t['Фото'], 1200);
+                const imgEl = document.getElementById('modal-img');
+                const bgEl = document.getElementById('modal-img-bg');
+                imgEl.src = fullImg;
+                imgEl.onerror = function() { this.onerror=null; this.src=FALLBACK_IMAGE; };
+                if (bgEl) {
+                    bgEl.src = fullImg;
+                    bgEl.onerror = function() { this.onerror=null; this.src=FALLBACK_IMAGE; };
+                }
+
+                document.getElementById('modal-title-desktop').innerText = t['Название'] || 'Предложение';
+                document.getElementById('modal-title-mobile').innerText = t['Название'] || 'Предложение';
+                document.getElementById('modal-location').querySelector('span').innerText = t['Локация'] || '';
+                document.getElementById('modal-location-mobile').innerText = t['Локация'] || '';
+
+                const detailsBadge = document.getElementById('modal-details-badge');
+                const descEl = document.getElementById('modal-desc');
+
+                if (t['Описание'] && t['Детали']) {
+                    detailsBadge.innerText = t['Детали'];
+                    detailsBadge.style.display = 'block';
+                    detailsBadge.classList.remove('hidden');
+                    descEl.innerText = String(t['Описание']);
+                } else {
+                    detailsBadge.style.display = 'none';
+                    detailsBadge.classList.add('hidden');
+                    descEl.innerText = String(t['Описание'] || t['Детали'] || 'Подробную программу тура уточняйте у менеджера');
+                }
+
+                document.getElementById('modal-price').innerText = t['Цена'] || 'По запросу';
+                document.getElementById('modal-tour-name').value = t['Название'] || 'Без названия';
+                document.getElementById('modal-tour-loc').value = t['Локация'] || '';
+
+                modal.style.display = 'flex';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+
+                requestAnimationFrame(() => {
+                    modalBackdrop.classList.remove('opacity-0');
+                    modal.classList.remove('modal-closed');
+                    modal.classList.add('modal-open');
+                });
+            } catch (e) {}
+        };
+
+        window.closeModal = function() {
+            if (!modal || !modalBackdrop) return;
+            modalBackdrop.classList.add('opacity-0');
+            modal.classList.remove('modal-open');
+            modal.classList.add('modal-closed');
+
+            setTimeout(() => {
+                modal.style.display = 'none';
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+                window.__withivAllowScroll(300);
+                window.scrollTo(0, modalSavedScrollY);
+            }, 350);
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const privacyEl = document.getElementById('privacy-modal');
+                if (privacyEl && privacyEl.style.display !== 'none') {
+                    window.closePrivacy();
+                } else if (modal && modal.style.display !== 'none') {
+                    window.closeModal();
+                }
+            }
+        });
+
+    </script>
+
+    <script>
+        function isValidContact(val) {
+            const str = String(val || '').trim();
+            const digits = str.replace(/\D/g, '');
+            const isPhone = digits.length >= 10 && digits.length <= 15;
+            const isTg = /^@[a-zA-Z0-9_]{4,32}$/.test(str) || /(?:t\.me|telegram\.me)\/[a-zA-Z0-9_]{4,32}/i.test(str);
+            const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(str);
+            return isPhone || isTg || isEmail;
+        }
+
+        function canSubmitLead() {
+            const last = Number(localStorage.getItem('withiv_last_submit') || 0);
+            return (Date.now() - last) > 45000;
+        }
+
+        // 1. Заявка из карточки «Интересные предложения» («Хочу сюда») — мгновенный отклик
+        const modalForm = document.getElementById('modal-form');
+        if (modalForm) {
+            modalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const hp = e.target.querySelector('input[name="website_hp"]');
+                if (hp && hp.value) return;
+
+                const btn = e.target.querySelector('button[type="submit"]');
+                if (!btn || btn.disabled) return;
+
+                const origText = btn.innerText;
+                const clientName = document.getElementById('modal-client-name').value.trim();
+                const clientContact = document.getElementById('modal-contact').value.trim();
+
+                if (!isValidContact(clientContact)) {
+                    const inputEl = document.getElementById('modal-contact');
+                    inputEl.focus();
+                    inputEl.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                    btn.innerText = 'Укажите телефон (от 10 цифр) или @telegram';
+                    setTimeout(() => {
+                        inputEl.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+                        btn.innerText = origText;
+                    }, 3000);
+                    return;
+                }
+
+                if (!canSubmitLead()) {
+                    btn.innerText = 'Заявка уже отправлена (подождите 45 сек)';
+                    return;
+                }
+
+                const tourTitle = document.getElementById('modal-tour-name').value;
+                const tourLoc = document.getElementById('modal-tour-loc').value;
+                const tourPrice = document.getElementById('modal-price').innerText;
+
+                const commentLines = [
+                    'Тип: Заявка по подборке сайта («Хочу сюда»)',
+                    `Тур: ${tourTitle}`,
+                    tourLoc ? `Направление: ${tourLoc}` : '',
+                    `Стоимость: ${tourPrice}`
+                ].filter(Boolean).join('\n');
+
+                localStorage.setItem('withiv_last_submit', String(Date.now()));
+                btn.disabled = true;
+                btn.innerText = 'Отправлено!';
+                btn.classList.remove('bg-brand_dark', 'bg-red-600');
+                btn.classList.add('bg-emerald-600');
+
+                fetch(GAS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    keepalive: true,
+                    body: JSON.stringify({
+                        action: 'lead',
+                        name: clientName,
+                        contact: clientContact,
+                        comment: commentLines
+                    })
+                }).catch(() => {});
+
+                setTimeout(() => {
+                    window.closeModal();
+                    setTimeout(() => {
+                        btn.innerText = origText;
+                        btn.classList.remove('bg-emerald-600');
+                        btn.classList.add('bg-brand_dark');
+                        btn.disabled = false;
+                        e.target.reset();
+                    }, 400);
+                }, 900);
+            });
+        }
+
+        // 2. Заявка с формы консультации («Доверить подбор эксперту») — мгновенный отклик
+        const simpleForm = document.getElementById('simple-request-form');
+        if (simpleForm) {
+            const submitBtn = document.getElementById('req-submit-btn');
+            const successEl = document.getElementById('req-success');
+            const errorEl = document.getElementById('req-error');
+            const againBtn = document.getElementById('req-again-btn');
+
+            // Повторная заявка доступна только после явного действия пользователя.
+            if (againBtn) {
+                againBtn.addEventListener('click', () => {
+                    localStorage.removeItem('withiv_last_submit');
+                    simpleForm.reset();
+                    simpleForm.style.display = '';
+                    simpleForm.classList.remove('hidden');
+                    if (successEl) {
+                        successEl.style.display = 'none';
+                        successEl.classList.add('hidden');
+                    }
+                    if (errorEl) {
+                        errorEl.textContent = '';
+                        errorEl.style.display = 'none';
+                        errorEl.classList.add('hidden');
+                    }
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = 'Отправить запрос';
+                    }
+                    document.getElementById('req-name')?.focus();
+                });
+            }
+
+            simpleForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const hp = e.target.querySelector('input[name="website_hp"]');
+                if (hp && hp.value) return;
+
+                if (!submitBtn || submitBtn.disabled) return;
+
+                const origText = submitBtn.innerText;
+                const name = document.getElementById('req-name').value.trim();
+                const contact = document.getElementById('req-contact').value.trim();
+
+                if (errorEl) {
+                    errorEl.textContent = '';
+                    errorEl.style.display = 'none';
+                    errorEl.classList.add('hidden');
+                }
+
+                if (!isValidContact(contact)) {
+                    const inputEl = document.getElementById('req-contact');
+                    inputEl.focus();
+                    inputEl.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                    submitBtn.innerText = 'Укажите телефон (от 10 цифр) или @telegram';
+                    setTimeout(() => {
+                        inputEl.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+                        if (!submitBtn.disabled) submitBtn.innerText = origText;
+                    }, 3000);
+                    return;
+                }
+
+                if (!canSubmitLead()) {
+                    if (errorEl) {
+                        errorEl.textContent = 'Заявка уже отправлялась недавно. Если нужен ещё один запрос, воспользуйтесь кнопкой повторной отправки после подтверждения.';
+                        errorEl.style.display = 'block';
+                        errorEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                const notes = document.getElementById('req-notes').value.trim();
+                const commentLines = [
+                    'Тип: Запрос на консультацию / подбор тура',
+                    notes ? `Пожелания туриста:\n${notes}` : 'Пожелания туриста: не указаны'
+                ].join('\n');
+
+                submitBtn.disabled = true;
+                submitBtn.innerText = 'Отправляем…';
+
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 15000);
+                    let response;
+                    try {
+                        response = await fetch(GAS_API_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({
+                                action: 'lead',
+                                name: name,
+                                contact: contact,
+                                comment: commentLines
+                            }),
+                            signal: controller.signal
+                        });
+                    } finally {
+                        clearTimeout(timeoutId);
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    localStorage.setItem('withiv_last_submit', String(Date.now()));
+                    simpleForm.style.display = 'none';
+                    simpleForm.classList.add('hidden');
+                    if (successEl) {
+                        successEl.style.display = 'block';
+                        successEl.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = origText;
+                    if (errorEl) {
+                        errorEl.textContent = error.name === 'AbortError'
+                            ? 'Сервер не ответил вовремя. Не отправляйте заявку повторно сразу: сначала проверьте, не связался ли с вами менеджер.'
+                            : 'Не удалось подтвердить отправку заявки. Проверьте соединение и при необходимости свяжитесь с менеджером по телефону +7 (912) 741-54-13.';
+                        errorEl.style.display = 'block';
+                        errorEl.classList.remove('hidden');
+                    }
+                }
+            });
+        }
+
+    </script>
+
+    <script>
+        // 3. Чистый перехват реальных заявок из виджета Tourvisor
+        (function() {
+            let lastLeadHash = '';
+            const origFetch = window.fetch;
+
+            function getTourCardContext() {
+                const modalEl = document.querySelector('.TVModalContainer, [class*="TVOrder"], [class*="TVBooking"], [class*="TVPopup"], [class*="TVTourInfo"]');
+                const scope = modalEl || document;
+                const pick = (selectors) => {
+                    for (const sel of selectors) {
+                        const el = scope.querySelector(sel);
+                        if (el && el.innerText && el.innerText.trim()) return el.innerText.trim().replace(/\s+/g, ' ');
+                    }
+                    return '';
+                };
+
+                const hotel = pick(['[class*="HotelName"]', '[class*="hotel-name"]', '.TVTourTitle', 'h1', 'h2']);
+                const country = pick(['[class*="Country"]', '[class*="Resort"]', '[class*="Location"]']);
+                const price = pick(['[class*="PriceValue"]', '[class*="TourPrice"]', '[class*="total-price"]']);
+                const dates = pick(['[class*="TourDate"]', '[class*="FlyDate"]', '[class*="Nights"]']);
+                const meal = pick(['[class*="Meal"]', '[class*="Food"]']);
+
+                return [
+                    hotel ? `Отель: ${hotel}` : '',
+                    country ? `Курорт: ${country}` : '',
+                    dates ? `Даты / ночи: ${dates}` : '',
+                    meal ? `Питание: ${meal}` : '',
+                    price ? `Стоимость в поиске: ${price}` : ''
+                ].filter(Boolean);
+            }
+
+            function sendCleanTourvisorLead(clientName, clientContact, extraLines) {
+                const cleanContact = String(clientContact || '').trim();
+                const hasRealContact = /(?:\+?\d[\d\s\-()]{6,}\d)|(?:[^\s@]+@[^\s@]+\.[^\s@]+)/.test(cleanContact);
+                if (!hasRealContact) return;
+
+                const hash = `${clientName}|${cleanContact}`;
+                if (hash === lastLeadHash) return;
+                lastLeadHash = hash;
+                setTimeout(() => { lastLeadHash = ''; }, 8000);
+
+                const tourContext = getTourCardContext();
+                const allLines = [
+                    'Тип: Бронирование / заявка из поиска туров (Tourvisor)',
+                    ...tourContext,
+                    ...(extraLines || [])
+                ].filter(Boolean);
+
+                origFetch(GAS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    keepalive: true,
+                    body: JSON.stringify({
+                        action: 'lead',
+                        name: String(clientName || '').trim() || 'Клиент из поиска туров',
+                        contact: cleanContact,
+                        comment: allLines.join('\n')
+                    })
+                }).catch(() => {});
+            }
+
+            function inspectPayload(rawBody) {
+                if (!rawBody || typeof rawBody !== 'string') return;
+                let data = {};
+                try {
+                    data = JSON.parse(rawBody);
+                } catch (e) {
+                    new URLSearchParams(rawBody).forEach((v, k) => { data[k] = v; });
+                }
+
+                if (data.sessionId && !data.phone && !data.tel && !data.email) return;
+
+                const phone = data.phone || data.tel || data.clientPhone || data.email || '';
+                const name = data.name || data.clientName || data.fio || data.touristName || '';
+                const userComment = data.comment || data.note || data.message || '';
+
+                if (phone) {
+                    sendCleanTourvisorLead(name, phone, userComment ? [`Комментарий туриста: ${userComment}`] : []);
+                }
+            }
+
+            window.fetch = function(input, init) {
+                try {
+                    const url = typeof input === 'string' ? input : (input && input.url) || '';
+                    if (url.includes('tourvisor.ru') && init && init.body) {
+                        inspectPayload(String(init.body));
+                    }
+                } catch (e) {}
+                return origFetch.apply(this, arguments);
+            };
+
+            const origOpen = XMLHttpRequest.prototype.open;
+            const origSend = XMLHttpRequest.prototype.send;
+            XMLHttpRequest.prototype.open = function(method, url) {
+                this._tvUrl = String(url || '');
+                return origOpen.apply(this, arguments);
+            };
+            XMLHttpRequest.prototype.send = function(body) {
+                try {
+                    if (this._tvUrl.includes('tourvisor.ru') && typeof body === 'string') {
+                        inspectPayload(body);
+                    }
+                } catch (e) {}
+                return origSend.apply(this, arguments);
+            };
+
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('button, input[type="submit"], [class*="TVButton"], [class*="TVSubmit"]');
+                if (!btn) return;
+                const modalEl = btn.closest('.TVModalContainer, [class*="TVOrder"], [class*="TVBooking"], [class*="TVPopup"]');
+                if (!modalEl) return;
+
+                const inputs = Array.from(modalEl.querySelectorAll('input, textarea'))
+                    .filter(el => el.type !== 'hidden' && el.type !== 'submit' && el.value && el.value.trim());
+
+                let phone = '';
+                let name = '';
+                const extra = [];
+
+                inputs.forEach(el => {
+                    const val = el.value.trim();
+                    const hint = `${el.name || ''} ${el.placeholder || ''} ${el.type || ''}`.toLowerCase();
+                    if (!phone && (/tel|phone|телефон|mail|почт/.test(hint) || /(?:\+?\d[\d\s\-()]{6,}\d)|(?:@)/.test(val))) {
+                        phone = val;
+                    } else if (!name && /name|имя|фио/.test(hint)) {
+                        name = val;
+                    } else {
+                        extra.push(`${el.placeholder || 'Доп. поле'}: ${val}`);
+                    }
+                });
+
+                if (phone) {
+                    sendCleanTourvisorLead(name, phone, extra);
+                }
+            }, true);
+        })();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            expertDestinations = groupAndDedupeCountries(expertDestinations);
+            renderTravelMap();
+            Promise.allSettled([
+                loadCountries(),
+                loadTours(),
+                loadReviews()
+            ]);
+        });
+    
+    </script>
 
     <!-- Трекер событий для живой аналитики -->
     <script src="/assets/js/analytics.js"></script>
