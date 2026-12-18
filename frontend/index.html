@@ -415,24 +415,37 @@
         .modal-open #modal-content { transform: translateY(0) scale(1); opacity: 1; }
     
 
-/* Reviews carousel: show exactly four complete cards at every viewport. */
+/* Reviews carousel: clean clipped viewport, zero peeking cards */
+.reviews-viewport {
+    overflow: hidden;
+    width: 100%;
+}
+#reviews-container {
+    --rv-cols: 1;
+    --rv-gap: 16px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--rv-gap);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+@media (min-width: 640px) {
+    #reviews-container {
+        --rv-cols: 2;
+        --rv-gap: 20px;
+    }
+}
+@media (min-width: 1100px) {
+    #reviews-container {
+        --rv-cols: 4;
+        --rv-gap: 20px;
+    }
+}
 #reviews-container > article {
-    flex: 0 0 calc((100% - 60px) / 4) !important;
-    width: calc((100% - 60px) / 4) !important;
+    flex: 0 0 calc((100% - (var(--rv-cols) - 1) * var(--rv-gap)) / var(--rv-cols)) !important;
+    width: calc((100% - (var(--rv-cols) - 1) * var(--rv-gap)) / var(--rv-cols)) !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
-}
-@media (min-width: 768px) {
-    #reviews-container > article {
-        flex-basis: calc((100% - 72px) / 4) !important;
-        width: calc((100% - 72px) / 4) !important;
-    }
-}
-@media (min-width: 1280px) {
-    #reviews-container > article {
-        flex-basis: calc((100% - 48px) / 4) !important;
-        width: calc((100% - 48px) / 4) !important;
-    }
 }
 
 
@@ -785,9 +798,14 @@
             </div>
         </div>
 
-        <div id="reviews-container" class="flex flex-nowrap items-stretch gap-5 md:gap-6 xl:gap-4 px-4 md:px-6 lg:px-8 w-full max-w-7xl mx-auto pb-6 min-h-[340px] overflow-x-hidden overflow-y-hidden snap-x snap-mandatory scroll-smooth">
-            <div class="w-full text-center py-10 text-brand_dark/50 type-small">Проверяем отзывы...</div>
+        <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
+            <div class="reviews-viewport pb-2">
+                <div id="reviews-container" class="min-h-[340px]">
+                    <div class="w-full text-center py-10 text-brand_dark/50 type-small">Проверяем отзывы...</div>
+                </div>
+            </div>
         </div>
+
     </section>
 
     <!-- Quick View Modal -->
@@ -1421,6 +1439,7 @@
                     </g>
                 `;
             }).join('');
+            reviewsPage = 0; updateReviewsPosition();
 
             // Build destination chips only when the data changes. Replacing innerHTML
             // on every selection recreates all flag images and can make the wrapped
@@ -1582,16 +1601,47 @@
             }
         } catch (e) {}
 
-        window.scrollReviews = function(offset) {
+            let reviewsPage = 0;
+
+        function getReviewsCols() {
+            if (window.innerWidth >= 1100) return 4;
+            if (window.innerWidth >= 640) return 2;
+            return 1;
+        }
+
+        function updateReviewsPosition() {
             const container = document.getElementById('reviews-container');
-            if (container) {
-                const card = container.querySelector('article');
-                const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
-                const cardStep = card ? card.getBoundingClientRect().width + gap : Math.abs(offset);
-                const cardsPerPage = 4;
-                container.scrollBy({ left: Math.sign(offset) * cardStep * cardsPerPage, behavior: 'smooth' });
-            }
+            if (!container) return;
+            const cards = container.querySelectorAll('article');
+            if (!cards.length) return;
+
+            const cols = getReviewsCols();
+            const maxPage = Math.max(0, Math.ceil(cards.length / cols) - 1);
+            if (reviewsPage > maxPage) reviewsPage = maxPage;
+            if (reviewsPage < 0) reviewsPage = 0;
+
+            const gap = parseFloat(getComputedStyle(container).columnGap) || 20;
+            const viewportWidth = container.parentElement.getBoundingClientRect().width;
+            const offset = reviewsPage * (viewportWidth + gap);
+            container.style.transform = `translateX(-${offset}px)`;
+        }
+
+        window.scrollReviews = function(dir) {
+            const container = document.getElementById('reviews-container');
+            if (!container) return;
+            const cards = container.querySelectorAll('article');
+            if (!cards.length) return;
+
+            const cols = getReviewsCols();
+            const maxPage = Math.max(0, Math.ceil(cards.length / cols) - 1);
+            reviewsPage += dir > 0 ? 1 : -1;
+            if (reviewsPage > maxPage) reviewsPage = 0;
+            if (reviewsPage < 0) reviewsPage = maxPage;
+            updateReviewsPosition();
         };
+
+        window.addEventListener('resize', updateReviewsPosition);
+
 
         window.openPrivacy = function() {
             const el = document.getElementById('privacy-modal');
@@ -1786,22 +1836,22 @@
                 const reviewDate = getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']).replace(/</g, "&lt;");
                 const isLong = text.length > 280;
 
-                return `
-                <article data-review-text="${text.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-name="${name.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-country="${country.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-date="${reviewDate.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" class="w-full max-w-none min-w-0 min-h-[430px] h-full flex-[0_0_calc((100%_-_60px)_/_4)] md:flex-[0_0_calc((100%_-_72px)_/_4)] xl:flex-[0_0_calc((100%_-_48px)_/_4)] snap-start bg-brand_bg/65 border border-brand_dark/8 p-2 sm:p-3 lg:p-5 rounded-2xl flex flex-col box-border">
+                  return `
+                <article data-review-text="${text.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-name="${name.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-country="${country.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-date="${reviewDate.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" class="min-h-[380px] bg-brand_bg/65 border border-brand_dark/8 p-5 lg:p-6 rounded-2xl flex flex-col">
                     <div class="flex items-center justify-between gap-2 mb-4">
-                        <div class="flex items-center gap-1 text-brand_accent">
+                        <div class="flex items-center gap-0.5 text-brand_accent shrink-0">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
                         </div>
-                        ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular">${reviewDate}</span>` : ''}
+                        ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular shrink-0">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="min-w-0 break-words [overflow-wrap:anywhere] text-brand_dark/85 text-sm sm:text-[15px] leading-relaxed italic ${isLong ? 'line-clamp-6 mb-3' : 'mb-6'}">«${text}»</p>
+                    <p class="min-w-0 break-words text-brand_dark/85 text-sm sm:text-[15px] leading-relaxed italic ${isLong ? 'line-clamp-6 mb-3' : 'mb-6'}">«${text}»</p>
                     ${isLong ? `<button type="button" onclick="openReviewModal(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью →</button>` : ''}
-                    <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-3">
-                        <p class="font-bold text-sm md:text-[15px] text-brand_dark">${name}</p>
+                    <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-2 min-w-0">
+                        <p class="font-bold text-sm text-brand_dark truncate">${name}</p>
                         ${country ? `
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-brand_dark/10 text-xs font-semibold text-brand_dark shrink-0">
-                            <svg class="w-3.5 h-3.5 text-brand_accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                            ${country}
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-brand_dark/10 text-[11px] font-semibold text-brand_dark max-w-[55%] min-w-0">
+                            <svg class="w-3 h-3 text-brand_accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span class="truncate">${country}</span>
                         </span>` : ''}
                     </div>
                 </article>`;
