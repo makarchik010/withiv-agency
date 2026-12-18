@@ -1626,6 +1626,31 @@
             container.style.transform = `translateX(-${offset}px)`;
         }
 
+             let reviewsIndex = 0;
+
+        function getReviewsCols() {
+            if (window.innerWidth >= 1100) return 4;
+            if (window.innerWidth >= 640) return 2;
+            return 1;
+        }
+
+        function updateReviewsPosition() {
+            const container = document.getElementById('reviews-container');
+            if (!container) return;
+            const cards = container.querySelectorAll('article');
+            if (!cards.length) return;
+
+            const cols = getReviewsCols();
+            const maxIndex = Math.max(0, cards.length - cols);
+            if (reviewsIndex > maxIndex) reviewsIndex = maxIndex;
+            if (reviewsIndex < 0) reviewsIndex = 0;
+
+            const gap = parseFloat(getComputedStyle(container).columnGap) || 20;
+            const cardWidth = cards[0].getBoundingClientRect().width;
+            const offset = reviewsIndex * (cardWidth + gap);
+            container.style.transform = `translateX(-${offset}px)`;
+        }
+
         window.scrollReviews = function(dir) {
             const container = document.getElementById('reviews-container');
             if (!container) return;
@@ -1633,15 +1658,51 @@
             if (!cards.length) return;
 
             const cols = getReviewsCols();
-            const maxPage = Math.max(0, Math.ceil(cards.length / cols) - 1);
-            reviewsPage += dir > 0 ? 1 : -1;
-            if (reviewsPage > maxPage) reviewsPage = 0;
-            if (reviewsPage < 0) reviewsPage = maxPage;
+            const maxIndex = Math.max(0, cards.length - cols);
+            if (maxIndex === 0) return;
+
+            reviewsIndex += dir > 0 ? 1 : -1;
+            if (reviewsIndex > maxIndex) reviewsIndex = 0;
+            if (reviewsIndex < 0) reviewsIndex = maxIndex;
             updateReviewsPosition();
         };
 
         window.addEventListener('resize', updateReviewsPosition);
 
+        // Парсер дат (понимает «Март 2026», «12.11.2026», «2026-11-12» и т.д.)
+        function parseReviewDate(str) {
+            if (!str) return 0;
+            const s = String(str).trim().toLowerCase();
+
+            // Формат ДД.ММ.ГГГГ или ДД/ММ/ГГГГ
+            const dmy = s.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
+            if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
+
+            // Формат ГГГГ-ММ-ДД
+            const ymd = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (ymd) return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3])).getTime();
+
+            // Формат «Апрель 2026» / «15 апреля 2026»
+            const months = {
+                'январ': 0, 'феврал': 1, 'март': 2, 'апрел': 3,
+                'май': 4, 'мая': 4, 'июн': 5, 'июл': 6,
+                'август': 7, 'сентябр': 8, 'октябр': 9, 'ноябр': 10, 'декабр': 11
+            };
+            const yearMatch = s.match(/(20\d{2})/);
+            if (yearMatch) {
+                const year = Number(yearMatch[1]);
+                let month = 0;
+                for (const key in months) {
+                    if (s.includes(key)) { month = months[key]; break; }
+                }
+                const dayMatch = s.match(/^(\d{1,2})\s+/);
+                const day = dayMatch ? Number(dayMatch[1]) : 1;
+                return new Date(year, month, day).getTime();
+            }
+
+            const ts = Date.parse(str);
+            return isNaN(ts) ? 0 : ts;
+        }
 
         window.openPrivacy = function() {
             const el = document.getElementById('privacy-modal');
@@ -1826,7 +1887,11 @@
                 return '';
             };
 
-            const orderedReviews = [...reviews].reverse();
+            const orderedReviews = reviews
+                .map((r, idx) => ({ r, idx, ts: parseReviewDate(getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date'])) }))
+                .sort((a, b) => (b.ts - a.ts) || (b.idx - a.idx))
+                .map(item => item.r);
+
 
             container.innerHTML = orderedReviews.map(r => {
                 const text = getVal(r, ['Текст', 'Отзыв', 'Комментарий', 'text']).replace(/</g, "&lt;");
@@ -1857,7 +1922,7 @@
                 </article>`;
             }).join('');
         }
-
+: reviewsIndex = 0; updateReviewsPosition();
     </script>
 
     <script>
