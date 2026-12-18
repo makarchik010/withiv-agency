@@ -699,9 +699,12 @@
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-4 md:mb-5">
                 <div class="max-w-4xl">
                     <h2 class="type-h2 text-brand_dark mb-1.5">Мир моими глазами</h2>
-                    <p class="text-sm text-brand_dark/80 leading-relaxed">
-                        <strong class="text-brand_dark">За каждой отметкой на этой карте — моя личная история и опыт.</strong> Плавала с китовыми акулами, поднималась на вулкан, наблюдала за медведями в дикой природе и прошла два морских круиза. Нажмите на точку или страну, чтобы открыть фото и детали.
-                    </p>
+<p class="text-sm sm:text-base text-brand_dark/80 leading-relaxed">
+    <strong class="text-brand_dark block mb-1">За каждой отметкой на этой карте — моя личная история и опыт.</strong>
+    Плавала с китовыми акулами, поднималась на вулкан, наблюдала за медведями в дикой природе и прошла два морских круиза. Нажмите на точку или страну, чтобы открыть фото и детали.
+</p>
+
+
                 </div>
             </div>
 
@@ -749,7 +752,7 @@
                         <div class="md:col-span-6 relative h-[320px] md:h-full bg-[#EEF2EF] overflow-hidden flex items-center justify-center">
                             <img id="exp-photo-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-30">
                             <div class="absolute inset-0 bg-[#F6F2E9]/25 pointer-events-none"></div>
-                            <img id="exp-photo" src="" alt="Фотография путешествия" class="travel-map-main-photo relative z-10 w-full h-full object-contain transition-all duration-500">
+                           <img id="exp-photo" src="" alt="Фотография путешествия" class="travel-map-main-photo relative z-10 w-full h-full object-contain transition-all duration-500 select-none pointer-events-none">
                         </div>
 
                         <div class="md:col-span-6 p-5 sm:p-6 min-w-0 flex flex-col gap-3 h-full overflow-hidden">
@@ -1286,13 +1289,13 @@
         })();
 
         // Сохранение исходных пропорций без обрезки текста и лиц
-        function optimizeCloudinaryUrl(url, width = 900) {
-            if (!url || !String(url).startsWith('http')) return FALLBACK_IMAGE;
-            if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
-                return url.replace(/\/upload\/(?:[^/]+\/)?/, `/upload/c_limit,f_auto,q_auto,w_${width}/`);
-            }
-            return url;
-        }
+ function optimizeCloudinaryUrl(url, width = 900) {
+    if (!url || !String(url).startsWith('http')) return FALLBACK_IMAGE;
+    if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
+        return url.replace(/\/upload\/(?:[^/]+\/)?/, `/upload/c_limit,f_jpg,q_auto,w_${width}/`);
+    }
+    return url;
+}
 
         const COUNTRY_COORDS_FALLBACK = {
             'абхазия': [608, 138],
