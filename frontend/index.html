@@ -44,7 +44,6 @@
 
     <!-- Полная защита от прыжков страницы при обновлении (Cmd+R / F5), загрузке и закрытии окон Tourvisor -->
     <script>
-
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
@@ -162,7 +161,6 @@
                 origScrollTo(0, 0);
             }
         })();
-    
     </script>
 
     <!-- Open Graph -->
@@ -272,7 +270,6 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-
         tailwind.config = {
             theme: {
                 extend: {
@@ -288,42 +285,41 @@
                 }
             }
         }
-    
     </script>
     <style>
-/* Выдача Tourvisor поверх сайта в модальном окне */
-#tv-results-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1060;
-    background: rgba(25, 57, 46, 0.72);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    padding: 16px;
-    align-items: center;
-    justify-content: center;
-}
-#tv-results-overlay.tv-open {
-    display: flex;
-}
-#tv-results-dialog {
-    position: relative;
-    width: 100%;
-    max-width: 1200px;
-    max-height: 90vh;
-    background: #FFFFFF;
-    border-radius: 20px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
-}
-#tv-results-body {
-    overflow-y: auto;
-    padding: 12px 16px 20px;
-    flex: 1;
-}
+        /* Выдача Tourvisor поверх сайта в модальном окне */
+        #tv-results-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1060;
+            background: rgba(25, 57, 46, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 16px;
+            align-items: center;
+            justify-content: center;
+        }
+        #tv-results-overlay.tv-open {
+            display: flex;
+        }
+        #tv-results-dialog {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            max-height: 90vh;
+            background: #FFFFFF;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+        }
+        #tv-results-body {
+            overflow-y: auto;
+            padding: 12px 16px 20px;
+            flex: 1;
+        }
 
         :root {
             --fs-h1: clamp(1.9rem, 3.6vw + 0.75rem, 3.65rem);
@@ -446,58 +442,54 @@
         #modal-content { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
         .modal-closed #modal-content { transform: translateY(50px) scale(0.97); opacity: 0; }
         .modal-open #modal-content { transform: translateY(0) scale(1); opacity: 1; }
-    
 
-/* Reviews carousel: clean clipped viewport, zero peeking cards */
-.reviews-viewport {
-    overflow: hidden;
-    width: 100%;
-}
-#reviews-container {
-    --rv-cols: 1;
-    --rv-gap: 16px;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: var(--rv-gap);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-}
-@media (min-width: 640px) {
-    #reviews-container {
-        --rv-cols: 2;
-        --rv-gap: 20px;
-    }
-}
-@media (min-width: 1100px) {
-    #reviews-container {
-        --rv-cols: 4;
-        --rv-gap: 20px;
-    }
-}
-#reviews-container > article {
-    flex: 0 0 calc((100% - (var(--rv-cols) - 1) * var(--rv-gap)) / var(--rv-cols)) !important;
-    width: calc((100% - (var(--rv-cols) - 1) * var(--rv-gap)) / var(--rv-cols)) !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-}
+        /* Reviews carousel: clean clipped viewport, zero peeking cards */
+        .reviews-viewport {
+            overflow: hidden;
+            width: 100%;
+        }
+        #reviews-container {
+            --rv-cols: 1;
+            --rv-gap: 16px;
+            display: flex;
+            flex-wrap: nowrap;
+            gap: var(--rv-gap);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        @media (min-width: 640px) {
+            #reviews-container {
+                --rv-cols: 2;
+                --rv-gap: 20px;
+            }
+        }
+        @media (min-width: 1100px) {
+            #reviews-container {
+                --rv-cols: 4;
+                --rv-gap: 20px;
+            }
+        }
+        #reviews-container > article {
+            flex: 0 0 calc((100% - (var(--rv-cols) - 1) * var(--rv-gap)) / var(--rv-cols)) !important;
+            width: calc((100% - (var(--rv-cols) - 1) * var(--rv-gap)) / var(--rv-cols)) !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
 
-
-/* Travel map: чуть крупнее фото и аккуратное скругление краёв */
-#travel-map .travel-map-main-photo {
-    box-sizing: border-box;
-    padding: clamp(8px, 1.4vw, 14px);
-    object-fit: contain;
-    object-position: center;
-    border-radius: 20px;
-}
-@media (max-width: 1023px) {
-    #travel-map .travel-map-main-photo {
-        padding: 10px;
-        max-height: 420px;
-    }
-}
-
-
+        /* Travel map: чуть крупнее фото и аккуратное скругление краёв */
+        #travel-map .travel-map-main-photo {
+            box-sizing: border-box;
+            padding: clamp(8px, 1.4vw, 14px);
+            object-fit: contain;
+            object-position: center;
+            border-radius: 20px;
+        }
+        @media (max-width: 1023px) {
+            #travel-map .travel-map-main-photo {
+                padding: 10px;
+                max-height: 420px;
+            }
+        }
     </style>
 </head>
 <body class="font-sans selection:bg-brand_dark selection:text-white flex flex-col min-h-screen">
@@ -548,7 +540,7 @@
             <a href="#tourvisor-search" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Поиск туров</a>
             <a href="#about-expert" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Об эксперте</a>
             <a href="#travel-map" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Проверено лично</a>
-            <a href="#tours" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Подборка агентства</a>
+            <a href="#tours" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Предложения</a>
             <a href="#reviews" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Отзывы туристов</a>
             <a href="#contacts" class="mobile-link nav-scroll text-brand_dark hover:text-brand_accent py-1">Контакты</a>
             <hr class="border-brand_dark/10 my-2">
@@ -591,10 +583,10 @@
             </div>
         </div>
 
-        <!-- ВИДЖЕТ TOURVISOR (плавное кроссфейд-появление без скачка высоты) -->
+        <!-- ВИДЖЕТ TOURVISOR (мягкое проявление без скачка высоты) -->
         <div class="relative z-10 w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mt-2">
-            <div class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-5 shadow-2xl border border-white/40 transition-all duration-500">
-                <div id="tourvisor-widget-container" class="w-full min-h-[340px] sm:min-h-[156px] flex flex-col items-center justify-center text-brand_dark relative transition-all duration-500">
+            <div class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-5 shadow-2xl border border-white/40">
+                <div id="tourvisor-widget-container" class="w-full min-h-[110px] flex flex-col items-center justify-center text-brand_dark relative">
                     <div id="tv-loader" class="absolute inset-0 flex items-center justify-center gap-2.5 text-xs font-medium text-brand_dark/60 transition-opacity duration-300 pointer-events-auto">
                         <span class="inline-block w-4 h-4 border-2 border-brand_accent border-t-transparent rounded-full animate-spin"></span>
                         <span>Загружаем поиск туров...</span>
@@ -679,7 +671,7 @@
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                             <div>
                                 <p class="text-2xl sm:text-3xl font-bold text-brand_dark tabular">5+</p>
-                                <p class="text-xs text-brand_dark/65 leading-snug mt-1">года в туризме</p>
+                                <p class="text-xs text-brand_dark/65 leading-snug mt-1">лет в туризме</p>
                             </div>
                             <div>
                                 <p class="text-2xl sm:text-3xl font-bold text-brand_dark tabular">21</p>
@@ -841,7 +833,6 @@
                 </div>
             </div>
         </div>
-
     </section>
 
     <!-- Quick View Modal -->
@@ -918,6 +909,7 @@
             </div>
         </section>
     </div>
+
     <!-- Политика конфиденциальности (152-ФЗ) -->
     <div id="privacy-modal" style="display: none;" class="fixed inset-0 z-[1100] hidden items-center justify-center p-4">
         <div class="absolute inset-0 bg-brand_dark/75 backdrop-blur-sm" onclick="closePrivacy()"></div>
@@ -950,17 +942,21 @@
             <div class="bg-white text-brand_dark rounded-3xl p-6 md:p-10 shadow-lg border border-brand_dark/8">
                 <form id="simple-request-form" class="space-y-4">
                     <input type="text" name="website_hp" class="hp-trap" tabindex="-1" autocomplete="off">
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div>
-        <label class="block type-label text-brand_dark/60 mb-1.5">Телефон *</label>
-        <input type="tel" id="req-contact" placeholder="+7 (999) 000-00-00" required class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35">
-    </div>
-    <div>
-        <label class="block type-label text-brand_dark/60 mb-1.5">Telegram (необязательно)</label>
-        <input type="text" id="req-tg" placeholder="@username" class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35">
-    </div>
-</div>
+                    <div>
+                        <label class="block type-label text-brand_dark/60 mb-1.5">Как к вам обращаться? *</label>
+                        <input type="text" id="req-name" placeholder="Ваше имя" required class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35">
+                    </div>
 
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block type-label text-brand_dark/60 mb-1.5">Телефон *</label>
+                            <input type="tel" id="req-contact" placeholder="+7 (999) 000-00-00" required class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35">
+                        </div>
+                        <div>
+                            <label class="block type-label text-brand_dark/60 mb-1.5">Telegram (необязательно)</label>
+                            <input type="text" id="req-tg" placeholder="@username" class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35">
+                        </div>
+                    </div>
 
                     <div>
                         <label class="block type-label text-brand_dark/60 mb-1.5">Пожелания по отдыху (необязательно)</label>
@@ -1025,7 +1021,7 @@
                         <li><a href="#tourvisor-search" class="nav-scroll hover:text-brand_accent transition-colors">Поиск туров</a></li>
                         <li><a href="#about-expert" class="nav-scroll hover:text-brand_accent transition-colors">Об эксперте</a></li>
                         <li><a href="#travel-map" class="nav-scroll hover:text-brand_accent transition-colors">Проверено лично</a></li>
-                        <li><a href="#tours" class="nav-scroll hover:text-brand_accent transition-colors">Подборка агентства</a></li>
+                        <li><a href="#tours" class="nav-scroll hover:text-brand_accent transition-colors">Предложения</a></li>
                         <li><a href="#reviews" class="nav-scroll hover:text-brand_accent transition-colors">Отзывы туристов</a></li>
                     </ul>
                 </div>
@@ -1106,9 +1102,19 @@
         <button type="button" onclick="acceptCookies()" class="bg-brand_dark text-white px-4 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-brand_accent transition-colors">Понятно</button>
     </div>
 
-    <!-- Плавный кроссфейд-загрузчик Tourvisor (проявляет форму только после полной отрисовки кнопки поиска) -->
-    <script>
+    <!-- Модальное окно для результатов поиска Tourvisor -->
+    <div id="tv-results-overlay" role="dialog" aria-modal="true" aria-label="Результаты поиска туров">
+        <div id="tv-results-dialog">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-brand_dark/10 bg-brand_bg/60">
+                <span class="font-bold text-sm text-brand_dark">Результаты поиска туров</span>
+                <button type="button" onclick="closeTourvisorOverlay()" aria-label="Закрыть поиск" class="w-9 h-9 rounded-full bg-white border border-brand_dark/10 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">✕</button>
+            </div>
+            <div id="tv-results-body"></div>
+        </div>
+    </div>
 
+    <!-- Плавный загрузчик Tourvisor + маска телефона -->
+    <script>
         (function() {
             const container = document.getElementById('tourvisor-widget-container');
             const mod = container && container.querySelector('.tv-moduleid-9982416');
@@ -1127,10 +1133,6 @@
                 if (revealed) return;
                 revealed = true;
                 observer.disconnect();
-                if (container) {
-                    container.classList.remove('min-h-[340px]', 'sm:min-h-[156px]');
-                    container.classList.add('min-h-[96px]');
-                }
                 mod.classList.remove('opacity-0');
                 mod.classList.add('opacity-100');
                 if (loader) {
@@ -1172,10 +1174,6 @@
                         return;
                     }
                     observer.disconnect();
-                    if (container) {
-                        container.classList.remove('min-h-[340px]', 'sm:min-h-[156px]');
-                        container.classList.add('min-h-[120px]');
-                    }
                     if (loader) {
                         loader.innerHTML = `
                             <div class="text-center py-2 px-3">
@@ -1190,32 +1188,31 @@
                 }, 5000);
             }, 6000);
         })();
-    (function() {
-    const phoneInput = document.getElementById('req-contact');
-    if (!phoneInput) return;
 
-    phoneInput.addEventListener('focus', () => {
-        if (!phoneInput.value) phoneInput.value = '+7 ';
-    });
+        (function() {
+            const phoneInput = document.getElementById('req-contact');
+            if (!phoneInput) return;
 
-    phoneInput.addEventListener('input', () => {
-        let digits = phoneInput.value.replace(/\D/g, '');
-        if (!digits.startsWith('7')) digits = '7' + digits.replace(/^8/, '');
-        digits = digits.slice(0, 11);
+            phoneInput.addEventListener('focus', () => {
+                if (!phoneInput.value) phoneInput.value = '+7 ';
+            });
 
-        let res = '+7';
-        if (digits.length > 1) res += ' (' + digits.slice(1, 4);
-        if (digits.length >= 4) res += ') ' + digits.slice(4, 7);
-        if (digits.length >= 7) res += '-' + digits.slice(7, 9);
-        if (digits.length >= 9) res += '-' + digits.slice(9, 11);
-        phoneInput.value = res;
-    });
-})();
+            phoneInput.addEventListener('input', () => {
+                let digits = phoneInput.value.replace(/\D/g, '');
+                if (!digits.startsWith('7')) digits = '7' + digits.replace(/^8/, '');
+                digits = digits.slice(0, 11);
 
+                let res = '+7';
+                if (digits.length > 1) res += ' (' + digits.slice(1, 4);
+                if (digits.length >= 4) res += ') ' + digits.slice(4, 7);
+                if (digits.length >= 7) res += '-' + digits.slice(7, 9);
+                if (digits.length >= 9) res += '-' + digits.slice(9, 11);
+                phoneInput.value = res;
+            });
+        })();
     </script>
 
     <script>
-
         const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec';
         const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop';
         let globalTours = [];
@@ -1498,9 +1495,6 @@
                 `;
             }).join('');
 
-            // Build destination chips only when the data changes. Replacing innerHTML
-            // on every selection recreates all flag images and can make the wrapped
-            // chip rows visibly flicker/reflow on mobile.
             if (chipsContainer.children.length !== expertDestinations.length) {
                 chipsContainer.innerHTML = expertDestinations.map((d, idx) => `
                     <button type="button" data-destination-index="${idx}"
@@ -1605,7 +1599,6 @@
                 window.scrollTo({ top, behavior: 'smooth' });
             }
         };
-
     </script>
 
     <script>
@@ -1658,7 +1651,7 @@
             }
         } catch (e) {}
 
-             let reviewsIndex = 0;
+        let reviewsIndex = 0;
 
         function getReviewsCols() {
             if (window.innerWidth >= 1100) return 4;
@@ -1706,15 +1699,12 @@
             if (!str) return 0;
             const s = String(str).trim().toLowerCase();
 
-            // Формат ДД.ММ.ГГГГ или ДД/ММ/ГГГГ
             const dmy = s.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
             if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])).getTime();
 
-            // Формат ГГГГ-ММ-ДД
             const ymd = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
             if (ymd) return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3])).getTime();
 
-            // Формат «Апрель 2026» / «15 апреля 2026»
             const months = {
                 'январ': 0, 'феврал': 1, 'март': 2, 'апрел': 3,
                 'май': 4, 'мая': 4, 'июн': 5, 'июл': 6,
@@ -1895,6 +1885,7 @@
             document.body.style.overflow = "";
         };
         document.addEventListener("keydown", event => { if (event.key === "Escape") window.closeReviewModal(); });
+
         function renderReviewsHtml(reviews) {
             const container = document.getElementById('reviews-container');
             if (!container) return;
@@ -1924,7 +1915,6 @@
                 .sort((a, b) => (b.ts - a.ts) || (b.idx - a.idx))
                 .map(item => item.r);
 
-
             container.innerHTML = orderedReviews.map(r => {
                 const text = getVal(r, ['Текст', 'Отзыв', 'Комментарий', 'text']).replace(/</g, "&lt;");
                 const name = (getVal(r, ['Имя', 'Клиент', 'Автор', 'name']) || 'Гость').replace(/</g, "&lt;");
@@ -1933,15 +1923,15 @@
                 const reviewDate = getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']).replace(/</g, "&lt;");
                 const isLong = text.length > 420;
 
-                  return `
-                <article data-review-text="${text.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-name="${name.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-country="${country.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-date="${reviewDate.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" class="min-h-[380px] bg-brand_bg/65 border border-brand_dark/8 p-5 lg:p-6 rounded-2xl flex flex-col">
+                return `
+                <article data-review-text="${text.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-name="${name.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-country="${country.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-date="${reviewDate.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" class="min-h-[340px] bg-brand_bg/65 border border-brand_dark/8 p-5 lg:p-6 rounded-2xl flex flex-col">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-0.5 text-brand_accent shrink-0">
                             ${'<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'.repeat(5)}
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular shrink-0">${reviewDate}</span>` : ''}
                     </div>
-                   <p class="min-w-0 break-words text-brand_dark/85 text-sm sm:text-[15px] leading-relaxed italic ${isLong ? 'line-clamp-[10] mb-3' : 'mb-6'}">«${text}»</p>
+                    <p class="min-w-0 break-words text-brand_dark/85 text-sm sm:text-[15px] leading-relaxed italic ${isLong ? 'line-clamp-[10] mb-3' : 'mb-6'}">«${text}»</p>
                     ${isLong ? `<button type="button" onclick="openReviewModal(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью →</button>` : ''}
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-2 min-w-0">
                         <p class="font-bold text-sm text-brand_dark truncate">${name}</p>
@@ -1956,7 +1946,6 @@
             reviewsIndex = 0;
             updateReviewsPosition();
         }
-
     </script>
 
     <script>
@@ -2096,7 +2085,6 @@
                 }
             }
         });
-
     </script>
 
     <script>
@@ -2187,15 +2175,8 @@
                 }, 900);
             });
         }
-        const tg = (document.getElementById('req-tg')?.value || '').trim();
-const commentLines = [
-    'Тип: Запрос на консультацию / подбор тура',
-    tg ? `Telegram: ${tg}` : '',
-    notes ? `Пожелания туриста:\n${notes}` : 'Пожелания туриста: не указаны'
-].filter(Boolean).join('\n');
 
-
-        // 2. Заявка с формы консультации («Доверить подбор эксперту») — мгновенный отклик
+        // 2. Заявка с формы консультации («Доверить подбор эксперту»)
         const simpleForm = document.getElementById('simple-request-form');
         if (simpleForm) {
             const submitBtn = document.getElementById('req-submit-btn');
@@ -2203,7 +2184,6 @@ const commentLines = [
             const errorEl = document.getElementById('req-error');
             const againBtn = document.getElementById('req-again-btn');
 
-            // Повторная заявка доступна только после явного действия пользователя.
             if (againBtn) {
                 againBtn.addEventListener('click', () => {
                     localStorage.removeItem('withiv_last_submit');
@@ -2248,7 +2228,7 @@ const commentLines = [
                     const inputEl = document.getElementById('req-contact');
                     inputEl.focus();
                     inputEl.classList.add('border-red-500', 'ring-2', 'ring-red-200');
-                    submitBtn.innerText = 'Укажите телефон (от 10 цифр) или @telegram';
+                    submitBtn.innerText = 'Укажите корректный номер телефона';
                     setTimeout(() => {
                         inputEl.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
                         if (!submitBtn.disabled) submitBtn.innerText = origText;
@@ -2265,11 +2245,13 @@ const commentLines = [
                     return;
                 }
 
+                const tg = (document.getElementById('req-tg')?.value || '').trim();
                 const notes = document.getElementById('req-notes').value.trim();
                 const commentLines = [
                     'Тип: Запрос на консультацию / подбор тура',
+                    tg ? `Telegram: ${tg}` : '',
                     notes ? `Пожелания туриста:\n${notes}` : 'Пожелания туриста: не указаны'
-                ].join('\n');
+                ].filter(Boolean).join('\n');
 
                 submitBtn.disabled = true;
                 submitBtn.innerText = 'Отправляем…';
@@ -2318,7 +2300,6 @@ const commentLines = [
                 }
             });
         }
-
     </script>
 
     <script>
@@ -2468,66 +2449,56 @@ const commentLines = [
                 loadReviews()
             ]);
         });
-    
-   <div id="tv-results-overlay" role="dialog" aria-modal="true" aria-label="Результаты поиска туров">
-    <div id="tv-results-dialog">
-        <div class="flex items-center justify-between px-5 py-3.5 border-b border-brand_dark/10 bg-brand_bg/60">
-            <span class="font-bold text-sm text-brand_dark">Результаты поиска туров</span>
-            <button type="button" onclick="closeTourvisorOverlay()" aria-label="Закрыть поиск" class="w-9 h-9 rounded-full bg-white border border-brand_dark/10 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">✕</button>
-        </div>
-        <div id="tv-results-body"></div>
-    </div>
-</div>
+    </script>
 
-<script>
-    (function() {
-        const overlay = document.getElementById('tv-results-overlay');
-        const body = document.getElementById('tv-results-body');
-        const tvContainer = document.getElementById('tourvisor-widget-container');
+    <!-- Открытие выдачи Tourvisor поверх сайта -->
+    <script>
+        (function() {
+            const overlay = document.getElementById('tv-results-overlay');
+            const body = document.getElementById('tv-results-body');
+            const tvContainer = document.getElementById('tourvisor-widget-container');
 
-        window.closeTourvisorOverlay = function() {
-            overlay.classList.remove('tv-open');
-            document.body.style.overflow = '';
-        };
+            window.closeTourvisorOverlay = function() {
+                overlay.classList.remove('tv-open');
+                document.body.style.overflow = '';
+            };
 
-        overlay.addEventListener('click', (e) => {
-            if (e.target === overlay) window.closeTourvisorOverlay();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && overlay.classList.contains('tv-open')) window.closeTourvisorOverlay();
-        });
-
-        function moveResultsToModal() {
-            const results = tvContainer && tvContainer.querySelector('.TVSearchResults, .TVResultsWrap, .TVMainResult');
-            if (results && !body.contains(results)) {
-                body.innerHTML = '';
-                body.appendChild(results);
-                overlay.classList.add('tv-open');
-                document.body.style.overflow = 'hidden';
-            }
-        }
-
-        // Следим за появлением выдачи при нажатии на кнопку лупы / «Найти туры»
-        if (tvContainer) {
-            const obs = new MutationObserver(() => {
-                setTimeout(moveResultsToModal, 80);
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) window.closeTourvisorOverlay();
             });
-            obs.observe(tvContainer, { childList: true, subtree: true });
-        }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && overlay.classList.contains('tv-open')) window.closeTourvisorOverlay();
+            });
 
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('[class*="SearchButton"], [class*="TVButton"], .TVSearchFormButton')) {
-                setTimeout(() => {
-                    if (body.children.length > 0) {
-                        overlay.classList.add('tv-open');
-                        document.body.style.overflow = 'hidden';
-                    }
-                }, 150);
+            function moveResultsToModal() {
+                const results = tvContainer && tvContainer.querySelector('.TVSearchResults, .TVResultsWrap, .TVMainResult');
+                if (results && !body.contains(results)) {
+                    body.innerHTML = '';
+                    body.appendChild(results);
+                    overlay.classList.add('tv-open');
+                    document.body.style.overflow = 'hidden';
+                }
             }
-        }, true);
-    })();
-</script>
 
+            if (tvContainer) {
+                const obs = new MutationObserver(() => {
+                    setTimeout(moveResultsToModal, 80);
+                });
+                obs.observe(tvContainer, { childList: true, subtree: true });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('[class*="SearchButton"], [class*="TVButton"], .TVSearchFormButton')) {
+                    setTimeout(() => {
+                        if (body.children.length > 0) {
+                            overlay.classList.add('tv-open');
+                            document.body.style.overflow = 'hidden';
+                        }
+                    }, 150);
+                }
+            }, true);
+        })();
+    </script>
 
     <!-- Трекер событий для живой аналитики -->
     <script src="/assets/js/analytics.js"></script>
