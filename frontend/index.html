@@ -28,15 +28,16 @@
     </script>
 
     <!-- Главный сниппет выдачи Яндекса и Google -->
-    <title>Турагентство Withiv в Ижевске — подбор туров онлайн</title>
+    <title>Турагентство Withiv — подбор и онлайн-поиск туров по всему миру</title>
+
 
     <!-- Подтверждение прав Яндекс Вебмастера и Google Search Console -->
     <meta name="yandex-verification" content="5236d40df74bd165" />
     <meta name="google-site-verification" content="9ldLD77TBXp2IB9LcP_qesdvdetXQeELBxsY3yTo1Us" />
 
     <!-- Описание с вариантами названия, геопривязкой и ключевыми фразами -->
-    <meta name="description" content="Подбираем туры из Ижевска и онлайн по всей России. Сравниваем предложения 80 туроператоров, помогаем выбрать отель и сопровождаем до поездки.">
-    <meta name="author" content="Анастасия Иванова — Турагентство Withiv">
+      <meta name="description" content="Подбираем туры онлайн по всей России и миру. Сравниваем предложения 80 туроператоров, помогаем выбрать отель и сопровождаем 24/7.">
+  <meta name="author" content="Анастасия Иванова — Турагентство Withiv">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://travel.iv-group.pro/">
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -164,12 +165,13 @@
     </script>
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Турагентство Withiv в Ижевске — подбор туров онлайн">
-    <meta property="og:description" content="Подбираем туры из Ижевска и онлайн по всей России. Сравниваем предложения 80 туроператоров и помогаем выбрать подходящий отдых.">
+    <meta property="og:title" content="Турагентство Withiv — подбор туров онлайн">
+    <meta property="og:description" content="Индивидуальный подбор путешествий по всему миру и сравнение цен 80 туроператоров онлайн без скрытых комиссий.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://travel.iv-group.pro/">
     <meta property="og:site_name" content="Турагентство Withiv">
-    <meta property="og:image" content="https://travel.iv-group.pro/hero.jpg">
+    <meta property="og:image" content="https://travel.iv-group.pro/logo.jpg?v=2">
+
 
     <!-- Расширенная микроразметка Schema.org (TravelAgency + Person, читается роботами Яндекса и Google) -->
     <script type="application/ld+json">
@@ -1698,6 +1700,26 @@
         };
 
         window.addEventListener('resize', updateReviewsPosition);
+        // Свайп пальцем для отзывов на телефоне
+        (function() {
+            const vp = document.querySelector('.reviews-viewport');
+            if (!vp) return;
+            let startX = 0;
+            let startY = 0;
+
+            vp.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+
+            vp.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - startX;
+                const dy = e.changedTouches[0].clientY - startY;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                    window.scrollReviews(dx < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        })();
 
         // Парсер дат (понимает «Март 2026», «12.11.2026», «2026-11-12» и т.д.)
         function parseReviewDate(str) {
