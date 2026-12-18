@@ -291,6 +291,39 @@
     
     </script>
     <style>
+/* Выдача Tourvisor поверх сайта в модальном окне */
+#tv-results-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    background: rgba(25, 57, 46, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 16px;
+    align-items: center;
+    justify-content: center;
+}
+#tv-results-overlay.tv-open {
+    display: flex;
+}
+#tv-results-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    max-height: 90vh;
+    background: #FFFFFF;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+}
+#tv-results-body {
+    overflow-y: auto;
+    padding: 12px 16px 20px;
+    flex: 1;
+}
 
         :root {
             --fs-h1: clamp(1.9rem, 3.6vw + 0.75rem, 3.65rem);
@@ -449,18 +482,21 @@
 }
 
 
-/* Travel map: balance the photo area without cropping portrait or landscape uploads. */
+/* Travel map: чуть крупнее фото и аккуратное скругление краёв */
 #travel-map .travel-map-main-photo {
     box-sizing: border-box;
-    padding: clamp(16px, 2.4vw, 28px);
+    padding: clamp(8px, 1.4vw, 14px);
     object-fit: contain;
     object-position: center;
+    border-radius: 20px;
 }
 @media (max-width: 1023px) {
     #travel-map .travel-map-main-photo {
-        padding: 18px;
+        padding: 10px;
+        max-height: 420px;
     }
 }
+
 
     </style>
 </head>
@@ -480,7 +516,7 @@
                 <a href="#tourvisor-search" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Поиск туров</a>
                 <a href="#about-expert" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Об эксперте</a>
                 <a href="#travel-map" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Проверено лично</a>
-                <a href="#tours" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Подборка</a>
+                <a href="#tours" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Предложения</a>
                 <a href="#reviews" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Отзывы</a>
                 <a href="#contacts" class="nav-scroll hover:text-brand_accent transition-colors whitespace-nowrap">Контакты</a>
             </nav>
@@ -914,16 +950,17 @@
             <div class="bg-white text-brand_dark rounded-3xl p-6 md:p-10 shadow-lg border border-brand_dark/8">
                 <form id="simple-request-form" class="space-y-4">
                     <input type="text" name="website_hp" class="hp-trap" tabindex="-1" autocomplete="off">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block type-label text-brand_dark/60 mb-1.5">Как к вам обращаться?</label>
-                            <input type="text" id="req-name" placeholder="Ваше имя" required class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35">
-                        </div>
-                        <div>
-                            <label class="block type-label text-brand_dark/60 mb-1.5">Телефон, Telegram или MAX</label>
-                            <input type="text" id="req-contact" placeholder="+7 (999) 000-00-00 или @username" required class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35">
-                        </div>
-                    </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+        <label class="block type-label text-brand_dark/60 mb-1.5">Телефон *</label>
+        <input type="tel" id="req-contact" placeholder="+7 (999) 000-00-00" required class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35">
+    </div>
+    <div>
+        <label class="block type-label text-brand_dark/60 mb-1.5">Telegram (необязательно)</label>
+        <input type="text" id="req-tg" placeholder="@username" class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35">
+    </div>
+</div>
+
 
                     <div>
                         <label class="block type-label text-brand_dark/60 mb-1.5">Пожелания по отдыху (необязательно)</label>
@@ -1153,7 +1190,28 @@
                 }, 5000);
             }, 6000);
         })();
-    
+    (function() {
+    const phoneInput = document.getElementById('req-contact');
+    if (!phoneInput) return;
+
+    phoneInput.addEventListener('focus', () => {
+        if (!phoneInput.value) phoneInput.value = '+7 ';
+    });
+
+    phoneInput.addEventListener('input', () => {
+        let digits = phoneInput.value.replace(/\D/g, '');
+        if (!digits.startsWith('7')) digits = '7' + digits.replace(/^8/, '');
+        digits = digits.slice(0, 11);
+
+        let res = '+7';
+        if (digits.length > 1) res += ' (' + digits.slice(1, 4);
+        if (digits.length >= 4) res += ') ' + digits.slice(4, 7);
+        if (digits.length >= 7) res += '-' + digits.slice(7, 9);
+        if (digits.length >= 9) res += '-' + digits.slice(9, 11);
+        phoneInput.value = res;
+    });
+})();
+
     </script>
 
     <script>
@@ -1873,7 +1931,7 @@
                 const countryRaw = getVal(r, ['Страна', 'Локация', 'Куда летали', 'Направление', 'Тур', 'country', 'location']).replace(/</g, "&lt;");
                 const country = countryRaw ? countryRaw.charAt(0).toUpperCase() + countryRaw.slice(1) : '';
                 const reviewDate = getVal(r, ['Дата', 'Дата написания', 'Дата отзыва', 'Дата поездки', 'date']).replace(/</g, "&lt;");
-                const isLong = text.length > 280;
+                const isLong = text.length > 420;
 
                   return `
                 <article data-review-text="${text.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-name="${name.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-country="${country.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" data-review-date="${reviewDate.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" class="min-h-[380px] bg-brand_bg/65 border border-brand_dark/8 p-5 lg:p-6 rounded-2xl flex flex-col">
@@ -1883,7 +1941,7 @@
                         </div>
                         ${reviewDate ? `<span class="text-xs font-medium text-brand_dark/50 tabular shrink-0">${reviewDate}</span>` : ''}
                     </div>
-                    <p class="min-w-0 break-words text-brand_dark/85 text-sm sm:text-[15px] leading-relaxed italic ${isLong ? 'line-clamp-6 mb-3' : 'mb-6'}">«${text}»</p>
+                   <p class="min-w-0 break-words text-brand_dark/85 text-sm sm:text-[15px] leading-relaxed italic ${isLong ? 'line-clamp-[10] mb-3' : 'mb-6'}">«${text}»</p>
                     ${isLong ? `<button type="button" onclick="openReviewModal(this)" class="self-start text-xs font-bold text-brand_accent hover:text-brand_dark mb-4 transition-colors">Читать полностью →</button>` : ''}
                     <div class="mt-auto border-t border-brand_dark/10 pt-4 flex items-center justify-between gap-2 min-w-0">
                         <p class="font-bold text-sm text-brand_dark truncate">${name}</p>
@@ -2129,6 +2187,13 @@
                 }, 900);
             });
         }
+        const tg = (document.getElementById('req-tg')?.value || '').trim();
+const commentLines = [
+    'Тип: Запрос на консультацию / подбор тура',
+    tg ? `Telegram: ${tg}` : '',
+    notes ? `Пожелания туриста:\n${notes}` : 'Пожелания туриста: не указаны'
+].filter(Boolean).join('\n');
+
 
         // 2. Заявка с формы консультации («Доверить подбор эксперту») — мгновенный отклик
         const simpleForm = document.getElementById('simple-request-form');
@@ -2404,7 +2469,65 @@
             ]);
         });
     
-    </script>
+   <div id="tv-results-overlay" role="dialog" aria-modal="true" aria-label="Результаты поиска туров">
+    <div id="tv-results-dialog">
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-brand_dark/10 bg-brand_bg/60">
+            <span class="font-bold text-sm text-brand_dark">Результаты поиска туров</span>
+            <button type="button" onclick="closeTourvisorOverlay()" aria-label="Закрыть поиск" class="w-9 h-9 rounded-full bg-white border border-brand_dark/10 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">✕</button>
+        </div>
+        <div id="tv-results-body"></div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const overlay = document.getElementById('tv-results-overlay');
+        const body = document.getElementById('tv-results-body');
+        const tvContainer = document.getElementById('tourvisor-widget-container');
+
+        window.closeTourvisorOverlay = function() {
+            overlay.classList.remove('tv-open');
+            document.body.style.overflow = '';
+        };
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) window.closeTourvisorOverlay();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && overlay.classList.contains('tv-open')) window.closeTourvisorOverlay();
+        });
+
+        function moveResultsToModal() {
+            const results = tvContainer && tvContainer.querySelector('.TVSearchResults, .TVResultsWrap, .TVMainResult');
+            if (results && !body.contains(results)) {
+                body.innerHTML = '';
+                body.appendChild(results);
+                overlay.classList.add('tv-open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Следим за появлением выдачи при нажатии на кнопку лупы / «Найти туры»
+        if (tvContainer) {
+            const obs = new MutationObserver(() => {
+                setTimeout(moveResultsToModal, 80);
+            });
+            obs.observe(tvContainer, { childList: true, subtree: true });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[class*="SearchButton"], [class*="TVButton"], .TVSearchFormButton')) {
+                setTimeout(() => {
+                    if (body.children.length > 0) {
+                        overlay.classList.add('tv-open');
+                        document.body.style.overflow = 'hidden';
+                    }
+                }, 150);
+            }
+        }, true);
+    })();
+</script>
+
 
     <!-- Трекер событий для живой аналитики -->
     <script src="/assets/js/analytics.js"></script>
