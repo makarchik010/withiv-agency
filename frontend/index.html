@@ -746,14 +746,12 @@
                     <div id="map-chips-container" class="flex flex-wrap content-start items-start gap-1.5 mt-3 pt-3 border-t border-brand_dark/8 flex-1 min-h-0 overflow-y-auto"></div>
                 </div>
 
-                <!-- Правая карточка: Фото и описание (ровно 500px на десктопе, не прыгает при смене стран) -->
+                <!-- Правая карточка: Фото и описание (ровно 500px на десктопе, на всю ширину) -->
                 <div class="lg:col-span-6 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm lg:h-[500px]">
-                    <div class="grid grid-cols-1 md:grid-cols-12 h-full">
-                        <div class="md:col-span-6 relative h-[320px] md:h-full bg-[#EEF2EF] overflow-hidden flex items-center justify-center">
-                            <img id="exp-photo-bg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-30">
-                         <div class="md:col-span-6 relative h-[320px] md:h-full bg-[#EEF2EF] overflow-hidden">
-    <img id="exp-photo" src="" alt="Фотография путешествия" class="travel-map-main-photo w-full h-full object-cover object-[center_20%] transition-all duration-500 select-none pointer-events-none">
-</div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 h-full w-full">
+                        <div class="md:col-span-6 relative h-[320px] md:h-full bg-[#EEF2EF] overflow-hidden">
+                            <img id="exp-photo" src="" alt="Фотография путешествия" class="travel-map-main-photo w-full h-full object-cover object-[center_20%] transition-all duration-500 select-none pointer-events-none">
+                        </div>
 
                         <div class="md:col-span-6 p-5 sm:p-6 min-w-0 flex flex-col gap-3 h-full overflow-hidden">
                             <div class="flex items-start justify-between gap-2 shrink-0">
@@ -782,7 +780,7 @@
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                                     </button>
                                 </div>
-                                <button type="button" onclick="requestSelectedDestination()" class="bg-brand_bg hover:bg-brand_accent hover:text-white text-brand_dark border border-brand_dark/15 px-3 py-2 rounded-xl text-xs font-bold transition-colors">
+                                <button type="button" onclick="requestSelectedDestination()" class="bg-brand_bg hover:bg-brand_accent hover:text-white text-brand_dark border border-brand_dark/15 px-3 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap">
                                     Хочу сюда →
                                 </button>
                             </div>
