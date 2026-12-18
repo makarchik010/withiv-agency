@@ -1439,7 +1439,6 @@
                     </g>
                 `;
             }).join('');
-            reviewsPage = 0; updateReviewsPosition();
 
             // Build destination chips only when the data changes. Replacing innerHTML
             // on every selection recreates all flag images and can make the wrapped
@@ -1600,31 +1599,6 @@
                 });
             }
         } catch (e) {}
-
-            let reviewsPage = 0;
-
-        function getReviewsCols() {
-            if (window.innerWidth >= 1100) return 4;
-            if (window.innerWidth >= 640) return 2;
-            return 1;
-        }
-
-        function updateReviewsPosition() {
-            const container = document.getElementById('reviews-container');
-            if (!container) return;
-            const cards = container.querySelectorAll('article');
-            if (!cards.length) return;
-
-            const cols = getReviewsCols();
-            const maxPage = Math.max(0, Math.ceil(cards.length / cols) - 1);
-            if (reviewsPage > maxPage) reviewsPage = maxPage;
-            if (reviewsPage < 0) reviewsPage = 0;
-
-            const gap = parseFloat(getComputedStyle(container).columnGap) || 20;
-            const viewportWidth = container.parentElement.getBoundingClientRect().width;
-            const offset = reviewsPage * (viewportWidth + gap);
-            container.style.transform = `translateX(-${offset}px)`;
-        }
 
              let reviewsIndex = 0;
 
@@ -1921,8 +1895,10 @@
                     </div>
                 </article>`;
             }).join('');
+            reviewsIndex = 0;
+            updateReviewsPosition();
         }
-: reviewsIndex = 0; updateReviewsPosition();
+
     </script>
 
     <script>
