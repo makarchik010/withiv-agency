@@ -30,14 +30,13 @@
     <!-- Главный сниппет выдачи Яндекса и Google -->
     <title>Турагентство Withiv — подбор и онлайн-поиск туров по всему миру</title>
 
-
     <!-- Подтверждение прав Яндекс Вебмастера и Google Search Console -->
     <meta name="yandex-verification" content="5236d40df74bd165" />
     <meta name="google-site-verification" content="9ldLD77TBXp2IB9LcP_qesdvdetXQeELBxsY3yTo1Us" />
 
-    <!-- Описание с вариантами названия, геопривязкой и ключевыми фразами -->
-      <meta name="description" content="Подбираем туры онлайн по всей России и миру. Сравниваем предложения 80 туроператоров, помогаем выбрать отель и сопровождаем 24/7.">
-  <meta name="author" content="Анастасия Иванова — Турагентство Withiv">
+    <!-- Описание -->
+    <meta name="description" content="Подбираем туры онлайн по всей России и миру. Сравниваем предложения 80 туроператоров, помогаем выбрать отель и сопровождаем 24/7.">
+    <meta name="author" content="Анастасия Иванова — Турагентство Withiv">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://travel.iv-group.pro/">
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -172,59 +171,28 @@
     <meta property="og:site_name" content="Турагентство Withiv">
     <meta property="og:image" content="https://travel.iv-group.pro/logo.jpg?v=2">
 
-
-    <!-- Расширенная микроразметка Schema.org (TravelAgency + Person, читается роботами Яндекса и Google) -->
+    <!-- Расширенная микроразметка Schema.org -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TravelAgency",
       "email": "info@iv-group.pro",
       "name": "Турагентство Withiv",
-      "alternateName": [
-        "Withiv",
-        "Withiv Travel",
-        "ВизАйВи",
-        "Виз Ай Ви"
-      ],
+      "alternateName": ["Withiv", "Withiv Travel", "ВизАйВи", "Виз Ай Ви"],
       "slogan": "Не просто туры. Впечатления на всю жизнь",
       "founder": {
         "@type": "Person",
         "name": "Анастасия Иванова",
         "givenName": "Анастасия",
         "familyName": "Иванова",
-        "alternateName": [
-          "Анастасия Иванова"
-        ],
         "jobTitle": "Основатель турагентства Withiv, персональный эксперт по путешествиям"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ижевск",
-        "addressRegion": "Удмуртская Республика",
-        "addressCountry": "RU"
       },
       "url": "https://travel.iv-group.pro/",
       "logo": "https://travel.iv-group.pro/logo.jpg",
-      "image": "https://travel.iv-group.pro/hero.jpg",
-      "description": "Официальный сайт турагентства Withiv (ВизАйВи / Визив) — travel.iv-group.pro. Индивидуальный подбор туров от Анастасии Ивановой и онлайн-поиск путёвок по 80 туроператорам по всему миру.",
+      "image": "https://travel.iv-group.pro/logo.jpg",
+      "description": "Официальный сайт турагентства Withiv (ВизАйВи) — travel.iv-group.pro. Индивидуальный подбор туров от Анастасии Ивановой и онлайн-поиск путёвок по 80 туроператорам по всему миру.",
       "telephone": "+7-912-741-54-13",
       "priceRange": "$$",
-      "knowsAbout": [
-        "Онлайн поиск туров по 80 туроператорам",
-        "Индивидуальный подбор туров по всему миру",
-        "Турагентство ВизАйВи Ижевск",
-        "Пляжный отдых",
-        "Семейный отдых с детьми",
-        "Экскурсионные туры",
-        "VIP-путешествия",
-        "Корпоративный отдых",
-        "Оздоровительные туры",
-        "Авторские маршруты",
-        "Мексика", "Куба", "Испания", "Греция и Крит", "Кипр", "Турция",
-        "Египет", "ОАЭ", "Катар", "Бахрейн", "Таиланд", "Китай",
-        "Филиппины", "Азербайджан", "Чехия", "Белоруссия", "Мальдивы",
-        "Абхазия", "Корея", "Индонезия", "Сингапур", "Камчатка", "Сахалин", "Дагестан", "Крым", "Эльбрус"
-      ],
       "sameAs": [
         "https://t.me/withivtravel13",
         "https://t.me/nast_ivn",
@@ -289,7 +257,7 @@
         }
     </script>
     <style>
-        /* Выдача Tourvisor поверх сайта в модальном окне */
+        /* Выдача Tourvisor поверх сайта в модальном окне (вместе с фильтрами) */
         #tv-results-overlay {
             display: none;
             position: fixed;
@@ -298,7 +266,7 @@
             background: rgba(25, 57, 46, 0.72);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
-            padding: 16px;
+            padding: 12px;
             align-items: center;
             justify-content: center;
         }
@@ -308,8 +276,8 @@
         #tv-results-dialog {
             position: relative;
             width: 100%;
-            max-width: 1200px;
-            max-height: 90vh;
+            max-width: 1240px;
+            max-height: 92vh;
             background: #FFFFFF;
             border-radius: 20px;
             overflow: hidden;
@@ -319,8 +287,14 @@
         }
         #tv-results-body {
             overflow-y: auto;
-            padding: 12px 16px 20px;
+            padding: 14px 16px 24px;
             flex: 1;
+        }
+        /* На главной странице скрываем блок результатов, чтобы Hero не растягивался при закрытии модалки */
+        #tourvisor-widget-container .TVSearchResults,
+        #tourvisor-widget-container .TVResultsWrap,
+        #tourvisor-widget-container .TVMainResult {
+            display: none !important;
         }
 
         :root {
@@ -400,24 +374,13 @@
             overflow: visible;
         }
 
-        #tourvisor-widget-container .tv-search-form,
-        #tourvisor-widget-container [class*="tv-moduleid-"] {
+        .tv-search-form,
+        [class*="tv-moduleid-"] {
             width: 100% !important;
             max-width: 100% !important;
             margin: 0 !important;
             box-sizing: border-box !important;
             font-family: 'Manrope', sans-serif !important;
-        }
-
-        #tourvisor-widget-container .TVSearchResults,
-        #tourvisor-widget-container .TVResultsWrap,
-        #tourvisor-widget-container .TVMainResult {
-            background: #FFFFFF !important;
-            border-radius: 16px !important;
-            padding: 16px !important;
-            margin-top: 16px !important;
-            box-shadow: 0 20px 50px rgba(25, 57, 46, 0.16) !important;
-            overflow-x: auto !important;
         }
 
         .hp-trap {
@@ -478,19 +441,14 @@
             box-sizing: border-box !important;
         }
 
-   /* Travel map: фото на всю область без серых полей */
-#travel-map .travel-map-main-photo {
-    padding: 0 !important;
-    object-fit: cover !important;
-    object-position: center 20% !important;
-    border-radius: 0 !important;
-}
-
-        @media (max-width: 1023px) {
-            #travel-map .travel-map-main-photo {
-                padding: 10px;
-                max-height: 420px;
-            }
+        /* Travel map: фото целиком (без обрезки) + аккуратное скругление */
+        #travel-map .travel-map-main-photo {
+            padding: 0 !important;
+            object-fit: contain !important;
+            object-position: center !important;
+            border-radius: 16px !important;
+            max-width: 100%;
+            max-height: 100%;
         }
     </style>
 </head>
@@ -585,7 +543,7 @@
             </div>
         </div>
 
-        <!-- ВИДЖЕТ TOURVISOR (мягкое проявление без скачка высоты) -->
+        <!-- ВИДЖЕТ TOURVISOR -->
         <div class="relative z-10 w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mt-2">
             <div class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-5 shadow-2xl border border-white/40">
                 <div id="tourvisor-widget-container" class="w-full min-h-[110px] flex flex-col items-center justify-center text-brand_dark relative">
@@ -607,7 +565,7 @@
         <div class="bg-white rounded-[28px] p-6 sm:p-8 lg:p-9 border border-brand_dark/8 shadow-sm">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-                <!-- Левая колонка: Портрет Анастасии с единой плашкой (имя + цитата) внутри фото -->
+                <!-- Левая колонка: Портрет Анастасии -->
                 <div class="lg:col-span-5">
                     <div class="relative aspect-[3/4] w-full max-w-md mx-auto rounded-2xl overflow-hidden bg-gradient-to-b from-brand_sky to-brand_bg border border-brand_dark/10 shadow-md">
                         <img
@@ -625,7 +583,6 @@
                             <p class="type-small text-brand_dark/65">Основатель турагентства Withiv</p>
                         </div>
 
-                        <!-- Единая плотная светлая плашка поверх нижней части фото -->
                         <div style="background-color: rgba(255, 255, 255, 0.94);" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md p-4 rounded-xl border border-brand_dark/10 shadow-md">
                             <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-brand_dark/10">
                                 <div>
@@ -668,7 +625,6 @@
                         </div>
                     </div>
 
-                    <!-- Плашка с 4 цифрами внизу правой колонки -->
                     <div class="bg-brand_bg/75 rounded-2xl p-5 sm:p-6 border border-brand_dark/8">
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                             <div>
@@ -695,27 +651,23 @@
         </div>
     </section>
 
-    <!-- Интерактивная карта путешествий: «Мир моими глазами» -->
-    <section id="travel-map" class="py-7 md:py-9 bg-gradient-to-b from-brand_sky/45 via-brand_sky/25 to-brand_bg border-y border-brand_dark/8 w-full">
+    <!-- Интерактивная карта путешествий: «Мир моими глазами» (компактная, помещается в один экран ноутбука) -->
+    <section id="travel-map" class="py-5 md:py-6 bg-gradient-to-b from-brand_sky/45 via-brand_sky/25 to-brand_bg border-y border-brand_dark/8 w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-4 md:mb-5">
-                <div class="max-w-4xl">
-                    <h2 class="type-h2 text-brand_dark mb-1.5">Мир моими глазами</h2>
-<p class="text-sm sm:text-base text-brand_dark/80 leading-relaxed">
-    <strong class="text-brand_dark block mb-1">За каждой отметкой на этой карте — моя личная история и опыт.</strong>
-    Плавала с китовыми акулами, поднималась на вулкан, наблюдала за медведями в дикой природе и прошла два морских круиза. Нажмите на точку или страну, чтобы открыть фото и детали.
-</p>
-
-
-                </div>
+            <div class="mb-3 md:mb-4">
+                <h2 class="type-h2 text-brand_dark mb-1">Мир моими глазами</h2>
+                <p class="text-xs sm:text-sm text-brand_dark/80 leading-relaxed">
+                    <strong class="text-brand_dark block mb-0.5">За каждой отметкой на этой карте — моя личная история и опыт.</strong>
+                    Плавала с китовыми акулами, поднималась на вулкан, наблюдала за медведями в дикой природе и прошла два морских круиза. Нажмите на точку или страну, чтобы открыть фото и детали.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
 
-                <!-- Левая карточка: Карта мира (ровно 500px на десктопе) -->
-                <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-5 border border-brand_dark/8 shadow-sm flex flex-col lg:h-[500px]">
+                <!-- Левая карточка: Карта мира (385px на десктопе — целиком влезает в экран) -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-3 sm:p-4 border border-brand_dark/8 shadow-sm flex flex-col lg:h-[385px]">
                     <div class="relative w-full overflow-hidden rounded-2xl bg-[#EEF6F8] border border-brand_dark/5 shrink-0">
-                        <svg id="world-map-svg" viewBox="0 0 1000 470" class="w-full h-auto max-h-[250px] block select-none" role="img" aria-label="Карта путешествий Анастасии Ивановой">
+                        <svg id="world-map-svg" viewBox="0 0 1000 470" class="w-full h-auto max-h-[165px] block select-none" role="img" aria-label="Карта путешествий Анастасии Ивановой">
                             <g stroke="#19392E" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="4 4">
                                 <line x1="0" y1="115" x2="1000" y2="115"/>
                                 <line x1="0" y1="235" x2="1000" y2="235"/>
@@ -745,17 +697,17 @@
                         </svg>
                     </div>
 
-                    <div id="map-chips-container" class="flex flex-wrap content-start items-start gap-1.5 mt-3 pt-3 border-t border-brand_dark/8 flex-1 min-h-0 overflow-y-auto"></div>
+                    <div id="map-chips-container" class="flex flex-wrap content-start items-start gap-1 mt-2 pt-2 border-t border-brand_dark/8 flex-1 min-h-0 overflow-y-auto"></div>
                 </div>
 
-                <!-- Правая карточка: Фото и описание (ровно 500px на десктопе, на всю ширину) -->
-                <div class="lg:col-span-6 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm lg:h-[500px]">
+                <!-- Правая карточка: Фото целиком со скруглением + описание (ровно 385px на десктопе) -->
+                <div class="lg:col-span-6 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm lg:h-[385px]">
                     <div class="grid grid-cols-1 md:grid-cols-12 h-full w-full">
-                        <div class="md:col-span-6 relative h-[320px] md:h-full bg-[#EEF2EF] overflow-hidden">
-                            <img id="exp-photo" src="" alt="Фотография путешествия" class="travel-map-main-photo w-full h-full object-cover object-[center_20%] transition-all duration-500 select-none pointer-events-none">
+                        <div class="md:col-span-6 relative h-[260px] md:h-full bg-[#F6F2E9]/55 p-2.5 flex items-center justify-center overflow-hidden">
+                            <img id="exp-photo" src="" alt="Фотография путешествия" class="travel-map-main-photo relative z-10 w-auto h-auto max-w-full max-h-full rounded-2xl shadow-sm transition-all duration-500 select-none pointer-events-none">
                         </div>
 
-                        <div class="md:col-span-6 p-5 sm:p-6 min-w-0 flex flex-col gap-3 h-full overflow-hidden">
+                        <div class="md:col-span-6 p-4 sm:p-5 min-w-0 flex flex-col gap-2.5 h-full overflow-hidden">
                             <div class="flex items-start justify-between gap-2 shrink-0">
                                 <div class="min-w-0">
                                     <span id="exp-tag" class="inline-block text-[10px] font-bold uppercase tracking-widest bg-brand_sky/80 text-brand_dark px-2.5 py-0.5 rounded-full mb-1">Личный маршрут</span>
@@ -769,11 +721,11 @@
                                 <span id="exp-cost-badge" style="display: none;" class="hidden inline-flex items-center px-3 py-0.5 rounded-full bg-brand_sky/80 text-brand_dark text-xs font-bold tabular"></span>
                             </div>
 
-                            <blockquote id="exp-impression" class="min-w-0 flex-1 min-h-0 overflow-y-auto pr-1 text-sm sm:text-base font-medium text-brand_dark leading-[1.6] break-normal [overflow-wrap:break-word] hyphens-none">
+                            <blockquote id="exp-impression" class="min-w-0 flex-1 min-h-0 overflow-y-auto pr-1 text-sm font-medium text-brand_dark leading-[1.55] break-normal [overflow-wrap:break-word] hyphens-none">
                                 «Побывала на панорамной площадке с видом на Marina Bay Sands и в футуристическом саду светящихся деревьев»
                             </blockquote>
 
-                            <div class="pt-3 mt-auto border-t border-brand_dark/10 flex items-center justify-between gap-2 shrink-0">
+                            <div class="pt-2.5 mt-auto border-t border-brand_dark/10 flex items-center justify-between gap-2 shrink-0">
                                 <div class="flex items-center gap-2">
                                     <button type="button" onclick="stepDestination(-1)" aria-label="Предыдущее направление" class="w-9 h-9 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
@@ -791,8 +743,6 @@
                 </div>
 
             </div>
-
-
         </div>
     </section>
 
@@ -822,12 +772,11 @@
                 <span class="type-label text-brand_accent block mb-2">Доверие</span>
                 <h2 class="type-h2">Отзывы наших туристов</h2>
             </div>
-<div class="flex items-center gap-2 shrink-0">
-
-                <button type="button" onclick="scrollReviews(-440)" aria-label="Предыдущие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="scrollReviews(-440)" aria-label="Предыдущие отзывы" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <button type="button" onclick="scrollReviews(440)" aria-label="Следующие отзывы" class="w-11 h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
+                <button type="button" onclick="scrollReviews(440)" aria-label="Следующие отзывы" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                 </button>
             </div>
@@ -1001,7 +950,7 @@
         </div>
     </section>
 
-    <!-- Спокойный Footer с аккуратными QR-карточками Telegram + плашка SKOV TECHNOLOGIES -->
+    <!-- Footer -->
     <footer id="contacts" class="bg-brand_bg text-brand_dark border-t border-brand_dark/10 mt-auto w-full">
         <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -1033,7 +982,7 @@
                     </ul>
                 </div>
 
-                <!-- Контакты и аккуратные QR-карточки Telegram -->
+                <!-- Контакты и QR-карточки Telegram -->
                 <div class="lg:col-span-5">
                     <h4 class="type-label text-brand_dark/45 mb-3.5">Контакты и Telegram</h4>
                     <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 mb-4 type-small text-brand_dark/80">
@@ -1092,7 +1041,7 @@
 
             <div class="border-t border-brand_dark/10 mt-10 pt-6 flex flex-col items-center text-center gap-3 text-xs text-brand_dark/50">
                 <div class="w-full flex flex-col sm:flex-row justify-between items-center gap-3">
-                    <p>&copy; 2026 Турагентство Withiv / ВизАйВи (travel.iv-group.pro) · Подбор и поиск туров от Анастасии Ивановой в Ижевске и онлайн по всему миру. Не является публичной офертой (ст. 437 ГК РФ).</p>
+                    <p>&copy; 2026 Турагентство Withiv / ВизАйВи (travel.iv-group.pro) · Подбор и поиск туров онлайн по всей России и миру. Не является публичной офертой (ст. 437 ГК РФ).</p>
                     <button type="button" onclick="openPrivacy()" class="hover:text-brand_dark transition-colors underline underline-offset-4">Политика конфиденциальности</button>
                 </div>
 
@@ -1109,18 +1058,18 @@
         <button type="button" onclick="acceptCookies()" class="bg-brand_dark text-white px-4 py-2 rounded-lg text-xs font-bold shrink-0 hover:bg-brand_accent transition-colors">Понятно</button>
     </div>
 
-    <!-- Модальное окно для результатов поиска Tourvisor -->
-    <div id="tv-results-overlay" role="dialog" aria-modal="true" aria-label="Результаты поиска туров">
+    <!-- Модальное окно для поиска и результатов Tourvisor (вместе с фильтрами) -->
+    <div id="tv-results-overlay" role="dialog" aria-modal="true" aria-label="Поиск туров">
         <div id="tv-results-dialog">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-brand_dark/10 bg-brand_bg/60">
-                <span class="font-bold text-sm text-brand_dark">Результаты поиска туров</span>
+            <div class="flex items-center justify-between px-5 py-3 border-b border-brand_dark/10 bg-brand_bg/60 shrink-0">
+                <span class="font-bold text-sm text-brand_dark">Поиск туров онлайн</span>
                 <button type="button" onclick="closeTourvisorOverlay()" aria-label="Закрыть поиск" class="w-9 h-9 rounded-full bg-white border border-brand_dark/10 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">✕</button>
             </div>
             <div id="tv-results-body"></div>
         </div>
     </div>
 
-    <!-- Плавный загрузчик Tourvisor + маска телефона -->
+    <!-- Загрузчик Tourvisor + маска телефона -->
     <script>
         (function() {
             const container = document.getElementById('tourvisor-widget-container');
@@ -1224,7 +1173,6 @@
         const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop';
         let globalTours = [];
 
-        // Плавная навигация по якорным ссылкам с разрешением скролла
         document.querySelectorAll('a.nav-scroll').forEach(link => {
             link.addEventListener('click', (e) => {
                 const href = link.getAttribute('href');
@@ -1240,7 +1188,6 @@
             });
         });
 
-        // Перевод logo.jpg в чистый прозрачный PNG без белого фона (изумруд визитки #19392E)
         (function() {
             function keyOutLogoBackground(img) {
                 if (!img || !img.naturalWidth || img.dataset.keyed === '1') return;
@@ -1289,108 +1236,53 @@
             }
         })();
 
-        // Сохранение исходных пропорций без обрезки текста и лиц
- function optimizeCloudinaryUrl(url, width = 900) {
-    if (!url || !String(url).startsWith('http')) return FALLBACK_IMAGE;
-    if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
-        return url.replace(/\/upload\/(?:[^/]+\/)?/, `/upload/c_limit,f_jpg,q_auto,w_${width}/`);
-    }
-    return url;
-}
+        // Принудительный JPG вместо f_auto, чтобы не темнели HDR/HEIC-фото
+        function optimizeCloudinaryUrl(url, width = 900) {
+            if (!url || !String(url).startsWith('http')) return FALLBACK_IMAGE;
+            if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
+                return url.replace(/\/upload\/(?:[^/]+\/)?/, `/upload/c_limit,f_jpg,q_auto,w_${width}/`);
+            }
+            return url;
+        }
 
         const COUNTRY_COORDS_FALLBACK = {
-            'абхазия': [608, 138],
-            'австралия': [868, 332],
-            'австрия': [536, 124],
-            'азербайджан': [626, 138],
-            'албания': [554, 138],
-            'армения': [618, 140],
-            'бахрейн': [638, 174],
-            'белоруссия': [562, 104],
-            'болгария': [568, 134],
-            'бразилия': [356, 278],
-            'великобритания': [488, 110],
-            'венгрия': [548, 122],
-            'вьетнам': [802, 222],
-            'германия': [522, 112],
-            'греция и крит': [566, 144],
-            'греция': [566, 144],
-            'грузия': [614, 136],
-            'доминикана': [298, 192],
-            'египет': [584, 184],
-            'израиль': [594, 164],
-            'индия': [718, 196],
-            'индонезия': [820, 273],
-            'испания': [484, 146],
-            'испания, барселона': [496, 140],
-            'испания, тенерифе': [454, 171],
-            'италия': [532, 136],
-            'казахстан': [678, 116],
-            'катар': [644, 178],
-            'кипр': [590, 156],
-            'китай': [825, 162],
-            'китай, хайнань': [808, 198],
-            'китай, шанхай': [842, 166],
-            'корея': [874, 146],
-            'куба': [279, 189],
-            'маврикий': [656, 296],
-            'малайзия': [788, 238],
-            'мальдивы': [704, 238],
-            'марокко': [476, 164],
-            'мексика': [254, 192],
-            'оаэ': [658, 183],
-            'оман': [656, 192],
-            'португалия': [472, 144],
-            'россия': [650, 92],
-            'россия, алтай': [736, 108],
-            'россия, байкал': [794, 104],
-            'россия, дагестан': [620, 132],
-            'россия, камчатка': [941, 100],
-            'россия, крым': [584, 132],
-            'россия, сахалин': [896, 119],
-            'россия, сочи': [604, 134],
-            'россия, эльбрус': [612, 134],
-            'сейшелы': [654, 254],
-            'сербия': [554, 130],
-            'сингапур': [788, 246],
-            'сша': [198, 142],
-            'таиланд': [785, 222],
-            'танзания': [596, 262],
-            'тунис': [524, 160],
-            'турция': [598, 146],
-            'турция, анталия': [585, 138],
-            'турция, стамбул': [580, 138],
-            'узбекистан': [674, 136],
-            'филиппины': [840, 218],
-            'франция': [502, 126],
-            'хорватия': [542, 128],
-            'черногория': [550, 134],
-            'чехия': [534, 118],
-            'швейцария': [518, 124],
-            'шри-ланка': [728, 230],
-            'япония': [888, 146]
+            'абхазия': [608, 138], 'австралия': [868, 332], 'австрия': [536, 124],
+            'азербайджан': [626, 138], 'албания': [554, 138], 'армения': [618, 140],
+            'бахрейн': [638, 174], 'белоруссия': [562, 104], 'болгария': [568, 134],
+            'бразилия': [356, 278], 'великобритания': [488, 110], 'венгрия': [548, 122],
+            'вьетнам': [802, 222], 'германия': [522, 112], 'греция и крит': [566, 144],
+            'греция': [566, 144], 'грузия': [614, 136], 'доминикана': [298, 192],
+            'египет': [584, 184], 'израиль': [594, 164], 'индия': [718, 196],
+            'индонезия': [820, 273], 'испания': [484, 146], 'испания, барселона': [496, 140],
+            'испания, тенерифе': [454, 171], 'италия': [532, 136], 'казахстан': [678, 116],
+            'катар': [644, 178], 'кипр': [590, 156], 'китай': [825, 162],
+            'китай, хайнань': [808, 198], 'китай, шанхай': [842, 166], 'корея': [874, 146],
+            'куба': [279, 189], 'маврикий': [656, 296], 'малайзия': [788, 238],
+            'мальдивы': [704, 238], 'марокко': [476, 164], 'мексика': [254, 192],
+            'оаэ': [658, 183], 'оман': [656, 192], 'португалия': [472, 144],
+            'россия': [650, 92], 'россия, алтай': [736, 108], 'россия, байкал': [794, 104],
+            'россия, дагестан': [620, 132], 'россия, камчатка': [941, 100], 'россия, крым': [584, 132],
+            'россия, сахалин': [896, 119], 'россия, сочи': [604, 134], 'россия, эльбрус': [612, 134],
+            'сейшелы': [654, 254], 'сербия': [554, 130], 'сингапур': [788, 246],
+            'сша': [198, 142], 'таиланд': [785, 222], 'танзания': [596, 262],
+            'тунис': [524, 160], 'турция': [598, 146], 'турция, анталия': [585, 138],
+            'турция, стамбул': [580, 138], 'узбекистан': [674, 136], 'филиппины': [840, 218],
+            'франция': [502, 126], 'хорватия': [542, 128], 'черногория': [550, 134],
+            'чехия': [534, 118], 'швейцария': [518, 124], 'шри-ланка': [728, 230], 'япония': [888, 146]
         };
 
         function resolveCoords(rawCoords, countryName) {
             const str = String(rawCoords || '').trim();
             if (str.includes(';')) {
                 const parts = str.split(';').map(Number).filter(n => !isNaN(n) && n > 0);
-                if (parts.length >= 2 && parts[0] <= 1000 && parts[1] <= 470) {
-                    return [parts[0], parts[1]];
-                }
+                if (parts.length >= 2 && parts[0] <= 1000 && parts[1] <= 470) return [parts[0], parts[1]];
             }
             const nameKey = String(countryName || '').trim().toLowerCase();
-            if (COUNTRY_COORDS_FALLBACK[nameKey]) {
-                return COUNTRY_COORDS_FALLBACK[nameKey];
-            }
+            if (COUNTRY_COORDS_FALLBACK[nameKey]) return COUNTRY_COORDS_FALLBACK[nameKey];
             const partsFallback = str.split(/[,\s]+/).map(Number).filter(n => !isNaN(n) && n > 0);
-            if (partsFallback.length >= 2 && partsFallback[0] <= 1000 && partsFallback[1] <= 470) {
-                return [partsFallback[0], partsFallback[1]];
-            }
+            if (partsFallback.length >= 2 && partsFallback[0] <= 1000 && partsFallback[1] <= 470) return [partsFallback[0], partsFallback[1]];
             const baseKey = nameKey.split(',')[0].trim();
-            if (COUNTRY_COORDS_FALLBACK[baseKey]) {
-                return COUNTRY_COORDS_FALLBACK[baseKey];
-            }
+            if (COUNTRY_COORDS_FALLBACK[baseKey]) return COUNTRY_COORDS_FALLBACK[baseKey];
             return [560, 140];
         }
 
@@ -1438,9 +1330,7 @@
                 } else {
                     const existingPersonal = String(existing.image || '').includes('cloudinary.com');
                     const currentPersonal = String(item.image || '').includes('cloudinary.com');
-                    if (currentPersonal && !existingPersonal) {
-                        uniqueByName.set(key, item);
-                    }
+                    if (currentPersonal && !existingPersonal) uniqueByName.set(key, item);
                 }
             });
 
@@ -1465,8 +1355,7 @@
                     impression: String(r['Впечатление'] || '').trim(),
                     cost: String(r['Стоимость'] || '').trim(),
                     image: String(r['Фото'] || FALLBACK_IMAGE).trim(),
-                    x,
-                    y
+                    x, y
                 };
             });
             return groupAndDedupeCountries(mapped);
@@ -1506,15 +1395,15 @@
                 chipsContainer.innerHTML = expertDestinations.map((d, idx) => `
                     <button type="button" data-destination-index="${idx}"
                         onclick="selectDestination(${idx})"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
-                        ${formatFlag(d.flag, 'w-4 h-3')}<span>${String(d.name).replace(/</g, '&lt;')}</span>
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap">
+                        ${formatFlag(d.flag, 'w-3.5 h-2.5')}<span>${String(d.name).replace(/</g, '&lt;')}</span>
                     </button>
                 `).join('');
             }
 
             Array.from(chipsContainer.children).forEach((button, idx) => {
                 const isActive = idx === activeDestIndex;
-                button.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                button.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors ${
                     isActive
                         ? 'bg-brand_dark text-white shadow-sm'
                         : 'bg-brand_bg/75 text-brand_dark/80 hover:bg-brand_sky/60'
@@ -1525,14 +1414,9 @@
             const current = expertDestinations[activeDestIndex];
             const smartImg = optimizeCloudinaryUrl(current.image, 900);
             const photoEl = document.getElementById('exp-photo');
-            const bgEl = document.getElementById('exp-photo-bg');
             if (photoEl) {
                 photoEl.src = smartImg;
                 photoEl.onerror = function() { this.onerror = null; this.src = FALLBACK_IMAGE; };
-            }
-            if (bgEl) {
-                bgEl.src = smartImg;
-                bgEl.onerror = function() { this.onerror = null; this.src = FALLBACK_IMAGE; };
             }
 
             document.getElementById('exp-tag').innerText = current.tag;
@@ -1700,6 +1584,7 @@
         };
 
         window.addEventListener('resize', updateReviewsPosition);
+
         // Свайп пальцем для отзывов на телефоне
         (function() {
             const vp = document.querySelector('.reviews-viewport');
@@ -1721,7 +1606,6 @@
             }, { passive: true });
         })();
 
-        // Парсер дат (понимает «Март 2026», «12.11.2026», «2026-11-12» и т.д.)
         function parseReviewDate(str) {
             if (!str) return 0;
             const s = String(str).trim().toLowerCase();
@@ -1783,9 +1667,7 @@
                     const cacheBusterUrl = new URL(url);
                     cacheBusterUrl.searchParams.append('_t', new Date().getTime());
 
-                    const response = await fetch(cacheBusterUrl.toString(), {
-                        signal: controller.signal
-                    });
+                    const response = await fetch(cacheBusterUrl.toString(), { signal: controller.signal });
                     clearTimeout(timeoutId);
 
                     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
@@ -1793,9 +1675,7 @@
                 } catch (e) {
                     if (i === maxRetries - 1) throw e;
                     const loadingText = document.getElementById('loading-text');
-                    if (loadingText) {
-                        loadingText.innerText = `Подключение к базе предложений (${i + 1}/${maxRetries})...`;
-                    }
+                    if (loadingText) loadingText.innerText = `Подключение к базе предложений (${i + 1}/${maxRetries})...`;
                     await new Promise(resolve => setTimeout(resolve, delay));
                 }
             }
@@ -2129,7 +2009,6 @@
             return (Date.now() - last) > 45000;
         }
 
-        // 1. Заявка из карточки «Интересные предложения» («Хочу сюда») — мгновенный отклик
         const modalForm = document.getElementById('modal-form');
         if (modalForm) {
             modalForm.addEventListener('submit', (e) => {
@@ -2203,7 +2082,6 @@
             });
         }
 
-        // 2. Заявка с формы консультации («Доверить подбор эксперту»)
         const simpleForm = document.getElementById('simple-request-form');
         if (simpleForm) {
             const submitBtn = document.getElementById('req-submit-btn');
@@ -2303,9 +2181,7 @@
                         clearTimeout(timeoutId);
                     }
 
-                    if (!response.ok) {
-                        throw new Error(`HTTP ${response.status}`);
-                    }
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
                     localStorage.setItem('withiv_last_submit', String(Date.now()));
                     simpleForm.style.display = 'none';
@@ -2330,7 +2206,7 @@
     </script>
 
     <script>
-        // 3. Чистый перехват реальных заявок из виджета Tourvisor
+        // Перехват реальных заявок из виджета Tourvisor
         (function() {
             let lastLeadHash = '';
             const origFetch = window.fetch;
@@ -2461,9 +2337,7 @@
                     }
                 });
 
-                if (phone) {
-                    sendCleanTourvisorLead(name, phone, extra);
-                }
+                if (phone) sendCleanTourvisorLead(name, phone, extra);
             }, true);
         })();
 
@@ -2478,50 +2352,45 @@
         });
     </script>
 
-    <!-- Открытие выдачи Tourvisor поверх сайта -->
+    <!-- Открытие всего виджета Tourvisor (фильтры + выдача) поверх сайта -->
     <script>
         (function() {
             const overlay = document.getElementById('tv-results-overlay');
             const body = document.getElementById('tv-results-body');
             const tvContainer = document.getElementById('tourvisor-widget-container');
+            const tvModule = tvContainer && tvContainer.querySelector('.tv-moduleid-9982416');
+            if (!overlay || !body || !tvContainer || !tvModule) return;
+
+            function openTourvisorOverlay() {
+                if (!body.contains(tvModule)) {
+                    body.appendChild(tvModule);
+                }
+                overlay.classList.add('tv-open');
+                document.body.style.overflow = 'hidden';
+            }
 
             window.closeTourvisorOverlay = function() {
                 overlay.classList.remove('tv-open');
                 document.body.style.overflow = '';
+                if (!tvContainer.contains(tvModule)) {
+                    tvContainer.appendChild(tvModule);
+                }
             };
 
             overlay.addEventListener('click', (e) => {
                 if (e.target === overlay) window.closeTourvisorOverlay();
             });
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && overlay.classList.contains('tv-open')) window.closeTourvisorOverlay();
+                if (e.key === 'Escape' && overlay.classList.contains('tv-open')) {
+                    window.closeTourvisorOverlay();
+                }
             });
 
-            function moveResultsToModal() {
-                const results = tvContainer && tvContainer.querySelector('.TVSearchResults, .TVResultsWrap, .TVMainResult');
-                if (results && !body.contains(results)) {
-                    body.innerHTML = '';
-                    body.appendChild(results);
-                    overlay.classList.add('tv-open');
-                    document.body.style.overflow = 'hidden';
-                }
-            }
-
-            if (tvContainer) {
-                const obs = new MutationObserver(() => {
-                    setTimeout(moveResultsToModal, 80);
-                });
-                obs.observe(tvContainer, { childList: true, subtree: true });
-            }
-
+            // При клике по кнопке поиска (лупе) открываем модальное окно со всем виджетом (фильтры + результаты)
             document.addEventListener('click', (e) => {
-                if (e.target.closest('[class*="SearchButton"], [class*="TVButton"], .TVSearchFormButton')) {
-                    setTimeout(() => {
-                        if (body.children.length > 0) {
-                            overlay.classList.add('tv-open');
-                            document.body.style.overflow = 'hidden';
-                        }
-                    }, 150);
+                const searchBtn = e.target.closest('[class*="SearchButton"], .TVSearchFormButton, [class*="TVButtonSearch"]');
+                if (searchBtn && tvModule.contains(searchBtn)) {
+                    setTimeout(openTourvisorOverlay, 60);
                 }
             }, true);
         })();
