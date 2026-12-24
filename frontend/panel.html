@@ -162,9 +162,9 @@
                             <div id="tour-suggest-box" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-brand_dark/15 rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto divide-y divide-brand_dark/5"></div>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase mb-1">Стоимость тура, ₽ (только цифры) *</label>
+                            <label class="block text-xs font-bold uppercase mb-1">Стоимость тура, ₽ (необязательно)</label>
                             <div class="relative">
-                                <input type="text" id="tour-price" inputmode="numeric" required placeholder="102 000" class="w-full pl-3.5 pr-9 py-2.5 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark tabular-nums">
+                                <input type="text" id="tour-price" inputmode="numeric" placeholder="102 000" class="w-full pl-3.5 pr-9 py-2.5 border border-brand_dark/20 rounded-xl focus:outline-none focus:border-brand_dark tabular-nums">
                                 <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-brand_dark/45">₽</span>
                             </div>
                         </div>
@@ -634,12 +634,12 @@
 
         function extractDigits(str) {
             const digits = String(str || '').replace(/\D/g, '');
-            return digits ? Number(digits).toLocaleString('ru-RU') : '';
+            return (digits && Number(digits) > 0) ? Number(digits).toLocaleString('ru-RU') : '';
         }
 
         function formatPriceForSite(rawDigitsStr, prefixFrom = false) {
             const digits = String(rawDigitsStr || '').replace(/\D/g, '');
-            if (!digits) return '';
+            if (!digits || Number(digits) === 0) return '';
             const formatted = Number(digits).toLocaleString('ru-RU');
             return prefixFrom ? `от ${formatted} ₽` : `${formatted} ₽`;
         }
@@ -1082,11 +1082,6 @@
             const file = document.getElementById('tour-photo-file').files[0];
 
             const priceDigits = document.getElementById('tour-price').value.replace(/\D/g, '');
-            if (!priceDigits) {
-                alert('Укажите стоимость тура цифрами');
-                document.getElementById('tour-price').focus();
-                return;
-            }
 
             if (!editRow && !file) {
                 alert('Пожалуйста, выберите фотографию отеля или баннер');
@@ -1295,7 +1290,7 @@
                                 <img src="${t['Фото'] || ''}" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-brand_sky">
                                 <div class="min-w-0">
                                     <p class="font-bold text-brand_dark truncate">${t['Название'] || ''}</p>
-                                    <p class="text-xs text-brand_dark/70 truncate">${t['Локация'] || ''} — <span class="font-semibold text-brand_dark">${t['Цена'] || ''}</span></p>
+                                    <p class="text-xs text-brand_dark/70 truncate">${t['Локация'] || ''}${t['Цена'] ? ` — <span class="font-semibold text-brand_dark">${t['Цена']}</span>` : ''}</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
