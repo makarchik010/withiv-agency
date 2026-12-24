@@ -676,7 +676,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
 
-                <!-- Левая карточка: Карта мира (385px на десктопе — целиком влезает в экран) -->
+                <!-- Левая карточка: Карта мира -->
                 <div class="lg:col-span-6 bg-white rounded-3xl p-3 sm:p-4 border border-brand_dark/8 shadow-sm flex flex-col lg:h-[385px]">
                     <div class="relative w-full overflow-hidden rounded-2xl bg-[#EEF6F8] border border-brand_dark/5 shrink-0">
                         <svg id="world-map-svg" viewBox="0 0 1000 470" class="w-full h-auto max-h-[165px] block select-none" role="img" aria-label="Карта путешествий Анастасии Ивановой">
@@ -712,7 +712,7 @@
                     <div id="map-chips-container" class="flex flex-wrap content-start items-start gap-1 mt-2 pt-2 border-t border-brand_dark/8 flex-1 min-h-0 overflow-y-auto"></div>
                 </div>
 
-                <!-- Правая карточка: Фото целиком со скруглением + описание (ровно 385px на десктопе) -->
+                <!-- Правая карточка: Фото целиком со скруглением + описание -->
                 <div class="lg:col-span-6 bg-white rounded-3xl overflow-hidden border border-brand_dark/8 shadow-sm lg:h-[385px]">
                     <div class="grid grid-cols-1 md:grid-cols-12 h-full w-full">
                         <div class="md:col-span-6 relative h-[260px] md:h-full bg-[#F6F2E9]/55 p-2.5 flex items-center justify-center overflow-hidden">
@@ -839,7 +839,7 @@
                 </div>
 
                 <div class="border-t border-brand_dark/10 pt-4 mt-auto">
-                    <div class="flex items-baseline justify-between mb-3">
+                    <div id="modal-price-row" class="flex items-baseline justify-between mb-3">
                         <span class="type-label text-brand_dark/50">Стоимость</span>
                         <span id="modal-price" class="type-h3 text-brand_dark tabular">Цена</span>
                     </div>
@@ -1741,6 +1741,11 @@
             } catch (e) {}
         }
 
+        function isEmptyOrZeroPrice(rawPrice) {
+            const val = String(rawPrice || '').trim();
+            return !val || /^(от\s*)?0(\s*₽|\s*руб\.?)?$/i.test(val);
+        }
+
         function renderTours(list) {
             const grid = document.getElementById('tours-grid');
             if (!grid) return;
@@ -1757,14 +1762,18 @@
                     const realIdx = globalTours.indexOf(tour);
                     const title = tour['Название'] ? String(tour['Название']).replace(/</g, "&lt;") : 'Предложение под запрос';
                     const location = tour['Локация'] ? String(tour['Локация']).replace(/</g, "&lt;") : 'Направление';
-                    const price = tour['Цена'] ? String(tour['Цена']).replace(/</g, "&lt;") : 'По запросу';
+                    const rawPrice = tour['Цена'] ? String(tour['Цена']).trim() : '';
+                    const priceHtml = isEmptyOrZeroPrice(rawPrice)
+                        ? `<span class="text-xs font-medium text-brand_dark/50">&nbsp;</span>`
+                        : `<span class="font-bold text-brand_dark tabular">${rawPrice.replace(/</g, "&lt;")}</span>`;
                     const details = tour['Детали'] ? String(tour['Детали']).replace(/</g, "&lt;") : '';
                     const imgUrl = optimizeCloudinaryUrl(tour['Фото'], 800);
 
                     return `
                         <article onclick="openModal(${realIdx})" class="cursor-pointer group bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand_dark/8 overflow-hidden flex flex-col">
-                            <div class="w-full aspect-[4/3] overflow-hidden relative bg-brand_bg/50">
-                                <img src="${imgUrl}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                            <div class="w-full aspect-[4/3] overflow-hidden relative bg-brand_dark/5 flex items-center justify-center">
+                                <img src="${imgUrl}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-45">
+                                <img src="${imgUrl}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" alt="${title}" loading="lazy" class="relative z-10 w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500">
                             </div>
                             <div class="p-6 flex-1 flex flex-col justify-between bg-white border-t border-brand_dark/5">
                                 <div>
@@ -1773,7 +1782,7 @@
                                     <p class="type-small text-brand_dark/60 mb-4 line-clamp-1 min-h-[1.25rem]">${details || '&nbsp;'}</p>
                                 </div>
                                 <div class="flex justify-between items-center border-t border-brand_dark/10 pt-4 mt-auto">
-                                    <span class="font-bold text-brand_dark tabular">${price}</span>
+                                    ${priceHtml}
                                     <span class="type-small font-bold text-brand_accent flex items-center gap-1">Подробнее <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
                                 </div>
                             </div>
@@ -1961,7 +1970,18 @@
                     descEl.innerText = String(t['Описание'] || t['Детали'] || 'Подробную программу тура уточняйте у менеджера');
                 }
 
-                document.getElementById('modal-price').innerText = t['Цена'] || 'По запросу';
+                const modalPriceEl = document.getElementById('modal-price');
+                const priceRow = document.getElementById('modal-price-row');
+                const rawModalPrice = t['Цена'] ? String(t['Цена']).trim() : '';
+
+                if (isEmptyOrZeroPrice(rawModalPrice)) {
+                    if (priceRow) priceRow.style.display = 'none';
+                    modalPriceEl.innerText = '';
+                } else {
+                    if (priceRow) priceRow.style.display = 'flex';
+                    modalPriceEl.innerText = rawModalPrice;
+                }
+
                 document.getElementById('modal-tour-name').value = t['Название'] || 'Без названия';
                 document.getElementById('modal-tour-loc').value = t['Локация'] || '';
 
@@ -2054,13 +2074,13 @@
 
                 const tourTitle = document.getElementById('modal-tour-name').value;
                 const tourLoc = document.getElementById('modal-tour-loc').value;
-                const tourPrice = document.getElementById('modal-price').innerText;
+                const tourPrice = document.getElementById('modal-price').innerText.trim();
 
                 const commentLines = [
                     'Тип: Заявка по подборке сайта («Хочу сюда»)',
                     `Тур: ${tourTitle}`,
                     tourLoc ? `Направление: ${tourLoc}` : '',
-                    `Стоимость: ${tourPrice}`
+                    tourPrice ? `Стоимость: ${tourPrice}` : ''
                 ].filter(Boolean).join('\n');
 
                 localStorage.setItem('withiv_last_submit', String(Date.now()));
