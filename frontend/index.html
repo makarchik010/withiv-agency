@@ -42,7 +42,7 @@
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/logo.jpg">
 
-       <!-- Защита от прыжков страницы при обновлении (Cmd+R / F5), загрузке и закрытии окон Tourvisor -->
+    <!-- Защита от прыжков страницы при обновлении (Cmd+R / F5), загрузке и закрытии окон Tourvisor -->
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
@@ -575,12 +575,33 @@
         <!-- ВИДЖЕТ TOURVISOR -->
         <div class="relative z-10 w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mt-2">
             <div class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3 sm:p-4 md:p-5 shadow-2xl border border-white/40">
-                <div id="tourvisor-widget-container" class="w-full min-h-[110px] flex flex-col items-center justify-center text-brand_dark relative">
-                    <div id="tv-loader" class="absolute inset-0 flex items-center justify-center gap-2.5 text-xs font-medium text-brand_dark/60 transition-opacity duration-300 pointer-events-auto">
-                        <span class="inline-block w-4 h-4 border-2 border-brand_accent border-t-transparent rounded-full animate-spin"></span>
-                        <span>Загружаем поиск туров...</span>
+                <div id="tourvisor-widget-container" class="w-full min-h-[340px] md:min-h-[190px] lg:min-h-[125px] flex flex-col justify-start text-brand_dark relative">
+                    <div id="tv-loader" class="absolute inset-0 flex flex-col justify-center gap-2.5 p-1 transition-opacity duration-200 pointer-events-none">
+                        <!-- Скелетон под мобильный Tourvisor -->
+                        <div class="flex flex-col gap-2.5 w-full md:hidden animate-pulse">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="h-10 rounded-xl bg-brand_dark/10"></div>
+                                <div class="h-10 rounded-xl bg-brand_dark/5"></div>
+                            </div>
+                            <div class="h-6 w-32 rounded-lg bg-brand_dark/8"></div>
+                            <div class="h-12 rounded-xl bg-brand_dark/8"></div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="h-12 rounded-xl bg-brand_dark/8"></div>
+                                <div class="h-12 rounded-xl bg-brand_dark/8"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="h-12 rounded-xl bg-brand_dark/8"></div>
+                                <div class="h-12 rounded-xl bg-brand_dark/8"></div>
+                            </div>
+                            <div class="h-12 rounded-xl bg-brand_accent/40"></div>
+                        </div>
+                        <!-- Скелетон под планшет и ПК -->
+                        <div class="hidden md:flex items-center justify-center gap-2.5 text-xs font-medium text-brand_dark/60">
+                            <span class="inline-block w-4 h-4 border-2 border-brand_accent border-t-transparent rounded-full animate-spin"></span>
+                            <span>Загружаем поиск туров...</span>
+                        </div>
                     </div>
-                    <div class="tv-search-form tv-moduleid-9982416 w-full opacity-0 transition-opacity duration-500"></div>
+                    <div class="tv-search-form tv-moduleid-9982416 w-full opacity-0 transition-opacity duration-200"></div>
                 </div>
             </div>
             <p class="text-center text-white/85 text-xs mt-3 drop-shadow">
@@ -789,8 +810,7 @@
             <div id="filter-tabs" class="flex flex-wrap gap-2 w-full lg:w-auto"></div>
         </div>
 
-<div id="tours-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 min-h-[260px]">
-
+        <div id="tours-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 min-h-[260px]">
             <div class="col-span-full py-12 text-center text-brand_dark/60 font-medium type-small">
                 <div class="inline-block w-6 h-6 border-2 border-brand_accent border-t-transparent rounded-full animate-spin mb-3"></div><br>
                 <span id="loading-text">Соединяемся с базой предложений...</span>
@@ -1125,13 +1145,16 @@
                 mod.classList.add('opacity-100');
                 if (loader) {
                     loader.classList.add('opacity-0', 'pointer-events-none');
-                    setTimeout(() => { loader.style.display = 'none'; }, 320);
+                    setTimeout(() => { loader.style.display = 'none'; }, 220);
                 }
+                setTimeout(() => {
+                    container.classList.remove('min-h-[340px]', 'md:min-h-[190px]', 'lg:min-h-[125px]');
+                }, 250);
             }
 
             const observer = new MutationObserver(() => {
                 if (isFormTrulyReady()) {
-                    requestAnimationFrame(() => setTimeout(revealWidget, 140));
+                    requestAnimationFrame(revealWidget);
                 }
             });
             observer.observe(mod, { childList: true, subtree: true });
@@ -1162,7 +1185,11 @@
                         return;
                     }
                     observer.disconnect();
+                    container.classList.remove('min-h-[340px]', 'md:min-h-[190px]', 'lg:min-h-[125px]');
+                    container.classList.add('min-h-[120px]');
                     if (loader) {
+                        loader.classList.remove('absolute', 'inset-0', 'pointer-events-none');
+                        loader.classList.add('pointer-events-auto', 'py-2');
                         loader.innerHTML = `
                             <div class="text-center py-2 px-3">
                                 <p class="text-xs text-brand_dark/75 mb-2.5">Модуль онлайн-поиска временно не ответил (возможно, мешает VPN или блокировщик рекламы).</p>
@@ -1738,7 +1765,7 @@
 
                 const locationsRaw = tours
                     .filter(t => t && typeof t === 'object' && t['Локация'])
-                    .map(t => String(t['Локация']).split(/[,\/—–]|\s+-\s+/)[0].trim())
+                    .map(t => String(t['Локация']).split(/[,\/]|\s+[—–-]\s+/)[0].trim())
                     .filter(loc => loc && loc.length <= 24);
 
                 const uniqueLocations = [...new Set(locationsRaw)];
@@ -1800,34 +1827,33 @@
                     const location = escapeHtml(rawLocation);
                     const locationAttr = escapeAttr(rawLocation);
                     const rawPrice = tour['Цена'] ? String(tour['Цена']).trim() : '';
- const priceHtml = isEmptyOrZeroPrice(rawPrice)
-    ? `<span class="text-xs font-medium text-brand_dark/50">&nbsp;</span>`
-    : `<span class="text-[13px] sm:text-sm lg:text-base font-bold text-brand_dark tabular whitespace-nowrap">${escapeHtml(rawPrice)}</span>`;
-const details = tour['Детали'] ? escapeHtml(tour['Детали']) : '';
-const imgUrl = optimizeCloudinaryUrl(tour['Фото'], 800);
+                    const priceHtml = isEmptyOrZeroPrice(rawPrice)
+                        ? `<span class="text-xs font-medium text-brand_dark/50">&nbsp;</span>`
+                        : `<span class="text-[13px] sm:text-sm lg:text-base font-bold text-brand_dark tabular whitespace-nowrap">${escapeHtml(rawPrice)}</span>`;
+                    const details = tour['Детали'] ? escapeHtml(tour['Детали']) : '';
+                    const imgUrl = optimizeCloudinaryUrl(tour['Фото'], 800);
 
-return `
-    <article onclick="openModal(${realIdx})" class="min-w-0 cursor-pointer group bg-white rounded-xl sm:rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand_dark/8 overflow-hidden flex flex-col">
-        <div class="w-full aspect-[4/5] overflow-hidden relative bg-brand_bg/50">
-            <img src="${imgUrl}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" alt="${titleAttr}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500">
-        </div>
-        <div class="p-2.5 sm:p-3.5 lg:p-4 min-w-0 flex-1 flex flex-col justify-between bg-white border-t border-brand_dark/5">
-            <div class="min-w-0">
-                <span title="${locationAttr}" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-widest text-brand_accent mb-1 truncate">${location}</span>
-                <h3 class="text-[13px] sm:text-sm lg:text-base font-bold leading-snug text-brand_dark mb-1 sm:mb-1.5 group-hover:text-brand_accent transition-colors line-clamp-2 min-h-[2.25rem] sm:min-h-[2.45rem] lg:min-h-[2.75rem]">${title}</h3>
-                <p class="text-[11px] sm:text-xs text-brand_dark/60 mb-2 sm:mb-3 line-clamp-1 sm:line-clamp-2 min-h-[1rem] sm:min-h-[2rem]">${details || '&nbsp;'}</p>
-            </div>
-            <div class="flex justify-between items-center gap-1.5 sm:gap-2 border-t border-brand_dark/10 pt-2 sm:pt-3 mt-auto">
-                ${priceHtml}
-                <span class="text-xs font-bold text-brand_accent flex items-center gap-0.5 shrink-0">
-                    <span class="${isEmptyOrZeroPrice(rawPrice) ? 'inline' : 'hidden md:inline'}">Подробнее</span>
-                    <svg class="w-4 h-4 md:w-3.5 md:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                </span>
-            </div>
-        </div>
-    </article>
-`;
-
+                    return `
+                        <article onclick="openModal(${realIdx})" class="min-w-0 cursor-pointer group bg-white rounded-xl sm:rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-brand_dark/8 overflow-hidden flex flex-col">
+                            <div class="w-full aspect-[4/5] overflow-hidden relative bg-brand_bg/50">
+                                <img src="${imgUrl}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" alt="${titleAttr}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500">
+                            </div>
+                            <div class="p-2.5 sm:p-3.5 lg:p-4 min-w-0 flex-1 flex flex-col justify-between bg-white border-t border-brand_dark/5">
+                                <div class="min-w-0">
+                                    <span title="${locationAttr}" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-widest text-brand_accent mb-1 truncate">${location}</span>
+                                    <h3 class="text-[13px] sm:text-sm lg:text-base font-bold leading-snug text-brand_dark mb-1 sm:mb-1.5 group-hover:text-brand_accent transition-colors line-clamp-2 min-h-[2.25rem] sm:min-h-[2.45rem] lg:min-h-[2.75rem]">${title}</h3>
+                                    <p class="text-[11px] sm:text-xs text-brand_dark/60 mb-2 sm:mb-3 line-clamp-1 sm:line-clamp-2 min-h-[1rem] sm:min-h-[2rem]">${details || '&nbsp;'}</p>
+                                </div>
+                                <div class="flex justify-between items-center gap-1.5 sm:gap-2 border-t border-brand_dark/10 pt-2 sm:pt-3 mt-auto">
+                                    ${priceHtml}
+                                    <span class="text-xs font-bold text-brand_accent flex items-center gap-0.5 shrink-0">
+                                        <span class="${isEmptyOrZeroPrice(rawPrice) ? 'inline' : 'hidden md:inline'}">Подробнее</span>
+                                        <svg class="w-4 h-4 md:w-3.5 md:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
                 }).join('');
             } catch (e) {
                 grid.innerHTML = '<div class="col-span-full py-12 text-center text-red-600 type-small">Произошла ошибка при отображении предложений.</div>';
