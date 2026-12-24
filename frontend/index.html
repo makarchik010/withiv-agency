@@ -878,7 +878,49 @@
                 </div>
             </div>
 
-            <div class="w-full md:w-1/2 p-5 md:p-6 flex flex-col md:overflow-y-auto bg-brand_bg modal-scroll-col">
+<div class="relative w-full md:w-1/2 flex flex-col bg-brand_bg overflow-hidden">
+    <div class="p-5 md:p-6 pb-12 md:pb-14 flex flex-col flex-1 md:overflow-y-auto modal-scroll-col">
+        <div class="hidden md:block mb-5 pr-10">
+            <p id="modal-location" class="type-label text-brand_accent mb-2 flex items-center gap-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                <span>Локация</span>
+            </p>
+            <h3 id="modal-title-desktop" class="type-h2 text-brand_dark">Название</h3>
+        </div>
+
+        <div id="modal-details-badge" style="display: none;" class="hidden mb-4 p-3 bg-white border border-brand_dark/10 rounded-xl type-small font-medium text-brand_dark/80"></div>
+
+        <div class="type-small text-brand_dark/85 leading-relaxed mb-6 whitespace-pre-wrap flex-1" id="modal-desc">
+            Описание...
+        </div>
+
+        <div class="border-t border-brand_dark/10 pt-4 mt-auto">
+            <div id="modal-price-row" class="flex items-baseline justify-between mb-3">
+                <span class="type-label text-brand_dark/50">Стоимость</span>
+                <span id="modal-price" class="type-h3 text-brand_dark tabular">Цена</span>
+            </div>
+
+            <form id="modal-form" class="flex flex-col gap-2.5">
+                <input type="text" name="website_hp" class="hp-trap" tabindex="-1" autocomplete="off">
+                <input type="hidden" id="modal-tour-name">
+                <input type="hidden" id="modal-tour-loc">
+                <input type="text" id="modal-client-name" placeholder="Ваше имя" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
+                <input type="text" id="modal-contact" placeholder="Телефон или @telegram" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
+                <label class="flex items-start gap-2 text-[11px] text-brand_dark/70 cursor-pointer">
+                    <input type="checkbox" required class="mt-0.5 shrink-0">
+                    <span>Соглашаюсь с <button type="button" onclick="openPrivacy()" class="underline hover:text-brand_dark">Политикой конфиденциальности</button> и даю согласие на обработку персональных данных (152-ФЗ)</span>
+                </label>
+                <button type="submit" class="w-full bg-brand_dark text-white font-bold py-3.5 rounded-xl hover:bg-brand_accent transition-colors shadow-md type-small">
+                    Хочу сюда
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Мягкая нижняя рамка-затухание, чтобы текст не обрезался резко о край -->
+    <div id="modal-bottom-fade" class="hidden md:block pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-brand_bg via-brand_bg/90 to-transparent border-t border-brand_dark/5 rounded-br-2xl"></div>
+</div>
+
                 <div class="hidden md:block mb-5 pr-10">
 
                     <p id="modal-location" class="type-label text-brand_accent mb-2 flex items-center gap-1.5">
