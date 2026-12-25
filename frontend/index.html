@@ -272,21 +272,7 @@
         }
     </script>
     <style>
-       .modal-scroll-col::-webkit-scrollbar {
-    width: 6px;
-}
-.modal-scroll-col::-webkit-scrollbar-track {
-    background: rgba(25, 57, 46, 0.08);
-    border-radius: 3px;
-}
-.modal-scroll-col::-webkit-scrollbar-thumb {
-    background: rgba(25, 57, 46, 0.45);
-    border-radius: 3px;
-}
-.modal-scroll-col::-webkit-scrollbar-thumb:hover {
-    background: #19392E;
-}
- html, body, section {
+        html, body, section {
             max-width: 100%;
             overflow-x: clip;
         }
@@ -405,6 +391,21 @@
         ::-webkit-scrollbar-thumb { background: #19392E; border-radius: 3px; }
         input, select, textarea { font-size: 16px !important; }
 
+        .modal-scroll-col::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-scroll-col::-webkit-scrollbar-track {
+            background: rgba(25, 57, 46, 0.08);
+            border-radius: 3px;
+        }
+        .modal-scroll-col::-webkit-scrollbar-thumb {
+            background: rgba(25, 57, 46, 0.45);
+            border-radius: 3px;
+        }
+        .modal-scroll-col::-webkit-scrollbar-thumb:hover {
+            background: #19392E;
+        }
+
         .reviews-scroll, .hide-scrollbar {
             scrollbar-width: none;
             -ms-overflow-style: none;
@@ -450,6 +451,39 @@
         #modal-content { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
         .modal-closed #modal-content { transform: translateY(50px) scale(0.97); opacity: 0; }
         .modal-open #modal-content { transform: translateY(0) scale(1); opacity: 1; }
+
+        /* Tours carousel */
+        .tours-viewport {
+            overflow: hidden;
+            width: 100%;
+        }
+        #tours-grid.tours-carousel {
+            --tr-cols: 2;
+            --tr-gap: 12px;
+            display: flex;
+            flex-wrap: nowrap;
+            gap: var(--tr-gap);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        @media (min-width: 640px) {
+            #tours-grid.tours-carousel {
+                --tr-cols: 3;
+                --tr-gap: 16px;
+            }
+        }
+        @media (min-width: 1024px) {
+            #tours-grid.tours-carousel {
+                --tr-cols: 4;
+                --tr-gap: 24px;
+            }
+        }
+        #tours-grid.tours-carousel > article {
+            flex: 0 0 calc((100% - (var(--tr-cols) - 1) * var(--tr-gap)) / var(--tr-cols)) !important;
+            width: calc((100% - (var(--tr-cols) - 1) * var(--tr-gap)) / var(--tr-cols)) !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
 
         /* Reviews carousel: clean clipped viewport, zero peeking cards */
         .reviews-viewport {
@@ -814,21 +848,32 @@
     </section>
 
     <!-- Interesting Offers -->
-<section id="tours" class="pt-6 pb-10 md:pt-8 md:pb-14 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
-
-        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-5 md:mb-7 gap-5">
+    <section id="tours" class="pt-6 pb-10 md:pt-8 md:pb-14 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-5 md:mb-7 gap-4">
             <div>
                 <span class="type-label text-brand_accent block mb-2">Подборка агентства</span>
                 <h2 class="type-h2">Интересные предложения</h2>
             </div>
 
-            <div id="filter-tabs" class="flex flex-wrap gap-2 w-full lg:w-auto"></div>
+            <div class="flex items-center justify-between lg:justify-end gap-3 w-full lg:w-auto">
+                <div id="filter-tabs" class="flex flex-wrap gap-2"></div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="scrollTours(-1)" aria-label="Предыдущие предложения" class="w-10 h-10 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <button type="button" onclick="scrollTours(1)" aria-label="Следующие предложения" class="w-10 h-10 rounded-full border border-brand_dark/15 text-brand_dark hover:bg-brand_dark hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <div id="tours-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 min-h-[260px]">
-            <div class="col-span-full py-12 text-center text-brand_dark/60 font-medium type-small">
-                <div class="inline-block w-6 h-6 border-2 border-brand_accent border-t-transparent rounded-full animate-spin mb-3"></div><br>
-                <span id="loading-text">Соединяемся с базой предложений...</span>
+        <div class="tours-viewport pb-2">
+            <div id="tours-grid" class="tours-carousel min-h-[260px]">
+                <div class="w-full py-12 text-center text-brand_dark/60 font-medium type-small">
+                    <div class="inline-block w-6 h-6 border-2 border-brand_accent border-t-transparent rounded-full animate-spin mb-3"></div><br>
+                    <span id="loading-text">Соединяемся с базой предложений...</span>
+                </div>
             </div>
         </div>
     </section>
@@ -878,85 +923,47 @@
                 </div>
             </div>
 
-<div class="relative w-full md:w-1/2 flex flex-col bg-brand_bg overflow-hidden">
-    <div class="p-5 md:p-6 pb-12 md:pb-14 flex flex-col flex-1 md:overflow-y-auto modal-scroll-col">
-        <div class="hidden md:block mb-5 pr-10">
-            <p id="modal-location" class="type-label text-brand_accent mb-2 flex items-center gap-1.5">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
-                <span>Локация</span>
-            </p>
-            <h3 id="modal-title-desktop" class="type-h2 text-brand_dark">Название</h3>
-        </div>
-
-        <div id="modal-details-badge" style="display: none;" class="hidden mb-4 p-3 bg-white border border-brand_dark/10 rounded-xl type-small font-medium text-brand_dark/80"></div>
-
-        <div class="type-small text-brand_dark/85 leading-relaxed mb-6 whitespace-pre-wrap flex-1" id="modal-desc">
-            Описание...
-        </div>
-
-        <div class="border-t border-brand_dark/10 pt-4 mt-auto">
-            <div id="modal-price-row" class="flex items-baseline justify-between mb-3">
-                <span class="type-label text-brand_dark/50">Стоимость</span>
-                <span id="modal-price" class="type-h3 text-brand_dark tabular">Цена</span>
-            </div>
-
-            <form id="modal-form" class="flex flex-col gap-2.5">
-                <input type="text" name="website_hp" class="hp-trap" tabindex="-1" autocomplete="off">
-                <input type="hidden" id="modal-tour-name">
-                <input type="hidden" id="modal-tour-loc">
-                <input type="text" id="modal-client-name" placeholder="Ваше имя" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
-                <input type="text" id="modal-contact" placeholder="Телефон или @telegram" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
-                <label class="flex items-start gap-2 text-[11px] text-brand_dark/70 cursor-pointer">
-                    <input type="checkbox" required class="mt-0.5 shrink-0">
-                    <span>Соглашаюсь с <button type="button" onclick="openPrivacy()" class="underline hover:text-brand_dark">Политикой конфиденциальности</button> и даю согласие на обработку персональных данных (152-ФЗ)</span>
-                </label>
-                <button type="submit" class="w-full bg-brand_dark text-white font-bold py-3.5 rounded-xl hover:bg-brand_accent transition-colors shadow-md type-small">
-                    Хочу сюда
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Мягкая нижняя рамка-затухание, чтобы текст не обрезался резко о край -->
-    <div id="modal-bottom-fade" class="hidden md:block pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-brand_bg via-brand_bg/90 to-transparent border-t border-brand_dark/5 rounded-br-2xl"></div>
-</div>
-
-                <div class="hidden md:block mb-5 pr-10">
-
-                    <p id="modal-location" class="type-label text-brand_accent mb-2 flex items-center gap-1.5">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
-                        <span>Локация</span>
-                    </p>
-                    <h3 id="modal-title-desktop" class="type-h2 text-brand_dark">Название</h3>
-                </div>
-
-                <div id="modal-details-badge" style="display: none;" class="hidden mb-4 p-3 bg-white border border-brand_dark/10 rounded-xl type-small font-medium text-brand_dark/80"></div>
-
-                <div class="type-small text-brand_dark/85 leading-relaxed mb-6 whitespace-pre-wrap flex-1" id="modal-desc">
-                    Описание...
-                </div>
-
-                <div class="border-t border-brand_dark/10 pt-4 mt-auto">
-                    <div id="modal-price-row" class="flex items-baseline justify-between mb-3">
-                        <span class="type-label text-brand_dark/50">Стоимость</span>
-                        <span id="modal-price" class="type-h3 text-brand_dark tabular">Цена</span>
+            <div class="relative w-full md:w-1/2 flex flex-col bg-brand_bg overflow-hidden">
+                <div class="p-5 md:p-6 pb-12 md:pb-14 flex flex-col flex-1 md:overflow-y-auto modal-scroll-col">
+                    <div class="hidden md:block mb-5 pr-10">
+                        <p id="modal-location" class="type-label text-brand_accent mb-2 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                            <span>Локация</span>
+                        </p>
+                        <h3 id="modal-title-desktop" class="type-h2 text-brand_dark">Название</h3>
                     </div>
 
-                    <form id="modal-form" class="flex flex-col gap-2.5">
-                        <input type="text" name="website_hp" class="hp-trap" tabindex="-1" autocomplete="off">
-                        <input type="hidden" id="modal-tour-name">
-                        <input type="hidden" id="modal-tour-loc">
-                        <input type="text" id="modal-client-name" placeholder="Ваше имя" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
-                        <input type="text" id="modal-contact" placeholder="Телефон или @telegram" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
-                        <label class="flex items-start gap-2 text-[11px] text-brand_dark/70 cursor-pointer">
-                            <input type="checkbox" required class="mt-0.5 shrink-0">
-                            <span>Соглашаюсь с <button type="button" onclick="openPrivacy()" class="underline hover:text-brand_dark">Политикой конфиденциальности</button> и даю согласие на обработку персональных данных (152-ФЗ)</span>
-                        </label>
-                        <button type="submit" class="w-full bg-brand_dark text-white font-bold py-3.5 rounded-xl hover:bg-brand_accent transition-colors shadow-md type-small">
-                            Хочу сюда
-                        </button>
-                    </form>
+                    <div id="modal-details-badge" style="display: none;" class="hidden mb-4 p-3 bg-white border border-brand_dark/10 rounded-xl type-small font-medium text-brand_dark/80"></div>
+
+                    <div class="type-small text-brand_dark/85 leading-relaxed mb-6 whitespace-pre-wrap flex-1" id="modal-desc">
+                        Описание...
+                    </div>
+
+                    <div class="border-t border-brand_dark/10 pt-4 mt-auto">
+                        <div id="modal-price-row" class="flex items-baseline justify-between mb-3">
+                            <span class="type-label text-brand_dark/50">Стоимость</span>
+                            <span id="modal-price" class="type-h3 text-brand_dark tabular">Цена</span>
+                        </div>
+
+                        <form id="modal-form" class="flex flex-col gap-2.5">
+                            <input type="text" name="website_hp" class="hp-trap" tabindex="-1" autocomplete="off">
+                            <input type="hidden" id="modal-tour-name">
+                            <input type="hidden" id="modal-tour-loc">
+                            <input type="text" id="modal-client-name" placeholder="Ваше имя" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
+                            <input type="text" id="modal-contact" placeholder="Телефон или @telegram" required class="w-full bg-white border border-brand_dark/20 rounded-xl px-4 py-3 outline-none focus:border-brand_dark transition-colors">
+                            <label class="flex items-start gap-2 text-[11px] text-brand_dark/70 cursor-pointer">
+                                <input type="checkbox" required class="mt-0.5 shrink-0">
+                                <span>Соглашаюсь с <button type="button" onclick="openPrivacy()" class="underline hover:text-brand_dark">Политикой конфиденциальности</button> и даю согласие на обработку персональных данных (152-ФЗ)</span>
+                            </label>
+                            <button type="submit" class="w-full bg-brand_dark text-white font-bold py-3.5 rounded-xl hover:bg-brand_accent transition-colors shadow-md type-small">
+                                Хочу сюда
+                            </button>
+                        </form>
+                    </div>
                 </div>
+
+                <!-- Мягкая нижняя рамка-затухание, чтобы текст не обрезался резко о край -->
+                <div class="hidden md:block pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-brand_bg via-brand_bg/90 to-transparent rounded-br-2xl"></div>
             </div>
         </div>
     </div>
@@ -1661,6 +1668,71 @@
             }
         } catch (e) {}
 
+        let toursIndex = 0;
+
+        function getToursCols() {
+            if (window.innerWidth >= 1024) return 4;
+            if (window.innerWidth >= 640) return 3;
+            return 2;
+        }
+
+        function updateToursPosition() {
+            const container = document.getElementById('tours-grid');
+            if (!container) return;
+            const cards = container.querySelectorAll('article');
+            if (!cards.length) {
+                container.style.transform = 'translateX(0px)';
+                return;
+            }
+
+            const cols = getToursCols();
+            const maxIndex = Math.max(0, cards.length - cols);
+            if (toursIndex > maxIndex) toursIndex = maxIndex;
+            if (toursIndex < 0) toursIndex = 0;
+
+            const gap = parseFloat(getComputedStyle(container).columnGap) || 16;
+            const cardWidth = cards[0].getBoundingClientRect().width;
+            const offset = toursIndex * (cardWidth + gap);
+            container.style.transform = `translateX(-${offset}px)`;
+        }
+
+        window.scrollTours = function(dir) {
+            const container = document.getElementById('tours-grid');
+            if (!container) return;
+            const cards = container.querySelectorAll('article');
+            if (!cards.length) return;
+
+            const cols = getToursCols();
+            const maxIndex = Math.max(0, cards.length - cols);
+            if (maxIndex === 0) return;
+
+            toursIndex += dir > 0 ? 1 : -1;
+            if (toursIndex > maxIndex) toursIndex = 0;
+            if (toursIndex < 0) toursIndex = maxIndex;
+            updateToursPosition();
+        };
+
+        window.addEventListener('resize', updateToursPosition);
+
+        // Свайп пальцем для «Интересных предложений»
+        (function() {
+            const vp = document.querySelector('.tours-viewport');
+            if (!vp) return;
+            let startX = 0;
+            let startY = 0;
+            vp.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            vp.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - startX;
+                const dy = e.changedTouches[0].clientY - startY;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                    window.scrollTours(dx < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        })();
+
         let reviewsIndex = 0;
 
         function getReviewsCols() {
@@ -1869,7 +1941,9 @@
             if (!grid) return;
 
             if (!Array.isArray(list) || list.length === 0) {
-                grid.innerHTML = '<div class="col-span-full py-12 text-center font-medium text-brand_dark/60 type-small">В данный момент по этому направлению нет предложений.</div>';
+                grid.innerHTML = '<div class="w-full py-12 text-center font-medium text-brand_dark/60 type-small">В данный момент по этому направлению нет предложений.</div>';
+                toursIndex = 0;
+                updateToursPosition();
                 return;
             }
 
@@ -1899,7 +1973,7 @@
                             <div class="p-2.5 sm:p-3.5 lg:p-4 min-w-0 flex-1 flex flex-col justify-between bg-white border-t border-brand_dark/5">
                                 <div class="min-w-0">
                                     <span title="${locationAttr}" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-widest text-brand_accent mb-1 line-clamp-2 min-h-[1.75rem]">${location}</span>
- <h3 class="text-[13px] sm:text-sm lg:text-base font-bold leading-snug text-brand_dark mb-1 sm:mb-1.5 group-hover:text-brand_accent transition-colors line-clamp-2 min-h-[2.25rem] sm:min-h-[2.45rem] lg:min-h-[2.75rem]">${title}</h3>
+                                    <h3 class="text-[13px] sm:text-sm lg:text-base font-bold leading-snug text-brand_dark mb-1 sm:mb-1.5 group-hover:text-brand_accent transition-colors line-clamp-2 min-h-[2.25rem] sm:min-h-[2.45rem] lg:min-h-[2.75rem]">${title}</h3>
                                     <p class="text-[11px] sm:text-xs text-brand_dark/60 mb-2 sm:mb-3 line-clamp-1 sm:line-clamp-2 min-h-[1rem] sm:min-h-[2rem]">${details || '&nbsp;'}</p>
                                 </div>
                                 <div class="flex justify-between items-center gap-1.5 sm:gap-2 border-t border-brand_dark/10 pt-2 sm:pt-3 mt-auto">
@@ -1913,8 +1987,10 @@
                         </article>
                     `;
                 }).join('');
+                toursIndex = 0;
+                updateToursPosition();
             } catch (e) {
-                grid.innerHTML = '<div class="col-span-full py-12 text-center text-red-600 type-small">Произошла ошибка при отображении предложений.</div>';
+                grid.innerHTML = '<div class="w-full py-12 text-center text-red-600 type-small">Произошла ошибка при отображении предложений.</div>';
             }
         }
 
@@ -2033,7 +2109,7 @@
                 }
             } catch (err) {
                 if (!cached) {
-                    grid.innerHTML = '<div class="col-span-full py-12 text-center font-medium text-brand_dark/60 bg-white border border-brand_dark/10 rounded-2xl p-6 type-small">Временно не удалось загрузить предложения.</div>';
+                    grid.innerHTML = '<div class="w-full py-12 text-center font-medium text-brand_dark/60 bg-white border border-brand_dark/10 rounded-2xl p-6 type-small">Временно не удалось загрузить предложения.</div>';
                 }
             }
         }
@@ -2112,10 +2188,10 @@
                 document.getElementById('modal-tour-name').value = t['Название'] || 'Без названия';
                 document.getElementById('modal-tour-loc').value = t['Локация'] || '';
 
-               const modalBody = document.querySelector('#modal-content > div:last-child');
-if (modalBody) modalBody.scrollTop = 0;
-const modalContentEl = document.getElementById('modal-content');
-if (modalContentEl) modalContentEl.scrollTop = 0;
+                const modalBody = document.querySelector('.modal-scroll-col');
+                if (modalBody) modalBody.scrollTop = 0;
+                const modalContentEl = document.getElementById('modal-content');
+                if (modalContentEl) modalContentEl.scrollTop = 0;
 
                 modal.style.display = 'flex';
                 modal.classList.remove('hidden');
