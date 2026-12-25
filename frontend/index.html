@@ -848,11 +848,11 @@
     </section>
 
     <!-- Interesting Offers -->
-    <section id="tours" class="pt-6 pb-10 md:pt-8 md:pb-14 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
-        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-5 md:mb-7 gap-4">
+    <section id="tours" class="pt-4 pb-10 md:pt-5 md:pb-12 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 w-full">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-4 md:mb-5 gap-3">
             <div>
-                <span class="type-label text-brand_accent block mb-2">Подборка агентства</span>
-                <h2 class="type-h2">Интересные предложения</h2>
+                <span class="type-label text-brand_accent block mb-1">Подборка агентства</span>
+                <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-brand_dark leading-tight">Интересные предложения</h2>
             </div>
 
             <div class="flex items-center justify-between lg:justify-end gap-3 w-full lg:w-auto">
@@ -1033,7 +1033,7 @@
 
                     <div>
                         <label class="block type-label text-brand_dark/60 mb-1.5">Пожелания по отдыху (необязательно)</label>
-                        <textarea id="req-notes" rows="3" placeholder="Город вылета, страна, примерные даты, сколько взрослых и детей, пожелания по отелю или бюджету..." class="w-full border border-brand_dark/15 px-4 py-3 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35 resize-none"></textarea>
+                        <textarea id="req-notes" rows="3" placeholder="Город вылета, страна, примерные даты, сколько взрослых и детей, пожелания по отелю или бюджету..." class="w-full border border-brand_dark/15 px-4 py-3.5 rounded-xl outline-none focus:border-brand_dark bg-brand_bg/35 resize-none"></textarea>
                     </div>
 
                     <div class="space-y-2 pt-1">
@@ -1904,9 +1904,9 @@
                     return;
                 }
 
-                let html = `<button data-filter="all" class="filter-btn px-4 py-2 bg-brand_dark text-white type-small font-semibold rounded-full whitespace-nowrap transition-colors">Все направления</button>`;
+                let html = `<button data-filter="all" class="filter-btn px-3.5 py-1.5 bg-brand_dark text-white type-small font-semibold rounded-full whitespace-nowrap transition-colors">Все направления</button>`;
                 uniqueLocations.forEach(loc => {
-                    html += `<button data-filter="${escapeAttr(loc)}" class="filter-btn px-4 py-2 border border-brand_dark/20 text-brand_dark type-small font-semibold rounded-full hover:border-brand_dark transition-colors whitespace-nowrap">${escapeHtml(loc)}</button>`;
+                    html += `<button data-filter="${escapeAttr(loc)}" class="filter-btn px-3.5 py-1.5 border border-brand_dark/20 text-brand_dark type-small font-semibold rounded-full hover:border-brand_dark transition-colors whitespace-nowrap">${escapeHtml(loc)}</button>`;
                 });
                 tabsContainer.innerHTML = html;
 
@@ -1970,13 +1970,13 @@
                             <div class="w-full aspect-[4/5] overflow-hidden relative bg-brand_bg/50">
                                 <img src="${imgUrl}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" alt="${titleAttr}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500">
                             </div>
-                            <div class="p-2.5 sm:p-3.5 lg:p-4 min-w-0 flex-1 flex flex-col justify-between bg-white border-t border-brand_dark/5">
+                            <div class="p-2.5 sm:p-3 lg:p-3.5 min-w-0 flex-1 flex flex-col justify-between bg-white border-t border-brand_dark/5">
                                 <div class="min-w-0">
                                     <span title="${locationAttr}" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-widest text-brand_accent mb-1 line-clamp-2 min-h-[1.75rem]">${location}</span>
-                                    <h3 class="text-[13px] sm:text-sm lg:text-base font-bold leading-snug text-brand_dark mb-1 sm:mb-1.5 group-hover:text-brand_accent transition-colors line-clamp-2 min-h-[2.25rem] sm:min-h-[2.45rem] lg:min-h-[2.75rem]">${title}</h3>
-                                    <p class="text-[11px] sm:text-xs text-brand_dark/60 mb-2 sm:mb-3 line-clamp-1 sm:line-clamp-2 min-h-[1rem] sm:min-h-[2rem]">${details || '&nbsp;'}</p>
+                                    <h3 class="text-[13px] sm:text-sm lg:text-base font-bold leading-snug text-brand_dark mb-1 group-hover:text-brand_accent transition-colors line-clamp-2 min-h-[2.25rem] sm:min-h-[2.45rem] lg:min-h-[2.65rem]">${title}</h3>
+                                    <p class="text-[11px] sm:text-xs text-brand_dark/60 mb-2 sm:mb-2.5 line-clamp-1 sm:line-clamp-2 min-h-[1rem] sm:min-h-[1.9rem]">${details || '&nbsp;'}</p>
                                 </div>
-                                <div class="flex justify-between items-center gap-1.5 sm:gap-2 border-t border-brand_dark/10 pt-2 sm:pt-3 mt-auto">
+                                <div class="flex justify-between items-center gap-1.5 sm:gap-2 border-t border-brand_dark/10 pt-2 sm:pt-2.5 mt-auto">
                                     ${priceHtml}
                                     <span class="text-xs font-bold text-brand_accent flex items-center gap-0.5 shrink-0">
                                         <span class="${isEmptyOrZeroPrice(rawPrice) ? 'inline' : 'hidden md:inline'}">Подробнее</span>
@@ -2142,6 +2142,13 @@
         const modalBackdrop = document.getElementById('modal-backdrop');
         let modalSavedScrollY = 0;
 
+        function resetModalScroll() {
+            const modalBody = document.querySelector('.modal-scroll-col');
+            if (modalBody) modalBody.scrollTop = 0;
+            const modalContentEl = document.getElementById('modal-content');
+            if (modalContentEl) modalContentEl.scrollTop = 0;
+        }
+
         window.openModal = function(idx) {
             try {
                 const t = globalTours[idx];
@@ -2188,21 +2195,20 @@
                 document.getElementById('modal-tour-name').value = t['Название'] || 'Без названия';
                 document.getElementById('modal-tour-loc').value = t['Локация'] || '';
 
-                const modalBody = document.querySelector('.modal-scroll-col');
-                if (modalBody) modalBody.scrollTop = 0;
-                const modalContentEl = document.getElementById('modal-content');
-                if (modalContentEl) modalContentEl.scrollTop = 0;
-
                 modal.style.display = 'flex';
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 document.body.style.overflow = 'hidden';
 
+                resetModalScroll();
+
                 requestAnimationFrame(() => {
+                    resetModalScroll();
                     modalBackdrop.classList.remove('opacity-0');
                     modal.classList.remove('modal-closed');
                     modal.classList.add('modal-open');
                 });
+                setTimeout(resetModalScroll, 50);
             } catch (e) {}
         };
 
@@ -2213,6 +2219,7 @@
             modal.classList.add('modal-closed');
 
             setTimeout(() => {
+                resetModalScroll();
                 modal.style.display = 'none';
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
