@@ -191,7 +191,7 @@
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-brand_dark/10">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <h3 class="text-base font-bold">Текущие предложения на сайте (<span id="tours-count">0</span>)</h3>
-                    <span class="text-xs text-brand_dark/50">Можно редактировать цену, описание и фото в любой момент</span>
+                    <span class="text-xs text-brand_dark/50">Закрепляйте нужные карточки и двигайте их влево/вправо</span>
                 </div>
                 <div id="admin-tours-list" class="space-y-3 text-sm text-brand_dark/70">Загрузка...</div>
             </div>
@@ -668,6 +668,38 @@
         let cachedReviewsList = [];
         let quickUploadCountryIdx = null;
 
+        function getTourMetaRaw(tour) {
+            return tour['Сайт'] ?? tour['site'] ?? 'both';
+        }
+
+        function parseTourMeta(rawSite) {
+            const str = String(rawSite || 'both');
+            const parts = str.split('|');
+            const pinned = parts.includes('pin');
+            const orderPart = parts.find(p => /^\d+$/.test(p));
+            const order = orderPart !== undefined ? Number(orderPart) : 9999;
+            return { base: parts[0] || 'both', pinned, order };
+        }
+
+        function buildTourMeta(pinned, order) {
+            const tokens = ['both'];
+            if (pinned) tokens.push('pin');
+            if (typeof order === 'number' && isFinite(order) && order < 9999) {
+                tokens.push(String(order));
+            }
+            return tokens.join('|');
+        }
+
+        function sortToursList(list) {
+            return list.slice().sort((a, b) => {
+                const ma = parseTourMeta(getTourMetaRaw(a));
+                const mb = parseTourMeta(getTourMetaRaw(b));
+                if (ma.pinned !== mb.pinned) return ma.pinned ? -1 : 1;
+                if (ma.order !== mb.order) return ma.order - mb.order;
+                return (Number(a.row_index) || 0) - (Number(b.row_index) || 0);
+            });
+        }
+
         if (adminPassword) showPanel();
 
         document.getElementById('login-form').addEventListener('submit', async (e) => {
@@ -989,7 +1021,6 @@
                 let coords = document.getElementById('country-selected-coords').value;
                 let finalName = rawName;
 
-                // Если пользователь ввёл название вручную без клика по подсказке — пробуем найти координаты автоматически
                 if (!coords) {
                     const localMatch = findWorldCountry(rawName);
                     if (localMatch) {
@@ -1039,7 +1070,53 @@
             }
         });
 
-        // ==================== 2. CRUD ТУРОВ ====================
+        // ==================== 2. CRUD И ПОРЯДОК ТУРОВ ====================
+        async function saveTourOrder(tour, pinned, order) {
+            const meta = buildTourMeta(pinned, order);
+            const row = [
+                tour['Название'] || '',
+                tour['Локация'] || '',
+                tour['Цена'] || '',
+                tour['Детали'] || '',
+                tour['Описание'] || '',
+                tour['Фото'] || '',
+                meta
+            ];
+            await postToGAS({ action: 'tour_update', row_index: Number(tour.row_index), row });
+        }
+
+        window.toggleTourPin = async function(idx) {
+            const t = cachedToursList[idx];
+            if (!t) return;
+            const meta = parseTourMeta(getTourMetaRaw(t));
+            try {
+                await saveTourOrder(t, !meta.pinned, meta.order);
+                loadAdminData();
+            } catch (e) {
+                if (e.message !== 'Unauthorized') alert('Ошибка сохранения: ' + e.message);
+            }
+        };
+
+        window.moveTour = async function(idx, delta) {
+            const targetIdx = idx + delta;
+            if (targetIdx < 0 || targetIdx >= cachedToursList.length) return;
+
+            const reordered = cachedToursList.slice();
+            const [moved] = reordered.splice(idx, 1);
+            reordered.splice(targetIdx, 0, moved);
+
+            try {
+                for (let i = 0; i < reordered.length; i++) {
+                    const item = reordered[i];
+                    const meta = parseTourMeta(getTourMetaRaw(item));
+                    await saveTourOrder(item, meta.pinned, i + 1);
+                }
+                loadAdminData();
+            } catch (e) {
+                if (e.message !== 'Unauthorized') alert('Ошибка изменения порядка: ' + e.message);
+            }
+        };
+
         window.editTour = function(idx) {
             const t = cachedToursList[idx];
             if (!t) return;
@@ -1096,6 +1173,11 @@
                     photoUrl = await uploadToCloudinary(file);
                 }
 
+                const existingTour = editRow
+                    ? cachedToursList.find(x => String(x.row_index) === String(editRow))
+                    : null;
+                const existingMeta = existingTour ? String(getTourMetaRaw(existingTour)) : 'both';
+
                 btn.innerText = 'Сохраняем в таблицу...';
                 const row = [
                     document.getElementById('tour-title').value.trim(),
@@ -1104,7 +1186,7 @@
                     document.getElementById('tour-details').value.trim(),
                     document.getElementById('tour-desc').value.trim(),
                     photoUrl,
-                    'both'
+                    existingMeta
                 ];
 
                 if (editRow) {
@@ -1262,7 +1344,7 @@
                 }
 
                 cachedCountriesList = Array.isArray(countries) ? countries : [];
-                cachedToursList = Array.isArray(tours) ? tours : [];
+                cachedToursList = Array.isArray(tours) ? sortToursList(tours) : [];
                 cachedReviewsList = Array.isArray(reviews) ? reviews : [];
 
                 const uniqueNames = new Set(cachedCountriesList.map(c => String(c['Страна'] || '').trim().toLowerCase()));
@@ -1284,21 +1366,27 @@
                 renderAdminCountriesList(document.getElementById('admin-countries-search')?.value || '');
 
                 document.getElementById('admin-tours-list').innerHTML = cachedToursList.length
-                    ? cachedToursList.map((t, idx) => `
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-brand_bg rounded-xl border border-brand_dark/10">
+                    ? cachedToursList.map((t, idx) => {
+                        const meta = parseTourMeta(getTourMetaRaw(t));
+                        return `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-brand_bg rounded-xl border ${meta.pinned ? 'border-brand_accent bg-amber-50/40' : 'border-brand_dark/10'}">
                             <div class="flex items-center gap-3 min-w-0">
+                                <span class="text-xs font-bold text-brand_dark/40 w-5 text-center shrink-0">${idx + 1}</span>
                                 <img src="${t['Фото'] || ''}" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-brand_sky">
                                 <div class="min-w-0">
-                                    <p class="font-bold text-brand_dark truncate">${t['Название'] || ''}</p>
+                                    <p class="font-bold text-brand_dark truncate">${meta.pinned ? '📌 ' : ''}${t['Название'] || ''}</p>
                                     <p class="text-xs text-brand_dark/70 truncate">${t['Локация'] || ''}${t['Цена'] ? ` — <span class="font-semibold text-brand_dark">${t['Цена']}</span>` : ''}</p>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                            <div class="flex flex-wrap items-center gap-1.5 shrink-0 self-end sm:self-center">
+                                <button type="button" onclick="toggleTourPin(${idx})" title="Закрепить первым" class="px-2.5 py-1.5 ${meta.pinned ? 'bg-brand_accent text-white' : 'bg-white text-brand_dark border border-brand_dark/15'} text-xs font-bold rounded-lg hover:opacity-90 transition">📌</button>
+                                <button type="button" onclick="moveTour(${idx}, -1)" ${idx === 0 ? 'disabled class="opacity-30 px-2.5 py-1.5 bg-white border border-brand_dark/15 text-xs font-bold rounded-lg"' : 'class="px-2.5 py-1.5 bg-white border border-brand_dark/15 text-brand_dark text-xs font-bold rounded-lg hover:bg-brand_dark hover:text-white transition"'} title="Сдвинуть влево / выше">←</button>
+                                <button type="button" onclick="moveTour(${idx}, 1)" ${idx === cachedToursList.length - 1 ? 'disabled class="opacity-30 px-2.5 py-1.5 bg-white border border-brand_dark/15 text-xs font-bold rounded-lg"' : 'class="px-2.5 py-1.5 bg-white border border-brand_dark/15 text-brand_dark text-xs font-bold rounded-lg hover:bg-brand_dark hover:text-white transition"'} title="Сдвинуть вправо / ниже">→</button>
                                 <button onclick="editTour(${idx})" class="px-3 py-1.5 bg-white border border-brand_dark/15 text-brand_dark text-xs font-bold rounded-lg hover:bg-brand_dark hover:text-white transition">Изменить</button>
                                 <button onclick="deleteItem('tour', ${t.row_index})" class="px-3 py-1.5 bg-red-100 text-red-700 text-xs font-bold rounded-lg hover:bg-red-200 transition">Удалить</button>
                             </div>
-                        </div>
-                    `).join('')
+                        </div>`;
+                    }).join('')
                     : 'Туров пока нет';
 
                 document.getElementById('admin-reviews-list').innerHTML = cachedReviewsList.length
